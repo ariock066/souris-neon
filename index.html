@@ -1,0 +1,5074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Néon Académie — Jeux pour Maîtriser la Souris</title>
+  <meta name="description" content="Portail éducatif rétro Synthwave regroupant quatre jeux pour aider les élèves du CE1 à la 6ème à maîtriser la précision, les clics, le glisser-déposer et la molette de la souris." />
+  <meta property="og:title" content="Néon Académie — Jeux pour Maîtriser la Souris" />
+  <meta property="og:description" content="Portail éducatif rétro Synthwave regroupant quatre jeux pour aider les élèves du CE1 à la 6ème à maîtriser la souris." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-void: #090418;
+      --bg-panel: #13092c;
+      --bg-panel-elevated: #1b0e3d;
+      --neon-cyan: #00f3ff;
+      --neon-magenta: #ff007f;
+      --neon-purple: #bc13fe;
+      --neon-yellow: #fff01f;
+      --neon-mint: #00ff9d;
+      --neon-danger: #ff2a55;
+      --text-main: #f6f3ff;
+      --text-muted: #b8addc;
+      --border-subtle: rgba(188, 19, 254, 0.35);
+      --font-display: 'Orbitron', 'Eurostile', 'Bank Gothic', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Segoe UI', 'Verdana', 'Tahoma', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      user-select: none;
+      -webkit-user-select: none;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      overflow: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 100%, rgba(188, 19, 254, 0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 243, 255, 0.12) 0%, transparent 65%);
+    }
+
+    body[data-state="landing"] {
+      height: auto;
+      min-height: 100%;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      overflow-y: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--neon-yellow);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= SHELL & SCREENS ================= */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1120px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    body[data-state="landing"] #app-shell {
+      height: auto;
+      max-width: 1200px;
+      padding: 0 28px 56px;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= LANDING PAGE ================= */
+    #landing-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .landing-nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(188, 19, 254, 0.25);
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      border-bottom-color: var(--neon-cyan);
+    }
+
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: stretch;
+      gap: 36px;
+      padding-top: 8px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--neon-yellow);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 3.8vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      text-wrap: balance;
+      max-width: 18ch;
+    }
+
+    .hero-title span {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 16px rgba(0, 243, 255, 0.4);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .hero-actions a.primary-cta {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual {
+      background: rgba(19, 9, 44, 0.86);
+      border: 1px solid rgba(0, 243, 255, 0.32);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(188, 19, 254, 0.16);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+      max-height: 320px;
+      display: block;
+    }
+
+    .landing-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .landing-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+    }
+
+    .landing-lead {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+    }
+
+    /* Bento Grid (12 columns) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: rgba(19, 9, 44, 0.9);
+      border: 1px solid rgba(188, 19, 254, 0.34);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 243, 255, 0.68);
+      box-shadow: 0 12px 28px rgba(0, 243, 255, 0.14);
+    }
+
+    .game-card.span-7 { grid-column: span 7; }
+    .game-card.span-5 { grid-column: span 5; }
+    .game-card.span-6 { grid-column: span 6; }
+
+    .game-card.is-marquee {
+      background: linear-gradient(150deg, rgba(24, 11, 56, 0.96) 0%, rgba(16, 7, 38, 0.94) 100%);
+      border-color: rgba(0, 243, 255, 0.48);
+    }
+
+    .game-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-card-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .game-card-title {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+    }
+
+    .game-card[data-accent="cyan"] .game-card-title { color: var(--neon-cyan); }
+    .game-card[data-accent="magenta"] .game-card-title { color: var(--neon-magenta); }
+    .game-card[data-accent="yellow"] .game-card-title { color: var(--neon-yellow); }
+    .game-card[data-accent="mint"] .game-card-title { color: var(--neon-mint); }
+
+    .game-card-desc {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .game-card-preview {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      background: #090418;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-card.is-marquee .game-card-preview {
+      height: 175px;
+    }
+
+    .game-card-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .game-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .game-card-stat {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--neon-mint);
+    }
+
+    /* Numbered Pedagogical Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(188, 19, 254, 0.25);
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+    }
+
+    .skill-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .skill-desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Tips Section */
+    .tips-strip {
+      background: rgba(19, 9, 44, 0.72);
+      border: 1px solid rgba(0, 243, 255, 0.28);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tip-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tip-col h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+
+    .tip-col p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .landing-footer {
+      width: 100%;
+      padding-top: 24px;
+      border-top: 1px solid rgba(188, 19, 254, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* ================= TITLE SCREEN & ORBITE MENU ================= */
+    #title-screen,
+    #orbit-screen {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      background: rgba(14, 7, 34, 0.94);
+      border: 2px solid rgba(0, 243, 255, 0.45);
+      border-radius: 16px;
+      padding: 24px 28px 20px;
+      box-shadow:
+        0 0 36px rgba(188, 19, 254, 0.28),
+        0 0 14px rgba(0, 243, 255, 0.18),
+        inset 0 0 28px rgba(188, 19, 254, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #orbit-screen {
+      border-color: rgba(0, 255, 157, 0.48);
+    }
+
+    #orbit-screen .brand-text h1 {
+      color: var(--neon-mint);
+      text-shadow: 0 0 14px rgba(0, 255, 157, 0.55), 0 0 28px rgba(0, 243, 255, 0.35);
+    }
+
+    .title-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-emblem {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.55));
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.6), 0 0 28px rgba(188, 19, 254, 0.45);
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      margin-top: 5px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(0, 243, 255, 0.45);
+      background: rgba(19, 9, 44, 0.9);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon-yellow);
+      margin-bottom: 9px;
+    }
+
+    /* Mode Selector */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 2px solid rgba(188, 19, 254, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 243, 255, 0.7);
+    }
+
+    .mode-card[aria-pressed="true"] {
+      background: var(--bg-panel-elevated);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.35), inset 0 0 14px rgba(0, 243, 255, 0.1);
+    }
+
+    .mode-card[data-mode="normal"][aria-pressed="true"] {
+      border-color: var(--neon-magenta);
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.1);
+    }
+
+    .mode-card[data-mode="hard"][aria-pressed="true"] {
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 18px rgba(255, 240, 31, 0.32), inset 0 0 14px rgba(255, 240, 31, 0.09);
+    }
+
+    .mode-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-grade {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-card[data-mode="easy"] .mode-title { color: var(--neon-mint); }
+    .mode-card[data-mode="normal"] .mode-title { color: var(--neon-cyan); }
+    .mode-card[data-mode="hard"] .mode-title { color: var(--neon-yellow); }
+
+    .mode-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .mode-desc {
+      font-size: 0.83rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    /* Level Selector */
+    .level-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .level-header-row .section-heading {
+      margin-bottom: 0;
+    }
+
+    .chapter-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(9, 4, 24, 0.72);
+      border: 1px solid rgba(188, 19, 254, 0.35);
+    }
+
+    .chapter-tab {
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chapter-tab:hover {
+      color: var(--text-main);
+    }
+
+    .chapter-tab[aria-pressed="true"] {
+      background: var(--bg-panel-elevated);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.28);
+    }
+
+    .level-progress-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .level-btn {
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(188, 19, 254, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 60px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .level-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+      border-color: var(--neon-cyan);
+    }
+
+    .level-btn[aria-pressed="true"] {
+      background: var(--bg-panel-elevated);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.38);
+    }
+
+    .level-btn.is-cleared {
+      border-color: rgba(0, 255, 157, 0.55);
+    }
+
+    .level-num {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .level-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .level-btn.is-cleared .level-meta {
+      color: var(--neon-mint);
+    }
+
+    /* Action Row */
+    .title-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(188, 19, 254, 0.22);
+    }
+
+    .control-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .primary-cta {
+      padding: 13px 32px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--neon-magenta);
+      color: #ffffff;
+      border: 2px solid #ff6bb5;
+      box-shadow: 0 0 22px rgba(255, 0, 127, 0.55);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .primary-cta:hover {
+      background: #ff1e8e;
+      box-shadow: 0 0 30px rgba(255, 0, 127, 0.78);
+      transform: translateY(-2px);
+    }
+
+    .secondary-cta {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1.5px solid rgba(0, 243, 255, 0.45);
+      white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .secondary-cta:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    /* ================= GAMEPLAY VIEW ================= */
+    #game-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #hud {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(16, 8, 38, 0.94);
+      border: 1.5px solid rgba(0, 243, 255, 0.4);
+      border-radius: 12px;
+      padding: 8px 14px;
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.15);
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1.4fr) auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hud-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hud-level-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-mode-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .hud-message {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .hud-message.is-alert {
+      color: #ff6b8b;
+    }
+
+    .hud-message.is-ready {
+      color: var(--neon-mint);
+    }
+
+    .hud-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+      justify-content: center;
+    }
+
+    .hud-timer-value {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      letter-spacing: 0.04em;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .hud-timer-value.is-warn {
+      color: var(--neon-yellow);
+    }
+
+    .hud-timer-value.is-danger {
+      color: var(--neon-danger);
+      animation: pulseAlert 0.45s ease-in-out infinite alternate;
+    }
+
+    .timer-bar-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .timer-bar-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.65);
+      transition: background-color 0.15s ease;
+    }
+
+    .timer-bar-fill.is-warn {
+      background: var(--neon-yellow);
+      box-shadow: 0 0 10px rgba(255, 240, 31, 0.65);
+    }
+
+    .timer-bar-fill.is-danger {
+      background: var(--neon-danger);
+      box-shadow: 0 0 12px rgba(255, 42, 85, 0.85);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(188, 19, 254, 0.45);
+      color: var(--text-main);
+      white-space: nowrap;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Stage & Canvas */
+    #stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 960px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    #game-canvas {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 900 / 600;
+      display: block;
+      background: var(--bg-void);
+      border-radius: 14px;
+      border: 2px solid rgba(0, 243, 255, 0.55);
+      box-shadow:
+        0 0 28px rgba(0, 243, 255, 0.22),
+        0 0 46px rgba(188, 19, 254, 0.22);
+      touch-action: none;
+    }
+
+    #game-canvas.hide-cursor {
+      cursor: none;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 4, 24, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-panel);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: 0 0 36px rgba(0, 243, 255, 0.35), 0 0 50px rgba(188, 19, 254, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .modal-card.is-victory {
+      border-color: var(--neon-mint);
+      box-shadow: 0 0 36px rgba(0, 255, 157, 0.35), 0 0 50px rgba(0, 243, 255, 0.2);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--neon-cyan);
+    }
+
+    .modal-card.is-victory .modal-title {
+      color: var(--neon-mint);
+    }
+
+    .modal-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .modal-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 4, 24, 0.72);
+      border: 1px solid rgba(188, 19, 254, 0.35);
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-actions .primary-cta {
+      flex-basis: 100%;
+    }
+
+    .title-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mini-diff-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 8px;
+      background: rgba(9, 4, 24, 0.72);
+      border: 1px solid rgba(188, 19, 254, 0.35);
+      margin-top: 2px;
+      width: fit-content;
+    }
+
+    .mini-diff-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mini-diff-btn:hover {
+      color: var(--text-main);
+    }
+
+    .mini-diff-btn[aria-pressed="true"] {
+      background: var(--bg-panel-elevated);
+      color: var(--neon-cyan);
+    }
+
+    @keyframes pulseAlert {
+      from { opacity: 1; }
+      to { opacity: 0.45; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+      }
+      .game-card.span-7,
+      .game-card.span-5,
+      .game-card.span-6 {
+        grid-column: span 12;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tips-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      body[data-state="landing"] #app-shell {
+        padding: 0 16px 40px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      #title-screen,
+      #orbit-screen {
+        padding: 18px 16px;
+      }
+      .modes-grid {
+        grid-template-columns: 1fr;
+      }
+      .levels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .title-actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #hud {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .hud-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-state="landing">
+  <main id="app-shell">
+    <!-- ==================== LANDING PAGE ==================== -->
+    <section id="landing-view" aria-label="Portail Néon Académie">
+      <header class="landing-nav">
+        <a href="#jeux" class="nav-wordmark">NÉON ACADÉMIE</a>
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#jeux">Les jeux</a>
+          <a href="#competences">Compétences</a>
+          <a href="#conseils">Conseils</a>
+        </nav>
+        <button id="btn-mute-landing" class="icon-btn" type="button" aria-pressed="false" aria-label="Couper le son">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <span class="mute-label">Son : Activé</span>
+        </button>
+      </header>
+
+      <div class="hero-section">
+        <div class="hero-copy">
+          <p class="hero-kicker">Atelier de motricité numérique · Élèves du CE1 à la 6ème</p>
+          <h1 class="hero-title">Maîtrise la <span>souris</span>, un jeu à la fois.</h1>
+          <p class="hero-subtitle">Quatre jeux d’arcade progressifs pour apprendre à guider le curseur avec précision, doser ses clics, glisser-déposer des objets et manier la molette sans stress.</p>
+          <div class="hero-actions">
+            <a href="#jeux" class="primary-cta">Choisir un jeu</a>
+            <button id="btn-hero-maze" class="secondary-cta" type="button">Lancer Néon Souris</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 280">
+            <defs>
+              <linearGradient id="heroSun" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff01f" />
+                <stop offset="55%" stop-color="#ff007f" />
+                <stop offset="100%" stop-color="#bc13fe" />
+              </linearGradient>
+            </defs>
+            <rect width="420" height="280" rx="12" fill="#090418" />
+            <circle cx="210" cy="145" r="76" fill="url(#heroSun)" opacity="0.9" />
+            <rect x="110" y="154" width="200" height="5" fill="#090418" />
+            <rect x="110" y="168" width="200" height="7" fill="#090418" />
+            <rect x="110" y="185" width="200" height="10" fill="#090418" />
+            <line x1="20" y1="204" x2="400" y2="204" stroke="#bc13fe" stroke-width="2" />
+            <line x1="210" y1="204" x2="60" y2="270" stroke="#bc13fe" stroke-width="1.2" opacity="0.65" />
+            <line x1="210" y1="204" x2="145" y2="270" stroke="#bc13fe" stroke-width="1.2" opacity="0.65" />
+            <line x1="210" y1="204" x2="275" y2="270" stroke="#bc13fe" stroke-width="1.2" opacity="0.65" />
+            <line x1="210" y1="204" x2="360" y2="270" stroke="#bc13fe" stroke-width="1.2" opacity="0.65" />
+            <line x1="40" y1="236" x2="380" y2="236" stroke="#bc13fe" stroke-width="1.2" opacity="0.55" />
+            <!-- Glowing mouse silhouette + neon path -->
+            <path d="M56 172 C95 172, 115 88, 168 88 C222 88, 232 162, 286 156" fill="none" stroke="#00f3ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" />
+            <circle cx="56" cy="172" r="10" fill="#00ff9d" stroke="#ffffff" stroke-width="2" />
+            <g transform="translate(278, 72)">
+              <rect x="0" y="0" width="76" height="114" rx="38" fill="#13092c" stroke="#00f3ff" stroke-width="3" />
+              <line x1="38" y1="0" x2="38" y2="48" stroke="#00f3ff" stroke-width="2.2" />
+              <line x1="0" y1="48" x2="76" y2="48" stroke="#00f3ff" stroke-width="2.2" />
+              <rect x="33" y="14" width="10" height="22" rx="5" fill="#fff01f" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <section id="jeux" aria-label="Catalogue des jeux">
+        <div class="landing-section-head">
+          <div>
+            <h2 class="landing-h2">Choisis ton terrain d'entraînement</h2>
+            <p class="landing-lead">Chaque mini-jeu isole un geste essentiel de la souris avec trois niveaux de difficulté adaptés à ton rythme.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="game-card span-7 is-marquee" data-accent="cyan">
+            <div class="game-card-body">
+              <div class="game-card-meta">Guidage fluide sans clic · 30 niveaux · CE1 à 6ème</div>
+              <h3 class="game-card-title">Néon Souris</h3>
+              <p class="game-card-desc">Guide l’orbe lumineux de DÉPART jusqu’au portail ARRIVÉE sans frôler les murs laser ni les barrières mobiles. Idéal pour stabiliser la main.</p>
+            </div>
+            <div class="game-card-preview" aria-hidden="true">
+              <svg viewBox="0 0 480 160">
+                <rect width="480" height="160" fill="#090418" />
+                <path d="M55 120 L150 120 L150 42 L310 42 L310 120 L425 120" fill="none" stroke="#00f3ff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+                <path d="M55 120 L150 120 L150 42 L310 42 L310 120 L425 120" fill="none" stroke="#00f3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" />
+                <circle cx="55" cy="120" r="15" fill="#090418" stroke="#00ff9d" stroke-width="3" />
+                <circle cx="425" cy="120" r="16" fill="#090418" stroke="#ff007f" stroke-width="3" stroke-dasharray="8 5" />
+                <circle cx="230" cy="42" r="8" fill="#00f3ff" stroke="#ffffff" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="game-card-footer">
+              <span id="landing-stat-maze" class="game-card-stat tabular">1 / 30 débloqué</span>
+              <button class="primary-cta" type="button" data-launch-game="maze">Jouer</button>
+            </div>
+          </article>
+
+          <article class="game-card span-5" data-accent="magenta">
+            <div class="game-card-body">
+              <div class="game-card-meta">Clic gauche · Double-clic · Clic droit</div>
+              <h3 class="game-card-title">Cibles Laser</h3>
+              <p class="game-card-desc">Atteins les cibles néon avant qu’elles ne disparaissent en choisissant le bon type de clic : simple, double ou clic droit.</p>
+            </div>
+            <div class="game-card-preview" aria-hidden="true">
+              <svg viewBox="0 0 360 150">
+                <rect width="360" height="150" fill="#090418" />
+                <circle cx="90" cy="76" r="28" fill="rgba(0,243,255,0.14)" stroke="#00f3ff" stroke-width="3" />
+                <text x="90" y="80" text-anchor="middle" fill="#00f3ff" font-size="11" font-weight="800" font-family="Segoe UI, sans-serif">CLIC</text>
+                <circle cx="185" cy="64" r="32" fill="rgba(255,240,31,0.14)" stroke="#fff01f" stroke-width="3" stroke-dasharray="8 4" />
+                <text x="185" y="68" text-anchor="middle" fill="#fff01f" font-size="11" font-weight="800" font-family="Segoe UI, sans-serif">×2</text>
+                <circle cx="280" cy="84" r="28" fill="rgba(255,0,127,0.16)" stroke="#ff007f" stroke-width="3" />
+                <text x="280" y="88" text-anchor="middle" fill="#ff007f" font-size="10" font-weight="800" font-family="Segoe UI, sans-serif">DROIT</text>
+              </svg>
+            </div>
+            <div class="game-card-footer">
+              <span id="landing-stat-targets" class="game-card-stat tabular">Record : 0 pts</span>
+              <button class="secondary-cta" type="button" data-launch-game="targets">Jouer</button>
+            </div>
+          </article>
+
+          <article class="game-card span-6" data-accent="yellow">
+            <div class="game-card-body">
+              <div class="game-card-meta">Maintien du clic · Glisser-déposer</div>
+              <h3 class="game-card-title">Tri Cyber</h3>
+              <p class="game-card-desc">Attrape chaque module lumineux en maintenant le bouton gauche enfoncé, puis dépose-le dans le socle de même forme et couleur.</p>
+            </div>
+            <div class="game-card-preview" aria-hidden="true">
+              <svg viewBox="0 0 420 150">
+                <rect width="420" height="150" fill="#090418" />
+                <rect x="40" y="96" width="96" height="38" rx="8" fill="rgba(0,243,255,0.12)" stroke="#00f3ff" stroke-width="2.2" />
+                <rect x="162" y="96" width="96" height="38" rx="8" fill="rgba(255,0,127,0.12)" stroke="#ff007f" stroke-width="2.2" />
+                <rect x="284" y="96" width="96" height="38" rx="8" fill="rgba(255,240,31,0.12)" stroke="#fff01f" stroke-width="2.2" />
+                <circle cx="88" cy="40" r="16" fill="#00f3ff" />
+                <polygon points="210,24 227,54 193,54" fill="#ff007f" />
+                <polygon points="332,22 349,39 332,56 315,39" fill="#fff01f" />
+                <line x1="210" y1="60" x2="210" y2="90" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 4" />
+              </svg>
+            </div>
+            <div class="game-card-footer">
+              <span id="landing-stat-drag" class="game-card-stat tabular">Record : 0 pts</span>
+              <button class="secondary-cta" type="button" data-launch-game="drag">Jouer</button>
+            </div>
+          </article>
+
+          <article class="game-card span-6" data-accent="mint">
+            <div class="game-card-body">
+              <div class="game-card-meta">Suivi continu · 20 niveaux · Molette</div>
+              <h3 class="game-card-title">Orbite Stable</h3>
+              <p class="game-card-desc">Reste au cœur d’un drone en mouvement continu sur 20 trajectoires variées et ajuste l’anneau de capture grâce à la molette.</p>
+            </div>
+            <div class="game-card-preview" aria-hidden="true">
+              <svg viewBox="0 0 420 150">
+                <rect width="420" height="150" fill="#090418" />
+                <path d="M70 75 C130 20, 180 20, 210 75 C240 130, 290 130, 350 75 C290 20, 240 20, 210 75 C180 130, 130 130, 70 75 Z" fill="none" stroke="rgba(188,19,254,0.45)" stroke-width="2.5" stroke-dasharray="6 6" />
+                <circle cx="275" cy="75" r="32" fill="rgba(0,255,157,0.12)" stroke="#00ff9d" stroke-width="2.5" />
+                <circle cx="275" cy="75" r="20" fill="none" stroke="#fff01f" stroke-width="2" stroke-dasharray="5 4" />
+                <circle cx="275" cy="75" r="8" fill="#00ff9d" />
+              </svg>
+            </div>
+            <div class="game-card-footer">
+              <span id="landing-stat-orbit" class="game-card-stat tabular">1 / 20 débloqué</span>
+              <button class="secondary-cta" type="button" data-launch-game="orbit">Jouer</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="competences" aria-label="Compétences travaillées">
+        <div class="landing-section-head">
+          <div>
+            <h2 class="landing-h2">Quatre gestes clés pour être à l’aise sur ordinateur</h2>
+            <p class="landing-lead">Une progression pensée pour les séances en classe informatique comme à la maison.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <h3 class="skill-title">01. Guidage sans à-coups</h3>
+            <p class="skill-desc">Apprendre à anticiper les virages et freiner le poignet dans les couloirs étroits avant de cliquer.</p>
+          </div>
+          <div class="skill-item">
+            <h3 class="skill-title">02. Clic simple, double et droit</h3>
+            <p class="skill-desc">Distinguer rapidement le clic gauche, le double-clic rapide et le clic droit contextuel sans déplacer le curseur.</p>
+          </div>
+          <div class="skill-item">
+            <h3 class="skill-title">03. Glisser-déposer maîtrisé</h3>
+            <p class="skill-desc">Maintenir le bouton gauche enfoncé tout en déplaçant la main avec fluidité jusqu’à la zone de dépôt.</p>
+          </div>
+          <div class="skill-item">
+            <h3 class="skill-title">04. Suivi mobile et molette</h3>
+            <p class="skill-desc">Accompagner un objet en mouvement et régler avec précision grâce à la molette centrale.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conseils" aria-label="Conseils pratiques">
+        <div class="tips-strip">
+          <div class="tip-col">
+            <h3>Posture détendue</h3>
+            <p>Pose l’avant-bras sur le bureau et garde l’index souple sur le bouton gauche, sans serrer la souris.</p>
+          </div>
+          <div class="tip-col">
+            <h3>Mode Facile pour débuter</h3>
+            <p>Chaque jeu propose un mode Facile sans chrono pour comprendre la règle en toute confiance dès le CE1.</p>
+          </div>
+          <div class="tip-col">
+            <h3>100 % autonome hors ligne</h3>
+            <p>Aucun compte ni connexion requise : tes niveaux débloqués et meilleurs scores restent enregistrés sur cet ordinateur.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="landing-footer">
+        <span>Néon Académie · Parcours d'entraînement à la souris (CE1 à 6ème)</span>
+        <div class="footer-links">
+          <a href="#jeux">Les jeux</a>
+          <a href="#competences">Compétences</a>
+          <span>Progression enregistrée sur cet appareil</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MENU PRINCIPAL NÉON SOURIS ==================== -->
+    <section id="title-screen" class="hidden" aria-label="Menu principal de Néon Souris">
+      <div class="title-top-row">
+        <div class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff01f" />
+                <stop offset="55%" stop-color="#ff007f" />
+                <stop offset="100%" stop-color="#bc13fe" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="30" r="22" fill="url(#sunGrad)" />
+            <rect x="8" y="34" width="48" height="3" fill="#090418" />
+            <rect x="8" y="40" width="48" height="4" fill="#090418" />
+            <rect x="8" y="47" width="48" height="6" fill="#090418" />
+            <path d="M18 46 L28 20 L36 33 L46 16" fill="none" stroke="#00f3ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="46" cy="16" r="4" fill="#00ff9d" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+          <div class="brand-text">
+            <h1>NÉON SOURIS</h1>
+            <p class="brand-subtitle">Précision et maîtrise de la souris · Parcours CE1 à 6ème</p>
+          </div>
+        </div>
+        <div class="title-controls-group">
+          <button id="btn-back-landing" class="icon-btn" type="button">← Accueil</button>
+          <button id="btn-mute-title" class="icon-btn" type="button" aria-pressed="false" aria-label="Couper le son">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span class="mute-label">Son : Activé</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-heading">1. Choisis ton mode de jeu</h2>
+        <div class="modes-grid" role="group" aria-label="Modes de jeu">
+          <button class="mode-card" type="button" data-mode="easy" aria-pressed="false">
+            <div class="mode-title">
+              <span>Mode Facile</span>
+              <span class="mode-grade">CE1 · CE2</span>
+            </div>
+            <div class="mode-sub">Exploration sans chrono</div>
+            <p class="mode-desc">Couloirs plus larges et aucune limite de temps pour prendre confiance avec la souris.</p>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="normal" aria-pressed="true">
+            <div class="mode-title">
+              <span>Mode Normal</span>
+              <span class="mode-grade">CM1 · CM2</span>
+            </div>
+            <div class="mode-sub">Contre-la-montre</div>
+            <p class="mode-desc">Un chronomètre mesure ta vitesse sur chaque niveau et enregistre tes meilleurs temps.</p>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="hard" aria-pressed="false">
+            <div class="mode-title">
+              <span>Mode Difficile</span>
+              <span class="mode-grade">6ème · Expert</span>
+            </div>
+            <div class="mode-sub">Défi Chrono</div>
+            <p class="mode-desc">Compte à rebours dynamique calculé pour chaque labyrinthe. Si le temps tombe à zéro, tu recommences !</p>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="level-header-row">
+          <h2 class="section-heading">2. Sélectionne un niveau (1 à 30)</h2>
+          <div class="chapter-tabs" role="group" aria-label="Chapitres de niveaux">
+            <button class="chapter-tab" type="button" data-chapter="0" aria-pressed="true">1 – 10 · Bases</button>
+            <button class="chapter-tab" type="button" data-chapter="1" aria-pressed="false">11 – 20 · Maîtrise</button>
+            <button class="chapter-tab" type="button" data-chapter="2" aria-pressed="false">21 – 30 · Pro</button>
+          </div>
+          <span id="level-progress-text" class="level-progress-text tabular">1 / 30 débloqué</span>
+        </div>
+        <div id="level-grid" class="levels-grid" role="group" aria-label="Sélection du niveau"></div>
+      </div>
+
+      <div class="title-actions-row">
+        <p class="control-hint">Déplace ta souris sans cliquer · Passe par <strong>DÉPART</strong> et atteins le portail <strong>ARRIVÉE</strong> sans toucher les murs laser.</p>
+        <button id="btn-start" class="primary-cta" type="button" data-start="true">Jouer</button>
+      </div>
+    </section>
+
+    <!-- ==================== MENU PRINCIPAL ORBITE STABLE ==================== -->
+    <section id="orbit-screen" class="hidden" aria-label="Menu principal d'Orbite Stable">
+      <div class="title-top-row">
+        <div class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="#090418" stroke="#00ff9d" stroke-width="2" />
+            <ellipse cx="32" cy="32" rx="22" ry="12" fill="none" stroke="#bc13fe" stroke-width="2.2" stroke-dasharray="4 4" />
+            <circle cx="44" cy="24" r="11" fill="rgba(0,255,157,0.18)" stroke="#00ff9d" stroke-width="2.2" />
+            <circle cx="44" cy="24" r="4" fill="#ffffff" />
+          </svg>
+          <div class="brand-text">
+            <h1>ORBITE STABLE</h1>
+            <p class="brand-subtitle">Suivi continu &amp; calibration molette · 20 niveaux progressifs</p>
+          </div>
+        </div>
+        <div class="title-controls-group">
+          <button id="btn-orbit-back-landing" class="icon-btn" type="button">← Accueil</button>
+          <button id="btn-mute-orbit" class="icon-btn" type="button" aria-pressed="false" aria-label="Couper le son">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span class="mute-label">Son : Activé</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-heading">1. Choisis ton mode de jeu</h2>
+        <div class="modes-grid" role="group" aria-label="Modes d'Orbite Stable">
+          <button class="mode-card orbit-mode-card" type="button" data-mode="easy" data-orbit-mode="easy" aria-pressed="false">
+            <div class="mode-title">
+              <span>Mode Facile</span>
+              <span class="mode-grade">CE1 · CE2</span>
+            </div>
+            <div class="mode-sub">Suivi sans chrono</div>
+            <p class="mode-desc">Halo plus large, vitesse douce et aucune limite de temps pour charger le drone à 100 %.</p>
+          </button>
+
+          <button class="mode-card orbit-mode-card" type="button" data-mode="normal" data-orbit-mode="normal" aria-pressed="true">
+            <div class="mode-title">
+              <span>Mode Normal</span>
+              <span class="mode-grade">CM1 · CM2</span>
+            </div>
+            <div class="mode-sub">Charge chronométrée</div>
+            <p class="mode-desc">Atteins au moins 60 % d'énergie avant la fin du chrono ou remplis les 100 % pour un bonus.</p>
+          </button>
+
+          <button class="mode-card orbit-mode-card" type="button" data-mode="hard" data-orbit-mode="hard" aria-pressed="false">
+            <div class="mode-title">
+              <span>Mode Difficile</span>
+              <span class="mode-grade">6ème · Expert</span>
+            </div>
+            <div class="mode-sub">Haute vélocité</div>
+            <p class="mode-desc">Drone plus rapide, halo compact et calibrations fréquentes à la molette.</p>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="level-header-row">
+          <h2 class="section-heading">2. Sélectionne un niveau (1 à 20)</h2>
+          <div class="chapter-tabs" role="group" aria-label="Chapitres d'Orbite Stable">
+            <button class="chapter-tab orbit-chapter-tab" type="button" data-orbit-chapter="0" aria-pressed="true">1 – 10 · Bases</button>
+            <button class="chapter-tab orbit-chapter-tab" type="button" data-orbit-chapter="1" aria-pressed="false">11 – 20 · Maîtrise</button>
+          </div>
+          <span id="orbit-progress-text" class="level-progress-text tabular">1 / 20 débloqué</span>
+        </div>
+        <div id="orbit-level-grid" class="levels-grid" role="group" aria-label="Sélection du niveau Orbite Stable"></div>
+      </div>
+
+      <div class="title-actions-row">
+        <p class="control-hint">Maintiens ton curseur dans le halo du drone et tourne la <strong>molette</strong> quand l’anneau jaune apparaît.</p>
+        <button id="btn-orbit-start" class="primary-cta" type="button">Jouer</button>
+      </div>
+    </section>
+
+    <!-- ==================== ZONE DE JEU ==================== -->
+    <section id="game-view" class="hidden" aria-label="Zone de jeu">
+      <header id="hud">
+        <div class="hud-left">
+          <div id="hud-level-title" class="hud-level-title">Niveau 1 / 30 · L'Éveil du Néon</div>
+          <div id="hud-mode-meta" class="hud-mode-meta tabular">Mode Normal · Essais : 0</div>
+          <div id="hud-mini-diff" class="mini-diff-group hidden" role="group" aria-label="Difficulté du mini-jeu">
+            <button class="mini-diff-btn" type="button" data-mini-diff="easy" aria-pressed="false">Facile</button>
+            <button class="mini-diff-btn" type="button" data-mini-diff="normal" aria-pressed="true">Normal</button>
+            <button class="mini-diff-btn" type="button" data-mini-diff="hard" aria-pressed="false">Difficile</button>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-message" class="hud-message is-ready">Place ta souris sur DÉPART</div>
+          <div id="hud-timer-row" class="hud-timer-row">
+            <span id="hud-timer-value" class="hud-timer-value tabular">00:00.0</span>
+            <div id="timer-bar-wrap" class="timer-bar-track hidden">
+              <div id="timer-bar-fill" class="timer-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-replay" class="hud-btn" type="button" title="Recommencer (R)">Rejouer</button>
+          <button id="btn-pause" class="hud-btn" type="button" title="Mettre en pause (P ou Échap)">Pause</button>
+          <button id="btn-menu" class="hud-btn" type="button">Menu Principal</button>
+          <button id="btn-mute-hud" class="hud-btn" type="button" aria-pressed="false" aria-label="Couper le son" title="Couper ou activer le son (M)">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span class="mute-short">Son</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="stage-wrap">
+        <canvas id="game-canvas" width="900" height="600" data-testid="game-canvas" aria-label="Aire de jeu interactive"></canvas>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL PAUSE ==================== -->
+    <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <h2 id="pause-title" class="modal-title">Pause</h2>
+        <p class="modal-subtitle">Prends une respiration et garde la main détendue avant de reprendre la partie.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-cta" type="button">Reprendre</button>
+          <button id="btn-pause-replay" class="secondary-cta" type="button">Rejouer</button>
+          <button id="btn-pause-menu" class="secondary-cta" type="button">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL FIN DE PARTIE / NIVEAU ==================== -->
+    <div id="victory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal-card is-victory">
+        <h2 id="victory-title" class="modal-title">Niveau terminé !</h2>
+        <p id="victory-subtitle" class="modal-subtitle">Belle précision ! Le niveau suivant est maintenant débloqué.</p>
+        <div class="modal-stats">
+          <div class="stat-box">
+            <span id="stat-label-1" class="stat-label">Temps</span>
+            <span id="stat-time" class="stat-value tabular">00:00.0</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-label-2" class="stat-label">Meilleur</span>
+            <span id="stat-best" class="stat-value tabular">00:00.0</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-label-3" class="stat-label">Essais</span>
+            <span id="stat-attempts" class="stat-value tabular">1</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next" class="primary-cta" type="button" data-start="true">Niveau suivant</button>
+          <button id="btn-victory-replay" class="secondary-cta" type="button">Rejouer</button>
+          <button id="btn-victory-menu" class="secondary-cta" type="button">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* === PURE_GAME_LOGIC_START === */
+      const CANVAS_WIDTH = 900;
+      const CANVAS_HEIGHT = 600;
+
+      const MODES = {
+        easy: {
+          id: 'easy',
+          label: 'Mode Facile',
+          shortLabel: 'Facile',
+          corridorBonus: 7,
+          orbRadius: 6,
+          gateSpeedScale: 0.78,
+          hasTimer: false,
+          isCountdown: false
+        },
+        normal: {
+          id: 'normal',
+          label: 'Mode Normal',
+          shortLabel: 'Normal',
+          corridorBonus: 0,
+          orbRadius: 8,
+          gateSpeedScale: 1.0,
+          hasTimer: true,
+          isCountdown: false
+        },
+        hard: {
+          id: 'hard',
+          label: 'Mode Difficile',
+          shortLabel: 'Difficile',
+          corridorBonus: 0,
+          orbRadius: 9,
+          gateSpeedScale: 1.15,
+          hasTimer: true,
+          isCountdown: true
+        }
+      };
+
+      function buildWaveCapsules(halfWaves, steps, amp, hw, xStart = 95, xEnd = 805) {
+        const segs = [];
+        const midY = 300;
+        let prevX = xStart;
+        let prevY = midY;
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          const x = Math.round(xStart + (xEnd - xStart) * t);
+          const y = Math.round(midY - amp * Math.sin(t * halfWaves * Math.PI));
+          segs.push({ type: 'capsule', x1: prevX, y1: prevY, x2: x, y2: y, hw: hw });
+          prevX = x;
+          prevY = y;
+        }
+        return segs;
+      }
+
+      function buildArchCapsules() {
+        const segs = [];
+        const steps = 14;
+        const xStart = 95;
+        const xEnd = 805;
+        const baseY = 485;
+        const peakLift = 375;
+        let prevX = xStart;
+        let prevY = baseY;
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          const x = Math.round(xStart + (xEnd - xStart) * t);
+          const y = Math.round(baseY - peakLift * Math.sin(t * Math.PI));
+          segs.push({ type: 'capsule', x1: prevX, y1: prevY, x2: x, y2: y, hw: 22 });
+          prevX = x;
+          prevY = y;
+        }
+        segs.push({ type: 'rect', x1: 805, y1: 485, x2: 450, y2: 485, hw: 21 });
+        segs.push({ type: 'rect', x1: 450, y1: 485, x2: 450, y2: 320, hw: 20 });
+        return segs;
+      }
+
+      function buildClockCapsules() {
+        const segs = [];
+        const cx = 450;
+        const cy = 300;
+        const r = 215;
+        const startAng = (160 * Math.PI) / 180;
+        const totalSweep = (320 * Math.PI) / 180;
+        const steps = 14;
+        let prevX = Math.round(cx + r * Math.cos(startAng));
+        let prevY = Math.round(cy + r * Math.sin(startAng));
+        for (let i = 1; i <= steps; i++) {
+          const ang = startAng + (totalSweep * i) / steps;
+          const x = Math.round(cx + r * Math.cos(ang));
+          const y = Math.round(cy + r * Math.sin(ang));
+          segs.push({ type: 'capsule', x1: prevX, y1: prevY, x2: x, y2: y, hw: 18 });
+          prevX = x;
+          prevY = y;
+        }
+        segs.push({ type: 'capsule', x1: prevX, y1: prevY, x2: 450, y2: 300, hw: 18 });
+        return segs;
+      }
+
+      const LEVELS = [
+        {
+          id: 1,
+          name: "L'Éveil du Néon",
+          subtitle: "Couloir en L large",
+          color: "#00f3ff",
+          start: { x: 130, y: 150, r: 26 },
+          end: { x: 740, y: 460, r: 28 },
+          shapes: [
+            { type: 'rect', x1: 130, y1: 150, x2: 740, y2: 150, hw: 44 },
+            { type: 'rect', x1: 740, y1: 150, x2: 740, y2: 460, hw: 44 }
+          ],
+          gates: []
+        },
+        {
+          id: 2,
+          name: "Le Virage Outrun",
+          subtitle: "Grand demi-tour",
+          color: "#ff007f",
+          start: { x: 140, y: 140, r: 26 },
+          end: { x: 140, y: 450, r: 28 },
+          shapes: [
+            { type: 'rect', x1: 140, y1: 140, x2: 750, y2: 140, hw: 40 },
+            { type: 'rect', x1: 750, y1: 140, x2: 750, y2: 450, hw: 40 },
+            { type: 'rect', x1: 750, y1: 450, x2: 140, y2: 450, hw: 40 }
+          ],
+          gates: []
+        },
+        {
+          id: 3,
+          name: "L'Escalier Laser",
+          subtitle: "Virages à angle droit",
+          color: "#bc13fe",
+          start: { x: 110, y: 480, r: 24 },
+          end: { x: 790, y: 120, r: 26 },
+          shapes: [
+            { type: 'rect', x1: 110, y1: 480, x2: 330, y2: 480, hw: 36 },
+            { type: 'rect', x1: 330, y1: 480, x2: 330, y2: 300, hw: 36 },
+            { type: 'rect', x1: 330, y1: 300, x2: 560, y2: 300, hw: 36 },
+            { type: 'rect', x1: 560, y1: 300, x2: 560, y2: 120, hw: 36 },
+            { type: 'rect', x1: 560, y1: 120, x2: 790, y2: 120, hw: 36 }
+          ],
+          gates: []
+        },
+        {
+          id: 4,
+          name: "La Diagonale Synth",
+          subtitle: "Trajectoires en oblique",
+          color: "#00f3ff",
+          start: { x: 105, y: 460, r: 23 },
+          end: { x: 795, y: 140, r: 25 },
+          shapes: [
+            { type: 'capsule', x1: 105, y1: 460, x2: 320, y2: 175, hw: 30 },
+            { type: 'capsule', x1: 320, y1: 175, x2: 565, y2: 445, hw: 30 },
+            { type: 'capsule', x1: 565, y1: 445, x2: 795, y2: 140, hw: 30 }
+          ],
+          gates: []
+        },
+        {
+          id: 5,
+          name: "Les Ondes Chromées",
+          subtitle: "Courbes en S fluides",
+          color: "#fff01f",
+          start: { x: 95, y: 300, r: 22 },
+          end: { x: 805, y: 300, r: 24 },
+          shapes: buildWaveCapsules(3, 18, 155, 26),
+          gates: []
+        },
+        {
+          id: 6,
+          name: "Le Pont Étroit",
+          subtitle: "Passage de précision",
+          color: "#ff007f",
+          start: { x: 100, y: 470, r: 22 },
+          end: { x: 790, y: 470, r: 24 },
+          shapes: [
+            { type: 'rect', x1: 100, y1: 470, x2: 100, y2: 130, hw: 28 },
+            { type: 'rect', x1: 100, y1: 130, x2: 250, y2: 130, hw: 25 },
+            { type: 'rect', x1: 250, y1: 130, x2: 250, y2: 300, hw: 22 },
+            { type: 'rect', x1: 250, y1: 300, x2: 650, y2: 300, hw: 17 },
+            { type: 'rect', x1: 650, y1: 300, x2: 650, y2: 130, hw: 22 },
+            { type: 'rect', x1: 650, y1: 130, x2: 790, y2: 130, hw: 24 },
+            { type: 'rect', x1: 790, y1: 130, x2: 790, y2: 470, hw: 26 }
+          ],
+          gates: []
+        },
+        {
+          id: 7,
+          name: "La Porte du Temps",
+          subtitle: "Première barrière laser",
+          color: "#00f3ff",
+          start: { x: 110, y: 130, r: 22 },
+          end: { x: 790, y: 470, r: 24 },
+          shapes: [
+            { type: 'rect', x1: 110, y1: 130, x2: 110, y2: 470, hw: 26 },
+            { type: 'rect', x1: 110, y1: 470, x2: 350, y2: 470, hw: 26 },
+            { type: 'rect', x1: 350, y1: 470, x2: 350, y2: 130, hw: 26 },
+            { type: 'rect', x1: 350, y1: 130, x2: 580, y2: 130, hw: 26 },
+            { type: 'rect', x1: 580, y1: 130, x2: 580, y2: 470, hw: 26 },
+            { type: 'rect', x1: 580, y1: 470, x2: 790, y2: 470, hw: 26 }
+          ],
+          gates: [
+            { anchorX: 324, anchorY: 300, targetX: 376, targetY: 300, speed: 1.55, phase: 0, thickness: 4 }
+          ]
+        },
+        {
+          id: 8,
+          name: "La Spirale Électrique",
+          subtitle: "Labyrinthe vers le centre",
+          color: "#bc13fe",
+          start: { x: 90, y: 500, r: 20 },
+          end: { x: 470, y: 300, r: 22 },
+          shapes: [
+            { type: 'rect', x1: 90, y1: 500, x2: 90, y2: 95, hw: 22 },
+            { type: 'rect', x1: 90, y1: 95, x2: 810, y2: 95, hw: 22 },
+            { type: 'rect', x1: 810, y1: 95, x2: 810, y2: 505, hw: 22 },
+            { type: 'rect', x1: 810, y1: 505, x2: 210, y2: 505, hw: 22 },
+            { type: 'rect', x1: 210, y1: 505, x2: 210, y2: 195, hw: 22 },
+            { type: 'rect', x1: 210, y1: 195, x2: 690, y2: 195, hw: 22 },
+            { type: 'rect', x1: 690, y1: 195, x2: 690, y2: 405, hw: 22 },
+            { type: 'rect', x1: 690, y1: 405, x2: 330, y2: 405, hw: 22 },
+            { type: 'rect', x1: 330, y1: 405, x2: 330, y2: 300, hw: 22 },
+            { type: 'rect', x1: 330, y1: 300, x2: 470, y2: 300, hw: 22 }
+          ],
+          gates: [
+            { anchorX: 500, anchorY: 73, targetX: 500, targetY: 117, speed: 1.65, phase: 0.4, thickness: 4 }
+          ]
+        },
+        {
+          id: 9,
+          name: "Le Slalom Hyper-Vitesse",
+          subtitle: "Zig-zags et double laser",
+          color: "#ff007f",
+          start: { x: 95, y: 470, r: 20 },
+          end: { x: 800, y: 135, r: 22 },
+          shapes: [
+            { type: 'capsule', x1: 95, y1: 470, x2: 225, y2: 135, hw: 21 },
+            { type: 'capsule', x1: 225, y1: 135, x2: 365, y2: 470, hw: 21 },
+            { type: 'capsule', x1: 365, y1: 470, x2: 505, y2: 135, hw: 21 },
+            { type: 'capsule', x1: 505, y1: 135, x2: 645, y2: 470, hw: 21 },
+            { type: 'capsule', x1: 645, y1: 470, x2: 800, y2: 135, hw: 21 }
+          ],
+          gates: [
+            { anchorX: 274, anchorY: 311, targetX: 316, targetY: 293, speed: 1.7, phase: 0, thickness: 4 },
+            { anchorX: 554, anchorY: 311, targetX: 596, targetY: 293, speed: 1.7, phase: Math.PI, thickness: 4 }
+          ]
+        },
+        {
+          id: 10,
+          name: "Le Maître du Réseau",
+          subtitle: "Triple barrière laser",
+          color: "#fff01f",
+          start: { x: 90, y: 490, r: 19 },
+          end: { x: 800, y: 150, r: 22 },
+          shapes: [
+            { type: 'capsule', x1: 90, y1: 490, x2: 220, y2: 130, hw: 22 },
+            { type: 'rect', x1: 220, y1: 130, x2: 540, y2: 130, hw: 21 },
+            { type: 'rect', x1: 540, y1: 130, x2: 540, y2: 290, hw: 20 },
+            { type: 'rect', x1: 540, y1: 290, x2: 260, y2: 290, hw: 17 },
+            { type: 'rect', x1: 260, y1: 290, x2: 260, y2: 490, hw: 20 },
+            { type: 'rect', x1: 260, y1: 490, x2: 680, y2: 490, hw: 21 },
+            { type: 'capsule', x1: 680, y1: 490, x2: 800, y2: 150, hw: 20 }
+          ],
+          gates: [
+            { anchorX: 380, anchorY: 109, targetX: 380, targetY: 151, speed: 1.75, phase: 0, thickness: 4 },
+            { anchorX: 470, anchorY: 469, targetX: 470, targetY: 511, speed: 1.85, phase: 2.0, thickness: 4 },
+            { anchorX: 720, anchorY: 313, targetX: 760, targetY: 327, speed: 1.9, phase: 4.1, thickness: 4 }
+          ]
+        },
+        {
+          id: 11,
+          name: "Les Créneaux Néon",
+          subtitle: "Rythme en angle droit",
+          color: "#00f3ff",
+          start: { x: 90, y: 480, r: 21 },
+          end: { x: 815, y: 130, r: 23 },
+          shapes: [
+            { type: 'rect', x1: 90, y1: 480, x2: 90, y2: 130, hw: 24 },
+            { type: 'rect', x1: 90, y1: 130, x2: 245, y2: 130, hw: 24 },
+            { type: 'rect', x1: 245, y1: 130, x2: 245, y2: 480, hw: 24 },
+            { type: 'rect', x1: 245, y1: 480, x2: 410, y2: 480, hw: 24 },
+            { type: 'rect', x1: 410, y1: 480, x2: 410, y2: 130, hw: 24 },
+            { type: 'rect', x1: 410, y1: 130, x2: 575, y2: 130, hw: 24 },
+            { type: 'rect', x1: 575, y1: 130, x2: 575, y2: 480, hw: 24 },
+            { type: 'rect', x1: 575, y1: 480, x2: 740, y2: 480, hw: 24 },
+            { type: 'rect', x1: 740, y1: 480, x2: 740, y2: 130, hw: 24 },
+            { type: 'rect', x1: 740, y1: 130, x2: 815, y2: 130, hw: 24 }
+          ],
+          gates: []
+        },
+        {
+          id: 12,
+          name: "Le Sablier Chromé",
+          subtitle: "Détour diagonal",
+          color: "#ff007f",
+          start: { x: 105, y: 120, r: 21 },
+          end: { x: 105, y: 480, r: 23 },
+          shapes: [
+            { type: 'rect', x1: 105, y1: 120, x2: 785, y2: 120, hw: 24 },
+            { type: 'capsule', x1: 785, y1: 120, x2: 450, y2: 300, hw: 22 },
+            { type: 'capsule', x1: 450, y1: 300, x2: 785, y2: 480, hw: 22 },
+            { type: 'rect', x1: 785, y1: 480, x2: 105, y2: 480, hw: 24 }
+          ],
+          gates: [
+            { anchorX: 440, anchorY: 96, targetX: 440, targetY: 144, speed: 1.6, phase: 0, thickness: 4 }
+          ]
+        },
+        {
+          id: 13,
+          name: "L'Arc Électrique",
+          subtitle: "Grande arche fluide",
+          color: "#bc13fe",
+          start: { x: 95, y: 485, r: 21 },
+          end: { x: 450, y: 320, r: 23 },
+          shapes: buildArchCapsules(),
+          gates: [
+            { anchorX: 450, anchorY: 88, targetX: 450, targetY: 132, speed: 1.6, phase: 0.5, thickness: 4 }
+          ]
+        },
+        {
+          id: 14,
+          name: "Les Marches Diagonales",
+          subtitle: "Paliers et pentes",
+          color: "#fff01f",
+          start: { x: 90, y: 500, r: 20 },
+          end: { x: 790, y: 460, r: 22 },
+          shapes: [
+            { type: 'capsule', x1: 90, y1: 500, x2: 230, y2: 350, hw: 21 },
+            { type: 'rect', x1: 230, y1: 350, x2: 375, y2: 350, hw: 21 },
+            { type: 'capsule', x1: 375, y1: 350, x2: 495, y2: 145, hw: 21 },
+            { type: 'rect', x1: 495, y1: 145, x2: 640, y2: 145, hw: 21 },
+            { type: 'capsule', x1: 640, y1: 145, x2: 790, y2: 460, hw: 21 }
+          ],
+          gates: [
+            { anchorX: 300, anchorY: 329, targetX: 300, targetY: 371, speed: 1.6, phase: 0, thickness: 4 },
+            { anchorX: 565, anchorY: 124, targetX: 565, targetY: 166, speed: 1.65, phase: 2.2, thickness: 4 }
+          ]
+        },
+        {
+          id: 15,
+          name: "Le Double Pont",
+          subtitle: "Deux couloirs étroits",
+          color: "#00f3ff",
+          start: { x: 95, y: 125, r: 21 },
+          end: { x: 800, y: 500, r: 22 },
+          shapes: [
+            { type: 'rect', x1: 95, y1: 125, x2: 210, y2: 125, hw: 24 },
+            { type: 'rect', x1: 210, y1: 125, x2: 210, y2: 240, hw: 22 },
+            { type: 'rect', x1: 210, y1: 240, x2: 690, y2: 240, hw: 16 },
+            { type: 'rect', x1: 690, y1: 240, x2: 690, y2: 385, hw: 22 },
+            { type: 'rect', x1: 690, y1: 385, x2: 210, y2: 385, hw: 16 },
+            { type: 'rect', x1: 210, y1: 385, x2: 210, y2: 500, hw: 22 },
+            { type: 'rect', x1: 210, y1: 500, x2: 800, y2: 500, hw: 24 }
+          ],
+          gates: [
+            { anchorX: 480, anchorY: 476, targetX: 480, targetY: 524, speed: 1.7, phase: 0, thickness: 4 }
+          ]
+        },
+        {
+          id: 16,
+          name: "La Comète Sinusoïdale",
+          subtitle: "Double onde rapide",
+          color: "#ff007f",
+          start: { x: 90, y: 300, r: 20 },
+          end: { x: 810, y: 300, r: 22 },
+          shapes: buildWaveCapsules(4, 24, 165, 21, 90, 810),
+          gates: [
+            { anchorX: 270, anchorY: 279, targetX: 270, targetY: 321, speed: 1.65, phase: 0, thickness: 4 },
+            { anchorX: 630, anchorY: 279, targetX: 630, targetY: 321, speed: 1.65, phase: 2.8, thickness: 4 }
+          ]
+        },
+        {
+          id: 17,
+          name: "La Forteresse Hexa",
+          subtitle: "Circuit polygonal",
+          color: "#bc13fe",
+          start: { x: 110, y: 300, r: 20 },
+          end: { x: 520, y: 300, r: 22 },
+          shapes: [
+            { type: 'capsule', x1: 110, y1: 300, x2: 260, y2: 110, hw: 21 },
+            { type: 'rect', x1: 260, y1: 110, x2: 640, y2: 110, hw: 21 },
+            { type: 'capsule', x1: 640, y1: 110, x2: 790, y2: 300, hw: 21 },
+            { type: 'capsule', x1: 790, y1: 300, x2: 640, y2: 490, hw: 21 },
+            { type: 'rect', x1: 640, y1: 490, x2: 260, y2: 490, hw: 21 },
+            { type: 'rect', x1: 260, y1: 490, x2: 260, y2: 300, hw: 21 },
+            { type: 'rect', x1: 260, y1: 300, x2: 520, y2: 300, hw: 21 }
+          ],
+          gates: [
+            { anchorX: 450, anchorY: 89, targetX: 450, targetY: 131, speed: 1.7, phase: 0, thickness: 4 },
+            { anchorX: 450, anchorY: 469, targetX: 450, targetY: 511, speed: 1.7, phase: 2.5, thickness: 4 }
+          ]
+        },
+        {
+          id: 18,
+          name: "Le Peigne Laser",
+          subtitle: "Allers-retours serrés",
+          color: "#00f3ff",
+          start: { x: 90, y: 120, r: 19 },
+          end: { x: 815, y: 490, r: 21 },
+          shapes: [
+            { type: 'rect', x1: 90, y1: 120, x2: 90, y2: 490, hw: 20 },
+            { type: 'rect', x1: 90, y1: 490, x2: 240, y2: 490, hw: 20 },
+            { type: 'rect', x1: 240, y1: 490, x2: 240, y2: 120, hw: 20 },
+            { type: 'rect', x1: 240, y1: 120, x2: 390, y2: 120, hw: 20 },
+            { type: 'rect', x1: 390, y1: 120, x2: 390, y2: 490, hw: 20 },
+            { type: 'rect', x1: 390, y1: 490, x2: 540, y2: 490, hw: 20 },
+            { type: 'rect', x1: 540, y1: 490, x2: 540, y2: 120, hw: 20 },
+            { type: 'rect', x1: 540, y1: 120, x2: 690, y2: 120, hw: 20 },
+            { type: 'rect', x1: 690, y1: 120, x2: 690, y2: 490, hw: 20 },
+            { type: 'rect', x1: 690, y1: 490, x2: 815, y2: 490, hw: 20 }
+          ],
+          gates: [
+            { anchorX: 220, anchorY: 305, targetX: 260, targetY: 305, speed: 1.75, phase: 0, thickness: 4 },
+            { anchorX: 520, anchorY: 305, targetX: 560, targetY: 305, speed: 1.75, phase: 3.1, thickness: 4 }
+          ]
+        },
+        {
+          id: 19,
+          name: "L'Éclair Turbo",
+          subtitle: "Angles vifs en cascade",
+          color: "#fff01f",
+          start: { x: 95, y: 140, r: 19 },
+          end: { x: 795, y: 130, r: 21 },
+          shapes: [
+            { type: 'rect', x1: 95, y1: 140, x2: 340, y2: 140, hw: 19 },
+            { type: 'capsule', x1: 340, y1: 140, x2: 190, y2: 340, hw: 19 },
+            { type: 'rect', x1: 190, y1: 340, x2: 480, y2: 340, hw: 19 },
+            { type: 'capsule', x1: 480, y1: 340, x2: 330, y2: 505, hw: 19 },
+            { type: 'rect', x1: 330, y1: 505, x2: 660, y2: 505, hw: 19 },
+            { type: 'capsule', x1: 660, y1: 505, x2: 530, y2: 290, hw: 19 },
+            { type: 'capsule', x1: 530, y1: 290, x2: 795, y2: 130, hw: 19 }
+          ],
+          gates: [
+            { anchorX: 215, anchorY: 121, targetX: 215, targetY: 159, speed: 1.75, phase: 0, thickness: 4 },
+            { anchorX: 495, anchorY: 486, targetX: 495, targetY: 524, speed: 1.85, phase: 2.0, thickness: 4 }
+          ]
+        },
+        {
+          id: 20,
+          name: "La Double Spirale",
+          subtitle: "Dédale à trois lasers",
+          color: "#ff007f",
+          start: { x: 85, y: 510, r: 18 },
+          end: { x: 585, y: 295, r: 21 },
+          shapes: [
+            { type: 'rect', x1: 85, y1: 510, x2: 85, y2: 85, hw: 19 },
+            { type: 'rect', x1: 85, y1: 85, x2: 815, y2: 85, hw: 19 },
+            { type: 'rect', x1: 815, y1: 85, x2: 815, y2: 515, hw: 19 },
+            { type: 'rect', x1: 815, y1: 515, x2: 195, y2: 515, hw: 19 },
+            { type: 'rect', x1: 195, y1: 515, x2: 195, y2: 185, hw: 19 },
+            { type: 'rect', x1: 195, y1: 185, x2: 705, y2: 185, hw: 19 },
+            { type: 'rect', x1: 705, y1: 185, x2: 705, y2: 415, hw: 19 },
+            { type: 'rect', x1: 705, y1: 415, x2: 305, y2: 415, hw: 19 },
+            { type: 'rect', x1: 305, y1: 415, x2: 305, y2: 295, hw: 19 },
+            { type: 'rect', x1: 305, y1: 295, x2: 585, y2: 295, hw: 19 }
+          ],
+          gates: [
+            { anchorX: 450, anchorY: 66, targetX: 450, targetY: 104, speed: 1.75, phase: 0, thickness: 4 },
+            { anchorX: 450, anchorY: 496, targetX: 450, targetY: 534, speed: 1.8, phase: 2.1, thickness: 4 },
+            { anchorX: 450, anchorY: 166, targetX: 450, targetY: 204, speed: 1.85, phase: 4.2, thickness: 4 }
+          ]
+        },
+        {
+          id: 21,
+          name: "Les Diamants Jumeaux",
+          subtitle: "Double crête géométrique",
+          color: "#00f3ff",
+          start: { x: 90, y: 300, r: 18 },
+          end: { x: 680, y: 485, r: 21 },
+          shapes: [
+            { type: 'capsule', x1: 90, y1: 300, x2: 220, y2: 115, hw: 18 },
+            { type: 'capsule', x1: 220, y1: 115, x2: 360, y2: 300, hw: 18 },
+            { type: 'capsule', x1: 360, y1: 300, x2: 250, y2: 485, hw: 18 },
+            { type: 'rect', x1: 250, y1: 485, x2: 450, y2: 485, hw: 18 },
+            { type: 'capsule', x1: 450, y1: 485, x2: 550, y2: 300, hw: 18 },
+            { type: 'capsule', x1: 550, y1: 300, x2: 680, y2: 115, hw: 18 },
+            { type: 'capsule', x1: 680, y1: 115, x2: 810, y2: 300, hw: 18 },
+            { type: 'capsule', x1: 810, y1: 300, x2: 680, y2: 485, hw: 18 }
+          ],
+          gates: [
+            { anchorX: 350, anchorY: 467, targetX: 350, targetY: 503, speed: 1.8, phase: 0, thickness: 4 },
+            { anchorX: 730, anchorY: 218, targetX: 760, targetY: 197, speed: 1.85, phase: 2.6, thickness: 4 }
+          ]
+        },
+        {
+          id: 22,
+          name: "Le Couloir Micro",
+          subtitle: "Haute précision 30px",
+          color: "#bc13fe",
+          start: { x: 95, y: 120, r: 17 },
+          end: { x: 130, y: 510, r: 20 },
+          shapes: [
+            { type: 'rect', x1: 95, y1: 120, x2: 790, y2: 120, hw: 15 },
+            { type: 'rect', x1: 790, y1: 120, x2: 790, y2: 260, hw: 15 },
+            { type: 'rect', x1: 790, y1: 260, x2: 130, y2: 260, hw: 15 },
+            { type: 'rect', x1: 130, y1: 260, x2: 130, y2: 400, hw: 15 },
+            { type: 'rect', x1: 130, y1: 400, x2: 790, y2: 400, hw: 15 },
+            { type: 'rect', x1: 790, y1: 400, x2: 790, y2: 510, hw: 15 },
+            { type: 'rect', x1: 790, y1: 510, x2: 130, y2: 510, hw: 15 }
+          ],
+          gates: [
+            { anchorX: 450, anchorY: 105, targetX: 450, targetY: 135, speed: 1.85, phase: 0, thickness: 4 },
+            { anchorX: 450, anchorY: 385, targetX: 450, targetY: 415, speed: 1.85, phase: 3.1, thickness: 4 }
+          ]
+        },
+        {
+          id: 23,
+          name: "La Cascade Oblique",
+          subtitle: "Slalom serré à 3 lasers",
+          color: "#ff007f",
+          start: { x: 85, y: 130, r: 18 },
+          end: { x: 815, y: 130, r: 20 },
+          shapes: [
+            { type: 'capsule', x1: 85, y1: 130, x2: 205, y2: 480, hw: 18 },
+            { type: 'capsule', x1: 205, y1: 480, x2: 325, y2: 130, hw: 18 },
+            { type: 'capsule', x1: 325, y1: 130, x2: 450, y2: 480, hw: 18 },
+            { type: 'capsule', x1: 450, y1: 480, x2: 575, y2: 130, hw: 18 },
+            { type: 'capsule', x1: 575, y1: 130, x2: 695, y2: 480, hw: 18 },
+            { type: 'capsule', x1: 695, y1: 480, x2: 815, y2: 130, hw: 18 }
+          ],
+          gates: [
+            { anchorX: 248, anchorY: 299, targetX: 282, targetY: 311, speed: 1.85, phase: 0, thickness: 4 },
+            { anchorX: 496, anchorY: 299, targetX: 530, targetY: 311, speed: 1.85, phase: 2.1, thickness: 4 },
+            { anchorX: 738, anchorY: 299, targetX: 772, targetY: 311, speed: 1.85, phase: 4.2, thickness: 4 }
+          ]
+        },
+        {
+          id: 24,
+          name: "L'Horloge Cosmique",
+          subtitle: "Orbite vers le noyau",
+          color: "#fff01f",
+          start: { x: 248, y: 374, r: 18 },
+          end: { x: 450, y: 300, r: 21 },
+          shapes: buildClockCapsules(),
+          gates: [
+            { anchorX: 450, anchorY: 67, targetX: 450, targetY: 103, speed: 1.85, phase: 0, thickness: 4 },
+            { anchorX: 647, anchorY: 300, targetX: 683, targetY: 300, speed: 1.85, phase: 2.0, thickness: 4 },
+            { anchorX: 450, anchorY: 497, targetX: 450, targetY: 533, speed: 1.85, phase: 4.0, thickness: 4 }
+          ]
+        },
+        {
+          id: 25,
+          name: "Le Labyrinthe en T",
+          subtitle: "Couloirs symétriques",
+          color: "#00f3ff",
+          start: { x: 95, y: 300, r: 17 },
+          end: { x: 120, y: 495, r: 20 },
+          shapes: [
+            { type: 'rect', x1: 95, y1: 300, x2: 210, y2: 300, hw: 17 },
+            { type: 'rect', x1: 210, y1: 300, x2: 210, y2: 110, hw: 17 },
+            { type: 'rect', x1: 210, y1: 110, x2: 780, y2: 110, hw: 17 },
+            { type: 'rect', x1: 780, y1: 110, x2: 780, y2: 235, hw: 17 },
+            { type: 'rect', x1: 780, y1: 235, x2: 330, y2: 235, hw: 17 },
+            { type: 'rect', x1: 330, y1: 235, x2: 330, y2: 365, hw: 17 },
+            { type: 'rect', x1: 330, y1: 365, x2: 780, y2: 365, hw: 17 },
+            { type: 'rect', x1: 780, y1: 365, x2: 780, y2: 495, hw: 17 },
+            { type: 'rect', x1: 780, y1: 495, x2: 120, y2: 495, hw: 17 }
+          ],
+          gates: [
+            { anchorX: 500, anchorY: 93, targetX: 500, targetY: 127, speed: 1.85, phase: 0, thickness: 4 },
+            { anchorX: 550, anchorY: 218, targetX: 550, targetY: 252, speed: 1.9, phase: 2.2, thickness: 4 },
+            { anchorX: 450, anchorY: 478, targetX: 450, targetY: 512, speed: 1.9, phase: 4.4, thickness: 4 }
+          ]
+        },
+        {
+          id: 26,
+          name: "La Vague Frénétique",
+          subtitle: "Ondulation haute précision",
+          color: "#bc13fe",
+          start: { x: 85, y: 300, r: 17 },
+          end: { x: 815, y: 300, r: 20 },
+          shapes: buildWaveCapsules(5, 28, 165, 17, 85, 815),
+          gates: [
+            { anchorX: 231, anchorY: 283, targetX: 231, targetY: 317, speed: 1.9, phase: 0, thickness: 4 },
+            { anchorX: 523, anchorY: 283, targetX: 523, targetY: 317, speed: 1.9, phase: 2.1, thickness: 4 },
+            { anchorX: 669, anchorY: 283, targetX: 669, targetY: 317, speed: 1.9, phase: 4.2, thickness: 4 }
+          ]
+        },
+        {
+          id: 27,
+          name: "Le Serpentin Chromé",
+          subtitle: "Six colonnes laser",
+          color: "#ff007f",
+          start: { x: 90, y: 495, r: 17 },
+          end: { x: 765, y: 495, r: 20 },
+          shapes: [
+            { type: 'rect', x1: 90, y1: 495, x2: 90, y2: 105, hw: 16 },
+            { type: 'rect', x1: 90, y1: 105, x2: 225, y2: 105, hw: 16 },
+            { type: 'rect', x1: 225, y1: 105, x2: 225, y2: 495, hw: 16 },
+            { type: 'rect', x1: 225, y1: 495, x2: 360, y2: 495, hw: 16 },
+            { type: 'rect', x1: 360, y1: 495, x2: 360, y2: 105, hw: 16 },
+            { type: 'rect', x1: 360, y1: 105, x2: 495, y2: 105, hw: 16 },
+            { type: 'rect', x1: 495, y1: 105, x2: 495, y2: 495, hw: 16 },
+            { type: 'rect', x1: 495, y1: 495, x2: 630, y2: 495, hw: 16 },
+            { type: 'rect', x1: 630, y1: 495, x2: 630, y2: 105, hw: 16 },
+            { type: 'rect', x1: 630, y1: 105, x2: 765, y2: 105, hw: 16 },
+            { type: 'rect', x1: 765, y1: 105, x2: 765, y2: 495, hw: 16 }
+          ],
+          gates: [
+            { anchorX: 209, anchorY: 300, targetX: 241, targetY: 300, speed: 1.9, phase: 0, thickness: 4 },
+            { anchorX: 479, anchorY: 300, targetX: 511, targetY: 300, speed: 1.9, phase: 2.0, thickness: 4 },
+            { anchorX: 749, anchorY: 300, targetX: 781, targetY: 300, speed: 1.9, phase: 4.0, thickness: 4 }
+          ]
+        },
+        {
+          id: 28,
+          name: "La Matrice Diagonale",
+          subtitle: "Quatre barrières synchronisées",
+          color: "#fff01f",
+          start: { x: 90, y: 120, r: 17 },
+          end: { x: 810, y: 120, r: 20 },
+          shapes: [
+            { type: 'rect', x1: 90, y1: 120, x2: 320, y2: 120, hw: 16 },
+            { type: 'capsule', x1: 320, y1: 120, x2: 180, y2: 300, hw: 16 },
+            { type: 'rect', x1: 180, y1: 300, x2: 440, y2: 300, hw: 16 },
+            { type: 'capsule', x1: 440, y1: 300, x2: 280, y2: 490, hw: 16 },
+            { type: 'rect', x1: 280, y1: 490, x2: 580, y2: 490, hw: 16 },
+            { type: 'capsule', x1: 580, y1: 490, x2: 720, y2: 300, hw: 16 },
+            { type: 'capsule', x1: 720, y1: 300, x2: 560, y2: 120, hw: 16 },
+            { type: 'rect', x1: 560, y1: 120, x2: 810, y2: 120, hw: 16 }
+          ],
+          gates: [
+            { anchorX: 205, anchorY: 104, targetX: 205, targetY: 136, speed: 1.9, phase: 0, thickness: 4 },
+            { anchorX: 310, anchorY: 284, targetX: 310, targetY: 316, speed: 1.95, phase: 1.5, thickness: 4 },
+            { anchorX: 430, anchorY: 474, targetX: 430, targetY: 506, speed: 1.95, phase: 3.1, thickness: 4 },
+            { anchorX: 685, anchorY: 104, targetX: 685, targetY: 136, speed: 2.0, phase: 4.7, thickness: 4 }
+          ]
+        },
+        {
+          id: 29,
+          name: "L'Abysse de Néon",
+          subtitle: "Triple spirale serrée",
+          color: "#00f3ff",
+          start: { x: 80, y: 515, r: 17 },
+          end: { x: 510, y: 295, r: 20 },
+          shapes: [
+            { type: 'rect', x1: 80, y1: 515, x2: 80, y2: 85, hw: 16 },
+            { type: 'rect', x1: 80, y1: 85, x2: 820, y2: 85, hw: 16 },
+            { type: 'rect', x1: 820, y1: 85, x2: 820, y2: 515, hw: 16 },
+            { type: 'rect', x1: 820, y1: 515, x2: 175, y2: 515, hw: 16 },
+            { type: 'rect', x1: 175, y1: 515, x2: 175, y2: 180, hw: 16 },
+            { type: 'rect', x1: 175, y1: 180, x2: 725, y2: 180, hw: 16 },
+            { type: 'rect', x1: 725, y1: 180, x2: 725, y2: 420, hw: 16 },
+            { type: 'rect', x1: 725, y1: 420, x2: 270, y2: 420, hw: 16 },
+            { type: 'rect', x1: 270, y1: 420, x2: 270, y2: 295, hw: 16 },
+            { type: 'rect', x1: 270, y1: 295, x2: 510, y2: 295, hw: 16 }
+          ],
+          gates: [
+            { anchorX: 450, anchorY: 69, targetX: 450, targetY: 101, speed: 1.9, phase: 0, thickness: 4 },
+            { anchorX: 450, anchorY: 499, targetX: 450, targetY: 531, speed: 1.95, phase: 1.6, thickness: 4 },
+            { anchorX: 450, anchorY: 164, targetX: 450, targetY: 196, speed: 2.0, phase: 3.2, thickness: 4 },
+            { anchorX: 390, anchorY: 279, targetX: 390, targetY: 311, speed: 2.05, phase: 4.8, thickness: 4 }
+          ]
+        },
+        {
+          id: 30,
+          name: "L'Ultime Horizon",
+          subtitle: "Grand défi final",
+          color: "#ff007f",
+          start: { x: 85, y: 505, r: 17 },
+          end: { x: 765, y: 480, r: 21 },
+          shapes: [
+            { type: 'capsule', x1: 85, y1: 505, x2: 195, y2: 120, hw: 18 },
+            { type: 'rect', x1: 195, y1: 120, x2: 490, y2: 120, hw: 17 },
+            { type: 'rect', x1: 490, y1: 120, x2: 490, y2: 260, hw: 16 },
+            { type: 'rect', x1: 490, y1: 260, x2: 230, y2: 260, hw: 14 },
+            { type: 'rect', x1: 230, y1: 260, x2: 230, y2: 505, hw: 16 },
+            { type: 'rect', x1: 230, y1: 505, x2: 590, y2: 505, hw: 17 },
+            { type: 'capsule', x1: 590, y1: 505, x2: 700, y2: 140, hw: 16 },
+            { type: 'capsule', x1: 700, y1: 140, x2: 815, y2: 300, hw: 17 },
+            { type: 'capsule', x1: 815, y1: 300, x2: 765, y2: 480, hw: 19 }
+          ],
+          gates: [
+            { anchorX: 340, anchorY: 103, targetX: 340, targetY: 137, speed: 1.95, phase: 0, thickness: 4 },
+            { anchorX: 214, anchorY: 385, targetX: 246, targetY: 385, speed: 2.0, phase: 1.6, thickness: 4 },
+            { anchorX: 410, anchorY: 488, targetX: 410, targetY: 522, speed: 2.0, phase: 3.1, thickness: 4 },
+            { anchorX: 628, anchorY: 318, targetX: 662, targetY: 328, speed: 2.05, phase: 4.7, thickness: 4 }
+          ]
+        }
+      ];
+
+      function clamp(val, min, max) {
+        return val < min ? min : val > max ? max : val;
+      }
+
+      function distPointToSegment(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq === 0) {
+          return Math.hypot(px - x1, py - y1);
+        }
+        const t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+        const projX = x1 + t * dx;
+        const projY = y1 + t * dy;
+        return Math.hypot(px - projX, py - projY);
+      }
+
+      function distSegmentToSegment(ax, ay, bx, by, cx, cy, dx, dy) {
+        // Check segment intersection first
+        const rX = bx - ax;
+        const rY = by - ay;
+        const sX = dx - cx;
+        const sY = dy - cy;
+        const denom = rX * sY - rY * sX;
+        const uNum = (cx - ax) * rY - (cy - ay) * rX;
+        const tNum = (cx - ax) * sY - (cy - ay) * sX;
+
+        if (denom !== 0) {
+          const t = tNum / denom;
+          const u = uNum / denom;
+          if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
+            return 0;
+          }
+        }
+        return Math.min(
+          distPointToSegment(ax, ay, cx, cy, dx, dy),
+          distPointToSegment(bx, by, cx, cy, dx, dy),
+          distPointToSegment(cx, cy, ax, ay, bx, by),
+          distPointToSegment(dx, dy, ax, ay, bx, by)
+        );
+      }
+
+      function getRectBounds(shape, expand) {
+        const minX = Math.min(shape.x1, shape.x2) - (shape.hw + expand);
+        const maxX = Math.max(shape.x1, shape.x2) + (shape.hw + expand);
+        const minY = Math.min(shape.y1, shape.y2) - (shape.hw + expand);
+        const maxY = Math.max(shape.y1, shape.y2) + (shape.hw + expand);
+        return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+      }
+
+      function signedDistToShape(px, py, shape, bonus) {
+        if (shape.type === 'rect') {
+          const r = getRectBounds(shape, bonus);
+          const dx = Math.max(r.x - px, 0, px - (r.x + r.w));
+          const dy = Math.max(r.y - py, 0, py - (r.y + r.h));
+          if (dx > 0 || dy > 0) {
+            return Math.hypot(dx, dy);
+          }
+          return -Math.min(px - r.x, r.x + r.w - px, py - r.y, r.y + r.h - py);
+        }
+        return distPointToSegment(px, py, shape.x1, shape.y1, shape.x2, shape.y2) - (shape.hw + bonus);
+      }
+
+      function signedDistToCorridor(px, py, level, modeId) {
+        const mode = MODES[modeId] || MODES.normal;
+        const bonus = mode.corridorBonus;
+        let minDist = Infinity;
+        for (let i = 0; i < level.shapes.length; i++) {
+          const d = signedDistToShape(px, py, level.shapes[i], bonus);
+          if (d < minDist) {
+            minDist = d;
+          }
+        }
+        return minDist;
+      }
+
+      function computeGateSegment(gate, elapsedSec, modeId) {
+        const mode = MODES[modeId] || MODES.normal;
+        // Oscillate between open (0) and closed (1), holding open briefly for kid-friendly timing
+        const raw = 0.5 + 0.62 * Math.sin(elapsedSec * gate.speed * mode.gateSpeedScale + gate.phase);
+        const factor = clamp(raw, 0, 1);
+        const x2 = gate.anchorX + (gate.targetX - gate.anchorX) * factor;
+        const y2 = gate.anchorY + (gate.targetY - gate.anchorY) * factor;
+        return {
+          x1: gate.anchorX,
+          y1: gate.anchorY,
+          x2: x2,
+          y2: y2,
+          factor: factor,
+          active: factor > 0.08
+        };
+      }
+
+      function checkSweptCollision(x0, y0, x1, y1, level, modeId, elapsedSec) {
+        const mode = MODES[modeId] || MODES.normal;
+        const orbR = mode.orbRadius;
+
+        // 1. Check moving laser gates using exact segment-to-segment distance
+        for (let g = 0; g < level.gates.length; g++) {
+          const gate = level.gates[g];
+          const seg = computeGateSegment(gate, elapsedSec, modeId);
+          if (!seg.active) continue;
+          const d = distSegmentToSegment(x0, y0, x1, y1, seg.x1, seg.y1, seg.x2, seg.y2);
+          if (d <= orbR + gate.thickness) {
+            return {
+              hit: true,
+              reason: 'gate',
+              hitX: (x0 + x1) * 0.5,
+              hitY: (y0 + y1) * 0.5
+            };
+          }
+        }
+
+        // 2. Swept corridor containment check (2px step prevents tunneling at any mouse speed)
+        const moveDist = Math.hypot(x1 - x0, y1 - y0);
+        const steps = Math.max(1, Math.ceil(moveDist / 2));
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const px = x0 + (x1 - x0) * t;
+          const py = y0 + (y1 - y0) * t;
+          if (px < orbR || px > CANVAS_WIDTH - orbR || py < orbR || py > CANVAS_HEIGHT - orbR) {
+            return { hit: true, reason: 'wall', hitX: px, hitY: py };
+          }
+          const sd = signedDistToCorridor(px, py, level, modeId);
+          if (sd > -orbR) {
+            return { hit: true, reason: 'wall', hitX: px, hitY: py };
+          }
+        }
+
+        return { hit: false, reason: null, hitX: x1, hitY: y1 };
+      }
+
+      function computeLevelPathLength(level) {
+        let len = 0;
+        for (let i = 0; i < level.shapes.length; i++) {
+          const s = level.shapes[i];
+          len += Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+        }
+        return len;
+      }
+
+      function countSharpTurns(level) {
+        let turns = 0;
+        for (let i = 1; i < level.shapes.length; i++) {
+          const a = level.shapes[i - 1];
+          const b = level.shapes[i];
+          const ax = a.x2 - a.x1;
+          const ay = a.y2 - a.y1;
+          const bx = b.x2 - b.x1;
+          const by = b.y2 - b.y1;
+          const la = Math.hypot(ax, ay);
+          const lb = Math.hypot(bx, by);
+          if (la > 0 && lb > 0) {
+            const dot = (ax * bx + ay * by) / (la * lb);
+            if (dot < 0.92) turns += 1;
+          }
+        }
+        return turns;
+      }
+
+      function computeHardTimeLimit(level) {
+        const len = computeLevelPathLength(level);
+        const turns = countSharpTurns(level);
+        const gateWait = level.gates.length * 2.8;
+        const raw = len / 78 + turns * 0.65 + gateWait + 3.5;
+        return Math.round(clamp(raw, 12, 48));
+      }
+
+      function formatTime(seconds) {
+        const safe = Math.max(0, seconds);
+        const mins = Math.floor(safe / 60);
+        const secs = Math.floor(safe % 60);
+        const tenths = Math.floor((safe * 10) % 10);
+        const mm = mins < 10 ? '0' + mins : '' + mins;
+        const ss = secs < 10 ? '0' + secs : '' + secs;
+        return mm + ':' + ss + '.' + tenths;
+      }
+
+      /* ---------- CIBLES LASER PURE LOGIC ---------- */
+      const DOUBLE_CLICK_WINDOW_SEC = 0.52;
+
+      const TARGET_TYPES = {
+        left: { id: 'left', clicksNeeded: 1, button: 0, points: 100, color: '#00f3ff', label: 'CLIC' },
+        double: { id: 'double', clicksNeeded: 2, button: 0, points: 180, color: '#fff01f', label: '×2' },
+        right: { id: 'right', clicksNeeded: 1, button: 2, points: 220, color: '#ff007f', label: 'DROIT' }
+      };
+
+      function evaluateTargetClick(targetTypeId, buttonUsed, currentClicks, elapsedSinceFirstClickSec = 0, maxDoubleWindowSec = DOUBLE_CLICK_WINDOW_SEC) {
+        const spec = TARGET_TYPES[targetTypeId] || TARGET_TYPES.left;
+        if (buttonUsed !== spec.button) {
+          return { status: 'wrong', nextClicks: 0 };
+        }
+        if (spec.id === 'double' && currentClicks >= 1 && elapsedSinceFirstClickSec > maxDoubleWindowSec) {
+          return { status: 'too_slow', nextClicks: 1 };
+        }
+        const nextClicks = currentClicks + 1;
+        if (nextClicks >= spec.clicksNeeded) {
+          return { status: 'hit', nextClicks: nextClicks };
+        }
+        return { status: 'progress', nextClicks: nextClicks };
+      }
+
+      function computeTargetScore(basePoints, combo) {
+        const safeCombo = clamp(combo, 0, 10);
+        return Math.round(basePoints * (1 + safeCombo * 0.15));
+      }
+
+      /* ---------- TRI CYBER & MOUVEMENT ALÉATOIRE PURE LOGIC ---------- */
+      const DOCK_BAYS = [
+        { id: 'cyan', label: 'CYAN', shape: 'circle', color: '#00f3ff', x: 110, y: 445, w: 200, h: 115 },
+        { id: 'magenta', label: 'MAGENTA', shape: 'triangle', color: '#ff007f', x: 350, y: 445, w: 200, h: 115 },
+        { id: 'yellow', label: 'JAUNE', shape: 'diamond', color: '#fff01f', x: 590, y: 445, w: 200, h: 115 }
+      ];
+
+      function stepMovingEntity(ent, dt, minX, maxX, minY, maxY, jitterFn) {
+        if (!ent || (ent.vx === 0 && ent.vy === 0)) return ent;
+        ent.turnTimer = (ent.turnTimer || 0) - dt;
+        if (ent.turnTimer <= 0 && typeof jitterFn === 'function') {
+          const speed = Math.hypot(ent.vx, ent.vy);
+          const angle = Math.atan2(ent.vy, ent.vx) + (jitterFn() - 0.5) * 1.55;
+          ent.vx = Math.cos(angle) * speed;
+          ent.vy = Math.sin(angle) * speed;
+          ent.turnTimer = 0.75 + jitterFn() * 1.1;
+        }
+        ent.x += ent.vx * dt;
+        ent.y += ent.vy * dt;
+        if (ent.x < minX) {
+          ent.x = minX;
+          ent.vx = Math.abs(ent.vx);
+        } else if (ent.x > maxX) {
+          ent.x = maxX;
+          ent.vx = -Math.abs(ent.vx);
+        }
+        if (ent.y < minY) {
+          ent.y = minY;
+          ent.vy = Math.abs(ent.vy);
+        } else if (ent.y > maxY) {
+          ent.y = maxY;
+          ent.vy = -Math.abs(ent.vy);
+        }
+        return ent;
+      }
+
+      function findHoveredDock(x, y, bays) {
+        const list = bays || DOCK_BAYS;
+        for (let i = 0; i < list.length; i++) {
+          const b = list[i];
+          if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
+            return b;
+          }
+        }
+        return null;
+      }
+
+      function checkDropMatch(moduleColorId, dock) {
+        return Boolean(dock && dock.id === moduleColorId);
+      }
+
+      /* ---------- ORBITE STABLE PURE LOGIC (20 NIVEAUX) ---------- */
+      const ORBIT_LEVELS = [
+        { id: 1, name: 'Orbe Tranquille', subtitle: 'Cercle large', pattern: 'ellipse', speed: 0.48, captureRadius: 56, duration: 28, wheelEnabled: false, wheelFreq: 99, color: '#00ff9d' },
+        { id: 2, name: 'Pendule Doux', subtitle: 'Va-et-vient horizontal', pattern: 'pendulumH', speed: 0.56, captureRadius: 54, duration: 28, wheelEnabled: false, wheelFreq: 99, color: '#00f3ff' },
+        { id: 3, name: 'Première Molette', subtitle: 'Onde + molette', pattern: 'sineWave', speed: 0.56, captureRadius: 52, duration: 32, wheelEnabled: true, wheelFreq: 7.0, color: '#00ff9d' },
+        { id: 4, name: 'Grand Huit', subtitle: 'Boucle infinie', pattern: 'fig8', speed: 0.58, captureRadius: 50, duration: 34, wheelEnabled: true, wheelFreq: 6.8, color: '#fff01f' },
+        { id: 5, name: 'Orbite Penchée', subtitle: 'Ellipse diagonale', pattern: 'tiltedEllipse', speed: 0.64, captureRadius: 48, duration: 34, wheelEnabled: true, wheelFreq: 6.4, color: '#bc13fe' },
+        { id: 6, name: 'Trèfle Lumineux', subtitle: 'Trois pétales', pattern: 'clover3', speed: 0.62, captureRadius: 46, duration: 35, wheelEnabled: true, wheelFreq: 6.2, color: '#00f3ff' },
+        { id: 7, name: 'Papillon Laser', subtitle: 'Courbe harmonique', pattern: 'butterfly', speed: 0.66, captureRadius: 46, duration: 35, wheelEnabled: true, wheelFreq: 6.0, color: '#ff007f' },
+        { id: 8, name: 'Spirale Vive', subtitle: 'Rayon respirant', pattern: 'breathing', speed: 0.70, captureRadius: 45, duration: 36, wheelEnabled: true, wheelFreq: 5.8, color: '#00ff9d' },
+        { id: 9, name: 'Ondes Croisées', subtitle: 'Lissajous 3:4', pattern: 'lissajous34', speed: 0.68, captureRadius: 44, duration: 36, wheelEnabled: true, wheelFreq: 5.6, color: '#fff01f' },
+        { id: 10, name: 'Étoile Polaire', subtitle: 'Quatre pointes', pattern: 'star4', speed: 0.72, captureRadius: 43, duration: 38, wheelEnabled: true, wheelFreq: 5.4, color: '#00f3ff' },
+        { id: 11, name: 'Ascenseur Vertical', subtitle: 'Oscillation 8 vertical', pattern: 'vertical8', speed: 0.76, captureRadius: 42, duration: 38, wheelEnabled: true, wheelFreq: 5.2, color: '#bc13fe' },
+        { id: 12, name: 'Anneau Solaire', subtitle: 'Rotation rapide', pattern: 'ellipse', speed: 0.86, captureRadius: 41, duration: 38, wheelEnabled: true, wheelFreq: 5.0, color: '#fff01f' },
+        { id: 13, name: 'Noeud 2:3', subtitle: 'Double boucle', pattern: 'lissajous23', speed: 0.78, captureRadius: 40, duration: 40, wheelEnabled: true, wheelFreq: 4.9, color: '#ff007f' },
+        { id: 14, name: 'Rosace 5', subtitle: 'Cinq pétales', pattern: 'rose5', speed: 0.74, captureRadius: 39, duration: 40, wheelEnabled: true, wheelFreq: 4.8, color: '#00ff9d' },
+        { id: 15, name: 'Slalom Rapide', subtitle: 'Balancier vif', pattern: 'pendulumH', speed: 0.92, captureRadius: 39, duration: 40, wheelEnabled: true, wheelFreq: 4.6, color: '#00f3ff' },
+        { id: 16, name: 'Tissage 4:3', subtitle: 'Grille orbitale', pattern: 'lissajous43', speed: 0.80, captureRadius: 38, duration: 40, wheelEnabled: true, wheelFreq: 4.5, color: '#bc13fe' },
+        { id: 17, name: 'Double Vortex', subtitle: 'Pulses croisés', pattern: 'doubleVortex', speed: 0.84, captureRadius: 37, duration: 42, wheelEnabled: true, wheelFreq: 4.4, color: '#fff01f' },
+        { id: 18, name: 'Nébuleuse Fluide', subtitle: 'Déphasage souple', pattern: 'nebula', speed: 0.88, captureRadius: 36, duration: 42, wheelEnabled: true, wheelFreq: 4.2, color: '#ff007f' },
+        { id: 19, name: 'Croix Stellaire', subtitle: 'Diagonales rapides', pattern: 'crossX', speed: 0.94, captureRadius: 35, duration: 44, wheelEnabled: true, wheelFreq: 4.0, color: '#00f3ff' },
+        { id: 20, name: 'Cybernova Finale', subtitle: 'Maîtrise totale', pattern: 'cybernova', speed: 0.98, captureRadius: 34, duration: 45, wheelEnabled: true, wheelFreq: 3.8, color: '#00ff9d' }
+      ];
+
+      function computeOrbiterPosition(timeSec, difficultyId, levelIndex = 0) {
+        const lvl = ORBIT_LEVELS[clamp(Math.floor(levelIndex || 0), 0, ORBIT_LEVELS.length - 1)];
+        const diffScale = { easy: 0.78, normal: 1.0, hard: 1.24 }[difficultyId] || 1.0;
+        const t = timeSec * lvl.speed * diffScale;
+        const cx = 450;
+        const cy = 322;
+        let dx = 0;
+        let dy = 0;
+
+        switch (lvl.pattern) {
+          case 'ellipse':
+            dx = 260 * Math.cos(t);
+            dy = 155 * Math.sin(t);
+            break;
+          case 'pendulumH':
+            dx = 295 * Math.sin(t);
+            dy = 85 * Math.sin(t * 2);
+            break;
+          case 'sineWave':
+            dx = 285 * Math.sin(t * 0.85);
+            dy = 140 * Math.cos(t * 1.7);
+            break;
+          case 'fig8':
+            dx = 275 * Math.sin(t);
+            dy = 150 * Math.sin(t * 2);
+            break;
+          case 'tiltedEllipse':
+            dx = 240 * Math.cos(t) - 110 * Math.sin(t);
+            dy = 135 * Math.sin(t) + 70 * Math.cos(t);
+            break;
+          case 'clover3': {
+            const r = 130 + 65 * Math.cos(t * 3);
+            dx = r * 1.35 * Math.cos(t);
+            dy = r * 0.92 * Math.sin(t);
+            break;
+          }
+          case 'butterfly':
+            dx = 250 * Math.sin(t) + 60 * Math.sin(t * 3);
+            dy = 145 * Math.cos(t * 2);
+            break;
+          case 'breathing': {
+            const r = 130 + 65 * Math.sin(t * 2.2);
+            dx = r * 1.4 * Math.cos(t);
+            dy = r * 0.92 * Math.sin(t);
+            break;
+          }
+          case 'lissajous34':
+            dx = 275 * Math.sin(t * 1.5);
+            dy = 165 * Math.sin(t * 2.0 + 0.5);
+            break;
+          case 'star4':
+            dx = 235 * Math.cos(t) + 55 * Math.cos(t * 3);
+            dy = 140 * Math.sin(t) - 45 * Math.sin(t * 3);
+            break;
+          case 'vertical8':
+            dx = 210 * Math.sin(t * 2);
+            dy = 175 * Math.sin(t);
+            break;
+          case 'lissajous23':
+            dx = 280 * Math.sin(t);
+            dy = 165 * Math.sin(t * 1.5 + 0.4);
+            break;
+          case 'rose5': {
+            const r = 125 + 68 * Math.cos(t * 5);
+            dx = r * 1.36 * Math.cos(t);
+            dy = r * 0.92 * Math.sin(t);
+            break;
+          }
+          case 'lissajous43':
+            dx = 280 * Math.sin(t * 2 + 0.35);
+            dy = 168 * Math.sin(t * 1.5);
+            break;
+          case 'doubleVortex':
+            dx = 215 * Math.cos(t) + 75 * Math.sin(t * 2.5);
+            dy = 135 * Math.sin(t) + 52 * Math.cos(t * 2.5);
+            break;
+          case 'nebula':
+            dx = 230 * Math.sin(t * 1.1) + 60 * Math.cos(t * 2.3);
+            dy = 140 * Math.cos(t * 0.9) + 48 * Math.sin(t * 2.7);
+            break;
+          case 'crossX':
+            dx = 275 * Math.cos(t) * Math.abs(Math.cos(t * 0.5)) + 60 * Math.sin(t * 2);
+            dy = 165 * Math.sin(t * 2);
+            break;
+          case 'cybernova':
+          default:
+            dx = 225 * Math.sin(t * 1.3) + 68 * Math.cos(t * 2.6);
+            dy = 135 * Math.cos(t * 1.1) + 54 * Math.sin(t * 3.1);
+            break;
+        }
+
+        return {
+          x: clamp(cx + dx, 110, 790),
+          y: clamp(cy + dy, 96, 515)
+        };
+      }
+
+      function clampWheelRadius(currentR, deltaY, minR, maxR) {
+        const dir = deltaY === 0 ? 0 : deltaY < 0 ? 1 : -1;
+        return clamp(currentR + dir * 6, minR, maxR);
+      }
+
+      function isWheelAligned(currentR, targetR, tolerance) {
+        return Math.abs(currentR - targetR) <= tolerance;
+      }
+      /* === PURE_GAME_LOGIC_END === */
+
+      window.__NEON_SOURIS_ENGINE__ = {
+        CANVAS_WIDTH,
+        CANVAS_HEIGHT,
+        MODES,
+        LEVELS,
+        distPointToSegment,
+        distSegmentToSegment,
+        signedDistToCorridor,
+        computeGateSegment,
+        checkSweptCollision,
+        computeLevelPathLength,
+        computeHardTimeLimit,
+        formatTime,
+        DOUBLE_CLICK_WINDOW_SEC,
+        TARGET_TYPES,
+        evaluateTargetClick,
+        computeTargetScore,
+        DOCK_BAYS,
+        stepMovingEntity,
+        findHoveredDock,
+        checkDropMatch,
+        ORBIT_LEVELS,
+        computeOrbiterPosition,
+        clampWheelRadius,
+        isWheelAligned
+      };
+
+      /* ================= WEB AUDIO RETRO SYNTH ================= */
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+        }
+
+        ensureCtx() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        setMuted(nextMuted) {
+          this.muted = nextMuted;
+        }
+
+        playTone(freqStart, freqEnd, duration, type, volume, delay = 0) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freqStart, now);
+          if (freqEnd !== freqStart) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        playUiClick() {
+          this.playTone(540, 720, 0.06, 'triangle', 0.07);
+        }
+
+        playStart() {
+          this.playTone(330, 660, 0.14, 'triangle', 0.11, 0);
+          this.playTone(660, 880, 0.12, 'sine', 0.08, 0.08);
+        }
+
+        playWallHit() {
+          this.playTone(170, 58, 0.22, 'sawtooth', 0.14, 0);
+          this.playTone(125, 45, 0.18, 'square', 0.08, 0.02);
+        }
+
+        playCountdownBeep(isFinal) {
+          const f = isFinal ? 880 : 620;
+          this.playTone(f, f * 0.96, 0.1, 'square', 0.075, 0);
+        }
+
+        playTargetHit(combo) {
+          const base = 440 + Math.min(combo, 8) * 55;
+          this.playTone(base, base * 1.25, 0.11, 'triangle', 0.1, 0);
+        }
+
+        playDropSuccess() {
+          this.playTone(523.25, 659.25, 0.12, 'triangle', 0.1, 0);
+        }
+
+        playWheelLock() {
+          this.playTone(587.33, 880, 0.14, 'sine', 0.11, 0);
+        }
+
+        playWin() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          for (let i = 0; i < notes.length; i++) {
+            this.playTone(notes[i], notes[i], 0.16, 'triangle', 0.11, i * 0.085);
+          }
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      /* ================= STORAGE ================= */
+      const STORAGE_KEY = 'neon_souris_save_v1';
+      function loadSave() {
+        const fallback = {
+          unlocked: { easy: 1, normal: 1, hard: 1 },
+          bestTimes: { easy: {}, normal: {}, hard: {} },
+          orbitUnlocked: { easy: 1, normal: 1, hard: 1 },
+          orbitBest: { easy: {}, normal: {}, hard: {} },
+          miniScores: { targets: 0, drag: 0, orbit: 0 },
+          muted: false
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            unlocked: { ...fallback.unlocked, ...(parsed.unlocked || {}) },
+            bestTimes: {
+              easy: (parsed.bestTimes && parsed.bestTimes.easy) || {},
+              normal: (parsed.bestTimes && parsed.bestTimes.normal) || {},
+              hard: (parsed.bestTimes && parsed.bestTimes.hard) || {}
+            },
+            orbitUnlocked: { ...fallback.orbitUnlocked, ...(parsed.orbitUnlocked || {}) },
+            orbitBest: {
+              easy: (parsed.orbitBest && parsed.orbitBest.easy) || {},
+              normal: (parsed.orbitBest && parsed.orbitBest.normal) || {},
+              hard: (parsed.orbitBest && parsed.orbitBest.hard) || {}
+            },
+            miniScores: { ...fallback.miniScores, ...(parsed.miniScores || {}) },
+            muted: Boolean(parsed.muted)
+          };
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function persistSave(saveData) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (_err) {
+          // Ignore storage quota errors in restricted iframes
+        }
+      }
+
+      const saveState = loadSave();
+      sound.setMuted(saveState.muted);
+
+      /* ================= DOM REFERENCES ================= */
+      const landingView = document.getElementById('landing-view');
+      const titleScreen = document.getElementById('title-screen');
+      const orbitScreen = document.getElementById('orbit-screen');
+      const gameView = document.getElementById('game-view');
+      const pauseModal = document.getElementById('pause-modal');
+      const victoryModal = document.getElementById('victory-modal');
+
+      const landingStatMaze = document.getElementById('landing-stat-maze');
+      const landingStatTargets = document.getElementById('landing-stat-targets');
+      const landingStatDrag = document.getElementById('landing-stat-drag');
+      const landingStatOrbit = document.getElementById('landing-stat-orbit');
+      const launchButtons = Array.from(document.querySelectorAll('[data-launch-game]'));
+
+      const levelGrid = document.getElementById('level-grid');
+      const levelProgressText = document.getElementById('level-progress-text');
+      const modeButtons = Array.from(document.querySelectorAll('#title-screen .mode-card'));
+      const chapterTabButtons = Array.from(document.querySelectorAll('#title-screen .chapter-tab'));
+      const orbitLevelGrid = document.getElementById('orbit-level-grid');
+      const orbitProgressText = document.getElementById('orbit-progress-text');
+      const orbitModeButtons = Array.from(document.querySelectorAll('.orbit-mode-card'));
+      const orbitChapterTabButtons = Array.from(document.querySelectorAll('.orbit-chapter-tab'));
+      const miniDiffGroup = document.getElementById('hud-mini-diff');
+      const miniDiffButtons = Array.from(document.querySelectorAll('.mini-diff-btn'));
+
+      const btnHeroMaze = document.getElementById('btn-hero-maze');
+      const btnBackLanding = document.getElementById('btn-back-landing');
+      const btnStart = document.getElementById('btn-start');
+      const btnOrbitBackLanding = document.getElementById('btn-orbit-back-landing');
+      const btnOrbitStart = document.getElementById('btn-orbit-start');
+      const btnMuteLanding = document.getElementById('btn-mute-landing');
+      const btnMuteTitle = document.getElementById('btn-mute-title');
+      const btnMuteOrbit = document.getElementById('btn-mute-orbit');
+      const btnMuteHud = document.getElementById('btn-mute-hud');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnPause = document.getElementById('btn-pause');
+      const btnMenu = document.getElementById('btn-menu');
+      const btnResume = document.getElementById('btn-resume');
+      const btnPauseReplay = document.getElementById('btn-pause-replay');
+      const btnPauseMenu = document.getElementById('btn-pause-menu');
+      const btnNext = document.getElementById('btn-next');
+      const btnVictoryReplay = document.getElementById('btn-victory-replay');
+      const btnVictoryMenu = document.getElementById('btn-victory-menu');
+
+      const hudLevelTitle = document.getElementById('hud-level-title');
+      const hudModeMeta = document.getElementById('hud-mode-meta');
+      const hudMessage = document.getElementById('hud-message');
+      const hudTimerValue = document.getElementById('hud-timer-value');
+      const timerBarWrap = document.getElementById('timer-bar-wrap');
+      const timerBarFill = document.getElementById('timer-bar-fill');
+
+      const victoryTitle = document.getElementById('victory-title');
+      const victorySubtitle = document.getElementById('victory-subtitle');
+      const statLabel1 = document.getElementById('stat-label-1');
+      const statLabel2 = document.getElementById('stat-label-2');
+      const statLabel3 = document.getElementById('stat-label-3');
+      const statTime = document.getElementById('stat-time');
+      const statBest = document.getElementById('stat-best');
+      const statAttempts = document.getElementById('stat-attempts');
+
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+
+      /* ================= POOLED PARTICLES & TRAIL ================= */
+      const MAX_PARTICLES = 90;
+      const particles = Array.from({ length: MAX_PARTICLES }, () => ({
+        active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 1, color: '#00f3ff', size: 2
+      }));
+      let particleCursor = 0;
+
+      function spawnSparks(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const p = particles[particleCursor];
+          particleCursor = (particleCursor + 1) % MAX_PARTICLES;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const speed = 75 + Math.random() * 195;
+          p.active = true;
+          p.x = x;
+          p.y = y;
+          p.vx = Math.cos(angle) * speed;
+          p.vy = Math.sin(angle) * speed;
+          p.life = 0;
+          p.maxLife = 0.28 + Math.random() * 0.25;
+          p.color = color;
+          p.size = 2 + Math.random() * 2.5;
+        }
+      }
+
+      const MAX_TRAIL = 14;
+      const trail = Array.from({ length: MAX_TRAIL }, () => ({ x: 0, y: 0, active: false }));
+      let trailHead = 0;
+
+      function clearTrail() {
+        for (let i = 0; i < MAX_TRAIL; i++) {
+          trail[i].active = false;
+        }
+      }
+
+      function pushTrail(x, y) {
+        trail[trailHead].x = x;
+        trail[trailHead].y = y;
+        trail[trailHead].active = true;
+        trailHead = (trailHead + 1) % MAX_TRAIL;
+      }
+
+      /* ================= GAME STATE ================= */
+      const state = {
+        screen: 'landing', // 'landing' | 'title' | 'orbit_title' | 'playing' | 'paused' | 'gameover'
+        activeGame: 'maze', // 'maze' | 'targets' | 'drag' | 'orbit'
+        miniDifficulty: 'normal', // 'easy' | 'normal' | 'hard'
+        modeId: 'normal',
+        activeChapter: 0, // 0: 1-10, 1: 11-20, 2: 21-30
+        levelIndex: 0,
+        orbitChapter: 0, // 0: 1-10, 1: 11-20
+        orbitLevelIndex: 0,
+        runPhase: 'wait_start', // 'wait_start' | 'active'
+        elapsedRunTime: 0,
+        hardTimeLimit: 15,
+        lastCountdownSec: -1,
+        attempts: 0,
+        orbX: 130,
+        orbY: 150,
+        prevOrbX: 130,
+        prevOrbY: 150,
+        pointerX: 450,
+        pointerY: 300,
+        pointerInside: false,
+        shakeTrauma: 0,
+        flashAlpha: 0,
+        flashColor: '#ff007f',
+        animTime: 0,
+        lastFrameTs: 0,
+        floorLayer: null,
+        wallLayer: null,
+        cachedLayerKey: '',
+        targetsState: {
+          score: 0,
+          combo: 0,
+          hits: 0,
+          misses: 0,
+          remainingTime: 35,
+          duration: 35,
+          goalHits: 15,
+          targets: [],
+          spawnTimer: 0,
+          nextId: 1
+        },
+        dragState: {
+          score: 0,
+          sortedCount: 0,
+          goalCount: 8,
+          remainingTime: 45,
+          duration: 45,
+          items: [],
+          bays: [],
+          draggedId: null,
+          dragOffsetX: 0,
+          dragOffsetY: 0,
+          hoveredDockId: null,
+          nextId: 1
+        },
+        orbitState: {
+          score: 0,
+          energy: 0,
+          remainingTime: 32,
+          duration: 32,
+          orbiterX: 450,
+          orbiterY: 322,
+          captureRadius: 44,
+          wheelEnabled: true,
+          wheelFreq: 6.0,
+          wheelChallengeActive: false,
+          wheelCurrentR: 34,
+          wheelTargetR: 58,
+          wheelTimer: 4.5,
+          wheelCleared: 0,
+          insideDrone: false
+        }
+      };
+
+      /* ================= OFFSCREEN LAYER BAKING ================= */
+      function drawShapesOnCtx(targetCtx, shapes, extraExpand) {
+        for (let i = 0; i < shapes.length; i++) {
+          const s = shapes[i];
+          if (s.type === 'rect') {
+            const r = getRectBounds(s, extraExpand);
+            targetCtx.fillRect(r.x, r.y, r.w, r.h);
+          } else {
+            targetCtx.lineCap = 'round';
+            targetCtx.lineJoin = 'round';
+            targetCtx.lineWidth = (s.hw + extraExpand) * 2;
+            targetCtx.beginPath();
+            targetCtx.moveTo(s.x1, s.y1);
+            targetCtx.lineTo(s.x2, s.y2);
+            targetCtx.stroke();
+          }
+        }
+      }
+
+      function ensureBakedLayers(level, modeId) {
+        const key = level.id + '_' + modeId;
+        if (state.cachedLayerKey === key && state.floorLayer && state.wallLayer) {
+          return;
+        }
+        const bonus = MODES[modeId].corridorBonus;
+
+        const floorCanvas = document.createElement('canvas');
+        floorCanvas.width = CANVAS_WIDTH;
+        floorCanvas.height = CANVAS_HEIGHT;
+        const fCtx = floorCanvas.getContext('2d');
+        fCtx.fillStyle = 'rgba(17, 8, 43, 0.92)';
+        fCtx.strokeStyle = 'rgba(17, 8, 43, 0.92)';
+        drawShapesOnCtx(fCtx, level.shapes, bonus);
+
+        // Subtle centerline guidance inside corridor
+        fCtx.save();
+        fCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        fCtx.lineWidth = 2;
+        fCtx.setLineDash([8, 12]);
+        fCtx.lineCap = 'round';
+        fCtx.beginPath();
+        for (let i = 0; i < level.shapes.length; i++) {
+          const s = level.shapes[i];
+          fCtx.moveTo(s.x1, s.y1);
+          fCtx.lineTo(s.x2, s.y2);
+        }
+        fCtx.stroke();
+        fCtx.restore();
+
+        // Bake neon glowing outer walls (zero runtime shadowBlur cost!)
+        const wallCanvas = document.createElement('canvas');
+        wallCanvas.width = CANVAS_WIDTH;
+        wallCanvas.height = CANVAS_HEIGHT;
+        const wCtx = wallCanvas.getContext('2d');
+
+        // 1. Outer soft neon bloom
+        wCtx.save();
+        wCtx.fillStyle = level.color;
+        wCtx.strokeStyle = level.color;
+        wCtx.shadowColor = level.color;
+        wCtx.shadowBlur = 18;
+        drawShapesOnCtx(wCtx, level.shapes, bonus + 5);
+        wCtx.restore();
+
+        // 2. Crisp white-tinted inner neon rim
+        wCtx.fillStyle = '#f2fcff';
+        wCtx.strokeStyle = '#f2fcff';
+        drawShapesOnCtx(wCtx, level.shapes, bonus + 2.5);
+
+        // 3. Carve exact navigable corridor interior
+        wCtx.globalCompositeOperation = 'destination-out';
+        wCtx.fillStyle = '#000000';
+        wCtx.strokeStyle = '#000000';
+        drawShapesOnCtx(wCtx, level.shapes, bonus);
+        wCtx.globalCompositeOperation = 'source-over';
+
+        state.floorLayer = floorCanvas;
+        state.wallLayer = wallCanvas;
+        state.cachedLayerKey = key;
+      }
+
+      /* ================= UI RENDERING & SYNC ================= */
+      function syncMuteButtons() {
+        const isMuted = sound.muted;
+        const buttons = [btnMuteLanding, btnMuteTitle, btnMuteOrbit, btnMuteHud];
+        for (let i = 0; i < buttons.length; i++) {
+          const btn = buttons[i];
+          if (!btn) continue;
+          btn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+          btn.setAttribute('aria-label', isMuted ? 'Activer le son' : 'Couper le son');
+          btn.querySelector('.icon-sound-on').classList.toggle('hidden', isMuted);
+          btn.querySelector('.icon-sound-off').classList.toggle('hidden', !isMuted);
+          const lbl = btn.querySelector('.mute-label');
+          if (lbl) lbl.textContent = isMuted ? 'Son : Coupé' : 'Son : Activé';
+          const shortLbl = btn.querySelector('.mute-short');
+          if (shortLbl) shortLbl.textContent = isMuted ? 'Muet' : 'Son';
+        }
+      }
+
+      function refreshLandingStats() {
+        const maxUnlocked = Math.max(
+          saveState.unlocked.easy || 1,
+          saveState.unlocked.normal || 1,
+          saveState.unlocked.hard || 1
+        );
+        landingStatMaze.textContent = maxUnlocked + ' / ' + LEVELS.length + ' débloqué' + (maxUnlocked > 1 ? 's' : '');
+        landingStatTargets.textContent = 'Record : ' + (saveState.miniScores.targets || 0) + ' pts';
+        landingStatDrag.textContent = 'Record : ' + (saveState.miniScores.drag || 0) + ' pts';
+        const orbitMaxUnlocked = Math.max(
+          saveState.orbitUnlocked.easy || 1,
+          saveState.orbitUnlocked.normal || 1,
+          saveState.orbitUnlocked.hard || 1
+        );
+        landingStatOrbit.textContent = orbitMaxUnlocked + ' / ' + ORBIT_LEVELS.length + ' débloqué' + (orbitMaxUnlocked > 1 ? 's' : '');
+      }
+
+      function syncMiniDiffButtons() {
+        for (let i = 0; i < miniDiffButtons.length; i++) {
+          const btn = miniDiffButtons[i];
+          btn.setAttribute('aria-pressed', btn.dataset.miniDiff === state.miniDifficulty ? 'true' : 'false');
+        }
+      }
+
+      function syncChapterTabs() {
+        for (let i = 0; i < chapterTabButtons.length; i++) {
+          const btn = chapterTabButtons[i];
+          btn.setAttribute('aria-pressed', Number(btn.dataset.chapter) === state.activeChapter ? 'true' : 'false');
+        }
+      }
+
+      function syncOrbitChapterTabs() {
+        for (let i = 0; i < orbitChapterTabButtons.length; i++) {
+          const btn = orbitChapterTabButtons[i];
+          btn.setAttribute('aria-pressed', Number(btn.dataset.orbitChapter) === state.orbitChapter ? 'true' : 'false');
+        }
+      }
+
+      function renderOrbitLevelGrid() {
+        const diff = state.miniDifficulty;
+        const unlockedCount = clamp(saveState.orbitUnlocked[diff] || 1, 1, ORBIT_LEVELS.length);
+        if (state.orbitLevelIndex >= unlockedCount) {
+          state.orbitLevelIndex = unlockedCount - 1;
+        }
+        syncOrbitChapterTabs();
+        orbitProgressText.textContent = unlockedCount + ' / ' + ORBIT_LEVELS.length + ' débloqué' + (unlockedCount > 1 ? 's' : '');
+        orbitLevelGrid.innerHTML = '';
+
+        const startIdx = state.orbitChapter * 10;
+        const endIdx = Math.min(ORBIT_LEVELS.length, startIdx + 10);
+
+        for (let i = startIdx; i < endIdx; i++) {
+          const lvl = ORBIT_LEVELS[i];
+          const isUnlocked = i < unlockedCount;
+          const best = saveState.orbitBest[diff] && saveState.orbitBest[diff][lvl.id];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'level-btn' + (typeof best === 'number' ? ' is-cleared' : '');
+          btn.dataset.orbitLevel = String(i);
+          btn.disabled = !isUnlocked;
+          btn.setAttribute('aria-pressed', state.orbitLevelIndex === i ? 'true' : 'false');
+
+          const numEl = document.createElement('span');
+          numEl.className = 'level-num tabular';
+          numEl.textContent = 'Niveau ' + lvl.id;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'level-meta tabular';
+          if (!isUnlocked) {
+            metaEl.textContent = 'Verrouillé';
+          } else if (typeof best === 'number') {
+            metaEl.textContent = best + ' pts';
+          } else {
+            metaEl.textContent = lvl.subtitle;
+          }
+
+          btn.appendChild(numEl);
+          btn.appendChild(metaEl);
+
+          btn.addEventListener('click', () => {
+            sound.playUiClick();
+            state.orbitLevelIndex = i;
+            renderOrbitLevelGrid();
+          });
+
+          orbitLevelGrid.appendChild(btn);
+        }
+      }
+
+      function setOrbitDifficulty(diffId) {
+        if (!MODES[diffId]) return;
+        state.miniDifficulty = diffId;
+        for (let i = 0; i < orbitModeButtons.length; i++) {
+          const b = orbitModeButtons[i];
+          b.setAttribute('aria-pressed', b.dataset.orbitMode === diffId ? 'true' : 'false');
+        }
+        renderOrbitLevelGrid();
+      }
+
+      function renderLevelGrid() {
+        const unlockedCount = clamp(saveState.unlocked[state.modeId] || 1, 1, LEVELS.length);
+        if (state.levelIndex >= unlockedCount) {
+          state.levelIndex = unlockedCount - 1;
+        }
+        syncChapterTabs();
+        levelProgressText.textContent = unlockedCount + ' / ' + LEVELS.length + ' débloqué' + (unlockedCount > 1 ? 's' : '');
+        levelGrid.innerHTML = '';
+
+        const startIdx = state.activeChapter * 10;
+        const endIdx = Math.min(LEVELS.length, startIdx + 10);
+
+        for (let i = startIdx; i < endIdx; i++) {
+          const lvl = LEVELS[i];
+          const isUnlocked = i < unlockedCount;
+          const best = saveState.bestTimes[state.modeId][lvl.id];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'level-btn' + (typeof best === 'number' ? ' is-cleared' : '');
+          btn.dataset.level = String(i);
+          btn.disabled = !isUnlocked;
+          btn.setAttribute('aria-pressed', state.levelIndex === i ? 'true' : 'false');
+
+          const numEl = document.createElement('span');
+          numEl.className = 'level-num tabular';
+          numEl.textContent = 'Niveau ' + lvl.id;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'level-meta tabular';
+          if (!isUnlocked) {
+            metaEl.textContent = 'Verrouillé';
+          } else if (typeof best === 'number') {
+            metaEl.textContent = state.modeId === 'easy' ? 'Réussi' : formatTime(best);
+          } else {
+            metaEl.textContent = lvl.subtitle;
+          }
+
+          btn.appendChild(numEl);
+          btn.appendChild(metaEl);
+
+          btn.addEventListener('click', () => {
+            sound.playUiClick();
+            state.levelIndex = i;
+            renderLevelGrid();
+          });
+
+          levelGrid.appendChild(btn);
+        }
+      }
+
+      function setMode(modeId) {
+        if (!MODES[modeId]) return;
+        state.modeId = modeId;
+        for (let i = 0; i < modeButtons.length; i++) {
+          const b = modeButtons[i];
+          b.setAttribute('aria-pressed', b.dataset.mode === modeId ? 'true' : 'false');
+        }
+        renderLevelGrid();
+      }
+
+      function setHudMessage(text, tone) {
+        hudMessage.textContent = text;
+        hudMessage.classList.remove('is-alert', 'is-ready');
+        if (tone === 'alert') hudMessage.classList.add('is-alert');
+        if (tone === 'ready') hudMessage.classList.add('is-ready');
+      }
+
+      function updateTimerHud() {
+        if (state.activeGame !== 'maze') {
+          let remaining = 0;
+          let total = 1;
+          if (state.activeGame === 'targets') {
+            if (state.miniDifficulty === 'easy') {
+              hudTimerValue.textContent = state.targetsState.hits + ' / ' + state.targetsState.goalHits;
+              hudTimerValue.classList.remove('is-warn', 'is-danger');
+              timerBarWrap.classList.add('hidden');
+              return;
+            }
+            remaining = state.targetsState.remainingTime;
+            total = state.targetsState.duration;
+          } else if (state.activeGame === 'drag') {
+            if (state.miniDifficulty === 'easy') {
+              hudTimerValue.textContent = state.dragState.sortedCount + ' / ' + state.dragState.goalCount;
+              hudTimerValue.classList.remove('is-warn', 'is-danger');
+              timerBarWrap.classList.add('hidden');
+              return;
+            }
+            remaining = state.dragState.remainingTime;
+            total = state.dragState.duration;
+          } else if (state.activeGame === 'orbit') {
+            if (state.miniDifficulty === 'easy') {
+              hudTimerValue.textContent = Math.round(state.orbitState.energy) + ' %';
+              hudTimerValue.classList.remove('is-warn', 'is-danger');
+              timerBarWrap.classList.add('hidden');
+              return;
+            }
+            remaining = state.orbitState.remainingTime;
+            total = state.orbitState.duration;
+          }
+
+          const ratio = total > 0 ? remaining / total : 0;
+          hudTimerValue.textContent = formatTime(remaining);
+          timerBarWrap.classList.remove('hidden');
+          timerBarFill.style.transform = 'scaleX(' + clamp(ratio, 0, 1).toFixed(4) + ')';
+          hudTimerValue.classList.remove('is-warn', 'is-danger');
+          timerBarFill.classList.remove('is-warn', 'is-danger');
+          if (remaining <= 5.0) {
+            hudTimerValue.classList.add('is-danger');
+            timerBarFill.classList.add('is-danger');
+          } else if (ratio <= 0.4) {
+            hudTimerValue.classList.add('is-warn');
+            timerBarFill.classList.add('is-warn');
+          }
+          return;
+        }
+
+        const mode = MODES[state.modeId];
+        if (!mode.hasTimer) {
+          hudTimerValue.textContent = 'Sans chrono';
+          hudTimerValue.classList.remove('is-warn', 'is-danger');
+          timerBarWrap.classList.add('hidden');
+          return;
+        }
+
+        if (!mode.isCountdown) {
+          hudTimerValue.textContent = formatTime(state.elapsedRunTime);
+          hudTimerValue.classList.remove('is-warn', 'is-danger');
+          timerBarWrap.classList.add('hidden');
+          return;
+        }
+
+        const remaining = Math.max(0, state.hardTimeLimit - state.elapsedRunTime);
+        const ratio = state.hardTimeLimit > 0 ? remaining / state.hardTimeLimit : 0;
+        hudTimerValue.textContent = formatTime(remaining);
+        timerBarWrap.classList.remove('hidden');
+        timerBarFill.style.transform = 'scaleX(' + clamp(ratio, 0, 1).toFixed(4) + ')';
+
+        hudTimerValue.classList.remove('is-warn', 'is-danger');
+        timerBarFill.classList.remove('is-warn', 'is-danger');
+        if (remaining <= 3.0) {
+          hudTimerValue.classList.add('is-danger');
+          timerBarFill.classList.add('is-danger');
+        } else if (ratio <= 0.5 || remaining <= 6.0) {
+          hudTimerValue.classList.add('is-warn');
+          timerBarFill.classList.add('is-warn');
+        }
+      }
+
+      function updateHudHeader() {
+        const isMaze = state.activeGame === 'maze';
+        miniDiffGroup.classList.toggle('hidden', isMaze);
+        hudModeMeta.classList.toggle('hidden', !isMaze);
+        const menuLabel = isMaze ? 'Menu Néon Souris' : state.activeGame === 'orbit' ? 'Menu Orbite' : 'Accueil';
+        btnMenu.textContent = menuLabel;
+        btnPauseMenu.textContent = menuLabel;
+        btnVictoryMenu.textContent = menuLabel;
+
+        if (isMaze) {
+          const level = LEVELS[state.levelIndex];
+          const mode = MODES[state.modeId];
+          hudLevelTitle.textContent = 'Niveau ' + level.id + ' / ' + LEVELS.length + ' · ' + level.name;
+          hudModeMeta.textContent = mode.label + ' · Essais : ' + state.attempts;
+        } else if (state.activeGame === 'targets') {
+          hudLevelTitle.textContent = 'Cibles Laser · Score : ' + state.targetsState.score;
+        } else if (state.activeGame === 'drag') {
+          hudLevelTitle.textContent = 'Tri Cyber · Score : ' + state.dragState.score;
+        } else if (state.activeGame === 'orbit') {
+          const orbitLvl = ORBIT_LEVELS[state.orbitLevelIndex] || ORBIT_LEVELS[0];
+          hudLevelTitle.textContent = 'Orbite ' + orbitLvl.id + '/' + ORBIT_LEVELS.length + ' · ' + Math.round(state.orbitState.score) + ' pts';
+        }
+        syncMiniDiffButtons();
+        updateTimerHud();
+      }
+
+      function syncScreenDom() {
+        document.body.dataset.state = state.screen;
+        document.body.dataset.game = state.activeGame;
+        landingView.classList.toggle('hidden', state.screen !== 'landing');
+        titleScreen.classList.toggle('hidden', state.screen !== 'title');
+        orbitScreen.classList.toggle('hidden', state.screen !== 'orbit_title');
+        gameView.classList.toggle('hidden', state.screen === 'landing' || state.screen === 'title' || state.screen === 'orbit_title');
+        pauseModal.classList.toggle('hidden', state.screen !== 'paused');
+        victoryModal.classList.toggle('hidden', state.screen !== 'gameover');
+        canvas.classList.toggle(
+          'hide-cursor',
+          state.screen === 'playing' && state.activeGame === 'maze' && state.runPhase === 'active'
+        );
+      }
+
+      /* ================= MINI-GAMES SETUP & LOGIC ================= */
+      function spawnTargetForArcade() {
+        const ts = state.targetsState;
+        const diff = state.miniDifficulty;
+        const pool = diff === 'easy'
+          ? ['left']
+          : diff === 'normal'
+            ? ['left', 'left', 'double']
+            : ['left', 'double', 'right'];
+        const typeId = pool[Math.floor(Math.random() * pool.length)];
+        const radius = diff === 'easy' ? 40 : diff === 'normal' ? 33 : 28;
+        const maxLife = diff === 'easy' ? 5.5 : diff === 'normal' ? 3.8 : 3.2;
+
+        let tx = 130 + Math.random() * (CANVAS_WIDTH - 260);
+        let ty = 100 + Math.random() * (CANVAS_HEIGHT - 210);
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const cx = 130 + Math.random() * (CANVAS_WIDTH - 260);
+          const cy = 100 + Math.random() * (CANVAS_HEIGHT - 210);
+          let clear = true;
+          for (let j = 0; j < ts.targets.length; j++) {
+            if (Math.hypot(cx - ts.targets[j].x, cy - ts.targets[j].y) < radius * 2.5) {
+              clear = false;
+              break;
+            }
+          }
+          if (clear) {
+            tx = cx;
+            ty = cy;
+            break;
+          }
+        }
+
+        let vx = 0;
+        let vy = 0;
+        if (diff === 'hard') {
+          const speed = 105 + Math.random() * 55;
+          const angle = Math.random() * Math.PI * 2;
+          vx = Math.cos(angle) * speed;
+          vy = Math.sin(angle) * speed;
+        }
+
+        ts.targets.push({
+          id: ts.nextId++,
+          typeId: typeId,
+          x: tx,
+          y: ty,
+          r: radius,
+          vx: vx,
+          vy: vy,
+          turnTimer: 0.7 + Math.random() * 0.9,
+          clicks: 0,
+          doubleElapsed: 0,
+          age: 0,
+          maxLife: maxLife
+        });
+      }
+
+      function resetTargetsGame() {
+        const ts = state.targetsState;
+        ts.score = 0;
+        ts.combo = 0;
+        ts.hits = 0;
+        ts.misses = 0;
+        ts.duration = 35;
+        ts.remainingTime = 35;
+        ts.goalHits = 15;
+        ts.targets = [];
+        ts.spawnTimer = 0;
+        ts.nextId = 1;
+        state.shakeTrauma = 0;
+        state.flashAlpha = 0;
+
+        const initialCount = state.miniDifficulty === 'easy' ? 2 : 3;
+        for (let i = 0; i < initialCount; i++) {
+          spawnTargetForArcade();
+        }
+        const hint = state.miniDifficulty === 'easy'
+          ? 'Clique sur les cibles cyan (15 cibles)'
+          : state.miniDifficulty === 'normal'
+            ? 'Cyan : clic · Jaune : double-clic rapide'
+            : 'Cibles mobiles ! Cyan / ×2 rapide / Clic droit';
+        setHudMessage(hint, 'ready');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function spawnDragBatch(count) {
+        const ds = state.dragState;
+        const diff = state.miniDifficulty;
+        const colors = ['cyan', 'magenta', 'yellow'];
+        const shapeMap = { cyan: 'circle', magenta: 'triangle', yellow: 'diamond' };
+        const colorHex = { cyan: '#00f3ff', magenta: '#ff007f', yellow: '#fff01f' };
+        for (let i = 0; i < count; i++) {
+          const cid = colors[(ds.nextId + i) % colors.length];
+          const slotX = 160 + ((i % 3) * 260) + (Math.random() * 60 - 30);
+          const slotY = 120 + Math.floor(i / 3) * 110 + (Math.random() * 35 - 15);
+          let vx = 0;
+          let vy = 0;
+          if (diff === 'normal' || diff === 'hard') {
+            const speed = diff === 'hard' ? 105 + Math.random() * 45 : 70 + Math.random() * 35;
+            const angle = Math.random() * Math.PI * 2;
+            vx = Math.cos(angle) * speed;
+            vy = Math.sin(angle) * speed;
+          }
+          ds.items.push({
+            id: ds.nextId++,
+            colorId: cid,
+            shape: shapeMap[cid],
+            color: colorHex[cid],
+            x: clamp(slotX, 90, CANVAS_WIDTH - 90),
+            y: clamp(slotY, 85, 340),
+            homeX: clamp(slotX, 90, CANVAS_WIDTH - 90),
+            homeY: clamp(slotY, 85, 340),
+            r: 28,
+            vx: vx,
+            vy: vy,
+            turnTimer: 0.75 + Math.random() * 0.9
+          });
+        }
+      }
+
+      function resetDragGame() {
+        const ds = state.dragState;
+        const diff = state.miniDifficulty;
+        ds.score = 0;
+        ds.sortedCount = 0;
+        ds.goalCount = 8;
+        ds.duration = 45;
+        ds.remainingTime = 45;
+        ds.items = [];
+        ds.bays = DOCK_BAYS.map((b) => {
+          let vx = 0;
+          let vy = 0;
+          if (diff === 'hard') {
+            const speed = 78 + Math.random() * 32;
+            const angle = Math.random() * Math.PI * 2;
+            vx = Math.cos(angle) * speed;
+            vy = Math.sin(angle) * speed;
+          }
+          return { ...b, vx: vx, vy: vy, turnTimer: 0.8 + Math.random() * 0.9 };
+        });
+        ds.draggedId = null;
+        ds.hoveredDockId = null;
+        ds.nextId = 1;
+        state.shakeTrauma = 0;
+        state.flashAlpha = 0;
+
+        spawnDragBatch(3);
+        const dragHint = diff === 'easy'
+          ? 'Glisse chaque figure fixe dans son socle'
+          : diff === 'normal'
+            ? 'Attrape les figures mobiles vers leur socle'
+            : 'Mode Difficile : figures et socles bougent !';
+        setHudMessage(dragHint, 'ready');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function resetOrbitGame() {
+        const os = state.orbitState;
+        const lvl = ORBIT_LEVELS[state.orbitLevelIndex] || ORBIT_LEVELS[0];
+        const radiusBonus = state.miniDifficulty === 'easy' ? 8 : state.miniDifficulty === 'normal' ? 0 : -4;
+        os.score = 0;
+        os.energy = 0;
+        os.duration = lvl.duration;
+        os.remainingTime = lvl.duration;
+        os.captureRadius = Math.max(28, lvl.captureRadius + radiusBonus);
+        os.wheelEnabled = lvl.wheelEnabled;
+        os.wheelFreq = lvl.wheelFreq;
+        os.wheelChallengeActive = false;
+        os.wheelCurrentR = 28;
+        os.wheelTargetR = 58;
+        os.wheelTimer = lvl.wheelEnabled ? (state.miniDifficulty === 'easy' ? lvl.wheelFreq + 1.2 : lvl.wheelFreq) : 9999;
+        os.wheelCleared = 0;
+        os.insideDrone = false;
+        const pos = computeOrbiterPosition(0, state.miniDifficulty, state.orbitLevelIndex);
+        os.orbiterX = pos.x;
+        os.orbiterY = pos.y;
+        state.animTime = 0;
+        state.shakeTrauma = 0;
+        state.flashAlpha = 0;
+
+        setHudMessage('Niveau ' + lvl.id + ' : garde le curseur dans le halo', 'ready');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function completeOrbitLevel(passed) {
+        const os = state.orbitState;
+        const lvl = ORBIT_LEVELS[state.orbitLevelIndex] || ORBIT_LEVELS[0];
+        const diff = state.miniDifficulty;
+        state.screen = 'gameover';
+
+        const finalScore = Math.round(os.score + (passed && diff !== 'easy' ? os.remainingTime * 25 : 0));
+        if (passed) {
+          sound.playWin();
+          spawnSparks(os.orbiterX, os.orbiterY, '#00ff9d', 30);
+          const prevBest = (saveState.orbitBest[diff] && saveState.orbitBest[diff][lvl.id]) || 0;
+          saveState.orbitBest[diff][lvl.id] = Math.max(prevBest, finalScore);
+          saveState.orbitUnlocked[diff] = Math.min(ORBIT_LEVELS.length, Math.max(saveState.orbitUnlocked[diff] || 1, lvl.id + 1));
+          saveState.miniScores.orbit = Math.max(saveState.miniScores.orbit || 0, finalScore);
+          persistSave(saveState);
+          refreshLandingStats();
+        } else {
+          sound.playWallHit();
+        }
+
+        const isFinal = state.orbitLevelIndex === ORBIT_LEVELS.length - 1;
+        victoryTitle.textContent = !passed
+          ? 'Énergie insuffisante'
+          : isFinal
+            ? 'Orbite Maîtrisée !'
+            : 'Niveau terminé !';
+        victorySubtitle.textContent = !passed
+          ? 'Atteins au moins 60 % d’énergie pour débloquer le niveau suivant.'
+          : isFinal
+            ? 'Bravo ! Tu as terminé les 20 niveaux d’Orbite Stable.'
+            : 'Parfait ! Le niveau ' + (lvl.id + 1) + ' d’Orbite Stable est débloqué.';
+
+        statLabel1.textContent = 'Score';
+        statTime.textContent = finalScore + ' pts';
+        statLabel2.textContent = 'Énergie';
+        statBest.textContent = Math.round(os.energy) + ' %';
+        statLabel3.textContent = 'Molette';
+        statAttempts.textContent = os.wheelCleared + ' calib.';
+        btnNext.classList.toggle('hidden', !passed || isFinal);
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function completeMiniGame(gameId, headline, subtitle, l1, v1, l2, v2, l3, v3, finalScore) {
+        state.screen = 'gameover';
+        sound.playWin();
+        const prevBest = saveState.miniScores[gameId] || 0;
+        const nextBest = Math.max(prevBest, Math.round(finalScore));
+        saveState.miniScores[gameId] = nextBest;
+        persistSave(saveState);
+        refreshLandingStats();
+
+        victoryTitle.textContent = headline;
+        victorySubtitle.textContent = subtitle;
+        statLabel1.textContent = l1;
+        statTime.textContent = v1;
+        statLabel2.textContent = l2;
+        statBest.textContent = v2;
+        statLabel3.textContent = l3;
+        statAttempts.textContent = v3 === '__BEST__' ? nextBest + ' pts' : v3;
+        btnNext.classList.add('hidden');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function startOrbitLevel(levelIdx) {
+        state.activeGame = 'orbit';
+        state.orbitLevelIndex = clamp(levelIdx, 0, ORBIT_LEVELS.length - 1);
+        state.orbitChapter = Math.floor(state.orbitLevelIndex / 10);
+        state.screen = 'playing';
+        state.runPhase = 'active';
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        resetOrbitGame();
+      }
+
+      function startMiniGame(gameId) {
+        state.activeGame = gameId;
+        state.screen = 'playing';
+        state.runPhase = 'active';
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        if (gameId === 'targets') resetTargetsGame();
+        else if (gameId === 'drag') resetDragGame();
+        else if (gameId === 'orbit') resetOrbitGame();
+      }
+
+      /* ================= LEVEL FLOW & ACTIONS (NÉON SOURIS) ================= */
+      function resetLevelRun(keepTimer) {
+        if (state.activeGame !== 'maze') {
+          startMiniGame(state.activeGame);
+          return;
+        }
+        const level = LEVELS[state.levelIndex];
+        state.runPhase = 'wait_start';
+        state.orbX = level.start.x;
+        state.orbY = level.start.y;
+        state.prevOrbX = level.start.x;
+        state.prevOrbY = level.start.y;
+        clearTrail();
+
+        if (!keepTimer) {
+          state.elapsedRunTime = 0;
+          state.attempts = 0;
+          state.lastCountdownSec = -1;
+        }
+        state.hardTimeLimit = computeHardTimeLimit(level);
+        ensureBakedLayers(level, state.modeId);
+        setHudMessage('Place ta souris sur DÉPART', 'ready');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function startLevel(levelIdx) {
+        state.activeGame = 'maze';
+        state.levelIndex = clamp(levelIdx, 0, LEVELS.length - 1);
+        state.screen = 'playing';
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        resetLevelRun(false);
+      }
+
+      function triggerResetHit(reason, hitX, hitY) {
+        if (state.activeGame !== 'maze' || state.runPhase !== 'active') return;
+        const level = LEVELS[state.levelIndex];
+        sound.playWallHit();
+        state.attempts += 1;
+        state.shakeTrauma = 1.0;
+        state.flashAlpha = 0.38;
+        state.flashColor = reason === 'gate' ? '#fff01f' : '#ff007f';
+        spawnSparks(hitX, hitY, reason === 'gate' ? '#fff01f' : '#ff007f', 22);
+
+        if (reason === 'timeout') {
+          state.elapsedRunTime = 0;
+          state.lastCountdownSec = -1;
+          setHudMessage('Temps écoulé ! Retourne sur DÉPART.', 'alert');
+        } else if (reason === 'outside') {
+          setHudMessage('Souris sortie ! Retourne sur DÉPART.', 'alert');
+        } else if (reason === 'gate') {
+          setHudMessage('Laser mobile touché ! Retourne sur DÉPART.', 'alert');
+        } else {
+          setHudMessage('Mur laser touché ! Retourne sur DÉPART.', 'alert');
+        }
+
+        state.runPhase = 'wait_start';
+        state.orbX = level.start.x;
+        state.orbY = level.start.y;
+        state.prevOrbX = level.start.x;
+        state.prevOrbY = level.start.y;
+        clearTrail();
+        updateHudHeader();
+        syncScreenDom();
+      }
+
+      function completeLevel() {
+        const level = LEVELS[state.levelIndex];
+        const modeId = state.modeId;
+        state.runPhase = 'wait_start';
+        state.screen = 'gameover';
+        sound.playWin();
+        spawnSparks(level.end.x, level.end.y, '#00ff9d', 30);
+
+        const clearTime = state.elapsedRunTime;
+        const prevBest = saveState.bestTimes[modeId][level.id];
+        const recordedBest = typeof prevBest === 'number' ? Math.min(prevBest, clearTime) : clearTime;
+        saveState.bestTimes[modeId][level.id] = recordedBest;
+
+        const nextUnlocked = Math.min(LEVELS.length, Math.max(saveState.unlocked[modeId] || 1, level.id + 1));
+        saveState.unlocked[modeId] = nextUnlocked;
+        persistSave(saveState);
+        refreshLandingStats();
+
+        const isFinalLevel = state.levelIndex === LEVELS.length - 1;
+        victoryTitle.textContent = isFinalLevel ? 'Parcours terminé !' : 'Niveau terminé !';
+        victorySubtitle.textContent = isFinalLevel
+          ? 'Bravo ! Tu as terminé les ' + LEVELS.length + ' niveaux en ' + MODES[modeId].label + '.'
+          : 'Belle maîtrise ! Le niveau ' + (level.id + 1) + ' est maintenant débloqué.';
+
+        statLabel1.textContent = 'Temps';
+        statLabel2.textContent = 'Meilleur';
+        statLabel3.textContent = 'Essais';
+        statTime.textContent = MODES[modeId].hasTimer ? formatTime(clearTime) : 'Libre';
+        statBest.textContent = MODES[modeId].hasTimer ? formatTime(recordedBest) : 'Réussi';
+        statAttempts.textContent = String(state.attempts + 1);
+
+        btnNext.classList.toggle('hidden', isFinalLevel);
+        syncScreenDom();
+      }
+
+      /* ================= POINTER & ANTI-CHEAT INPUT ================= */
+      function mapClientToCanvas(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) {
+          return { x: state.orbX, y: state.orbY };
+        }
+        return {
+          x: ((clientX - rect.left) / rect.width) * CANVAS_WIDTH,
+          y: ((clientY - rect.top) / rect.height) * CANVAS_HEIGHT
+        };
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (state.screen !== 'playing') return;
+        const pos = mapClientToCanvas(clientX, clientY);
+        state.pointerX = pos.x;
+        state.pointerY = pos.y;
+        state.pointerInside = true;
+
+        if (state.activeGame === 'drag') {
+          const ds = state.dragState;
+          if (ds.draggedId !== null) {
+            const item = ds.items.find((it) => it.id === ds.draggedId);
+            if (item) {
+              item.x = clamp(pos.x + ds.dragOffsetX, item.r + 12, CANVAS_WIDTH - item.r - 12);
+              item.y = clamp(pos.y + ds.dragOffsetY, item.r + 12, CANVAS_HEIGHT - item.r - 12);
+              const hovered = findHoveredDock(item.x, item.y, ds.bays);
+              ds.hoveredDockId = hovered ? hovered.id : null;
+            }
+          }
+          return;
+        }
+
+        if (state.activeGame !== 'maze') return;
+
+        const level = LEVELS[state.levelIndex];
+        if (state.runPhase === 'wait_start') {
+          const distStart = Math.hypot(pos.x - level.start.x, pos.y - level.start.y);
+          if (distStart <= level.start.r) {
+            state.runPhase = 'active';
+            state.orbX = pos.x;
+            state.orbY = pos.y;
+            state.prevOrbX = pos.x;
+            state.prevOrbY = pos.y;
+            clearTrail();
+            pushTrail(pos.x, pos.y);
+            sound.playStart();
+            setHudMessage('En cours — Garde la main stable !', '');
+            syncScreenDom();
+          }
+          return;
+        }
+
+        if (state.runPhase === 'active') {
+          const hitResult = checkSweptCollision(
+            state.prevOrbX,
+            state.prevOrbY,
+            pos.x,
+            pos.y,
+            level,
+            state.modeId,
+            state.animTime
+          );
+
+          if (hitResult.hit) {
+            triggerResetHit(hitResult.reason, hitResult.hitX, hitResult.hitY);
+            return;
+          }
+
+          state.prevOrbX = pos.x;
+          state.prevOrbY = pos.y;
+          state.orbX = pos.x;
+          state.orbY = pos.y;
+          pushTrail(pos.x, pos.y);
+
+          const distEnd = Math.hypot(pos.x - level.end.x, pos.y - level.end.y);
+          if (distEnd <= level.end.r + 2) {
+            completeLevel();
+          }
+        }
+      }
+
+      canvas.addEventListener('mousemove', (e) => {
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('contextmenu', (e) => {
+        if (state.screen === 'playing' && state.activeGame === 'targets') {
+          e.preventDefault();
+        }
+      });
+
+      canvas.addEventListener('mousedown', (e) => {
+        if (state.screen !== 'playing') return;
+        const pos = mapClientToCanvas(e.clientX, e.clientY);
+        state.pointerX = pos.x;
+        state.pointerY = pos.y;
+
+        if (state.activeGame === 'targets') {
+          if (e.button === 2) e.preventDefault();
+          const ts = state.targetsState;
+          let hitTarget = null;
+          for (let i = ts.targets.length - 1; i >= 0; i--) {
+            const t = ts.targets[i];
+            if (Math.hypot(pos.x - t.x, pos.y - t.y) <= t.r + 4) {
+              hitTarget = t;
+              break;
+            }
+          }
+
+          if (!hitTarget) {
+            ts.combo = 0;
+            ts.misses += 1;
+            sound.playWallHit();
+            spawnSparks(pos.x, pos.y, '#ff2a55', 8);
+            setHudMessage('À côté ! Vise le centre de la cible.', 'alert');
+            updateHudHeader();
+            return;
+          }
+
+          const maxWin = state.miniDifficulty === 'hard' ? 0.46 : DOUBLE_CLICK_WINDOW_SEC;
+          const res = evaluateTargetClick(
+            hitTarget.typeId,
+            e.button,
+            hitTarget.clicks,
+            hitTarget.doubleElapsed || 0,
+            maxWin
+          );
+          const spec = TARGET_TYPES[hitTarget.typeId];
+          if (res.status === 'wrong') {
+            ts.combo = 0;
+            ts.misses += 1;
+            hitTarget.clicks = 0;
+            hitTarget.doubleElapsed = 0;
+            sound.playWallHit();
+            state.shakeTrauma = 0.55;
+            spawnSparks(hitTarget.x, hitTarget.y, '#ff2a55', 14);
+            const expectedTxt = hitTarget.typeId === 'right' ? 'le clic droit' : 'le clic gauche';
+            setHudMessage('Mauvais bouton ! Utilise ' + expectedTxt + '.', 'alert');
+          } else if (res.status === 'too_slow') {
+            ts.combo = 0;
+            hitTarget.clicks = 1;
+            hitTarget.doubleElapsed = 0;
+            sound.playWallHit();
+            spawnSparks(hitTarget.x, hitTarget.y, '#fff01f', 10);
+            setHudMessage('Trop lent ! Enchaîne 2 clics rapides.', 'alert');
+          } else if (res.status === 'progress') {
+            hitTarget.clicks = res.nextClicks;
+            hitTarget.doubleElapsed = 0;
+            sound.playUiClick();
+            spawnSparks(hitTarget.x, hitTarget.y, '#fff01f', 8);
+            setHudMessage('Vite ! Deuxième clic maintenant !', 'ready');
+          } else if (res.status === 'hit') {
+            const pts = computeTargetScore(spec.points, ts.combo);
+            ts.score += pts;
+            ts.combo += 1;
+            ts.hits += 1;
+            sound.playTargetHit(ts.combo);
+            spawnSparks(hitTarget.x, hitTarget.y, spec.color, 20);
+            ts.targets = ts.targets.filter((item) => item.id !== hitTarget.id);
+            spawnTargetForArcade();
+            setHudMessage('+' + pts + ' pts · Série ×' + ts.combo + ' !', 'ready');
+
+            if (state.miniDifficulty === 'easy' && ts.hits >= ts.goalHits) {
+              const totalShots = ts.hits + ts.misses;
+              const acc = totalShots > 0 ? Math.round((ts.hits / totalShots) * 100) : 100;
+              completeMiniGame(
+                'targets',
+                'Série terminée !',
+                'Bravo ! Tu as touché les ' + ts.goalHits + ' cibles en mode Facile.',
+                'Score', ts.score + ' pts',
+                'Précision', acc + ' %',
+                'Record', '__BEST__',
+                ts.score
+              );
+              return;
+            }
+          }
+          updateHudHeader();
+          return;
+        }
+
+        if (state.activeGame === 'drag' && e.button === 0) {
+          const ds = state.dragState;
+          for (let i = ds.items.length - 1; i >= 0; i--) {
+            const it = ds.items[i];
+            if (Math.hypot(pos.x - it.x, pos.y - it.y) <= it.r + 6) {
+              ds.draggedId = it.id;
+              ds.dragOffsetX = it.x - pos.x;
+              ds.dragOffsetY = it.y - pos.y;
+              sound.playUiClick();
+              setHudMessage('Dépose le module dans son socle', '');
+              break;
+            }
+          }
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (state.screen !== 'playing' || state.activeGame !== 'drag') return;
+        const ds = state.dragState;
+        if (ds.draggedId === null) return;
+        const item = ds.items.find((it) => it.id === ds.draggedId);
+        ds.draggedId = null;
+        const dock = item ? findHoveredDock(item.x, item.y, ds.bays) : null;
+        ds.hoveredDockId = null;
+
+        if (!item) return;
+
+        if (checkDropMatch(item.colorId, dock)) {
+          ds.score += state.miniDifficulty === 'hard' ? 180 : 120;
+          ds.sortedCount += 1;
+          sound.playDropSuccess();
+          spawnSparks(dock.x + dock.w * 0.5, dock.y + dock.h * 0.5, dock.color, 22);
+          ds.items = ds.items.filter((it) => it.id !== item.id);
+          setHudMessage('Module trié ! Continue comme ça.', 'ready');
+
+          if (state.miniDifficulty === 'easy' && ds.sortedCount >= ds.goalCount) {
+            completeMiniGame(
+              'drag',
+              'Tri terminé !',
+              'Parfait ! Tous les modules ont été déposés au bon endroit.',
+              'Score', ds.score + ' pts',
+              'Modules', ds.sortedCount + ' / ' + ds.goalCount,
+              'Record', '__BEST__',
+              ds.score
+            );
+            return;
+          }
+
+          if (ds.items.length === 0) {
+            spawnDragBatch(3);
+          }
+        } else {
+          item.x = item.homeX;
+          item.y = item.homeY;
+          sound.playWallHit();
+          if (dock) {
+            state.shakeTrauma = 0.5;
+            setHudMessage('Mauvaise couleur ! Regarde la forme et la couleur du socle.', 'alert');
+          } else {
+            setHudMessage('Relâche le bouton uniquement au-dessus d’un socle !', 'alert');
+          }
+        }
+        updateHudHeader();
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        if (state.screen !== 'playing' || state.activeGame !== 'orbit') return;
+        e.preventDefault();
+        const os = state.orbitState;
+        os.wheelCurrentR = clampWheelRadius(os.wheelCurrentR, e.deltaY, 18, 86);
+        if (os.wheelChallengeActive && isWheelAligned(os.wheelCurrentR, os.wheelTargetR, 8)) {
+          os.wheelChallengeActive = false;
+          os.wheelCleared += 1;
+          os.score += 180;
+          os.energy = Math.min(100, os.energy + 18);
+          os.wheelTimer = state.miniDifficulty === 'easy' ? 6.0 : 4.5;
+          sound.playWheelLock();
+          spawnSparks(os.orbiterX, os.orbiterY, '#fff01f', 22);
+          setHudMessage('Calibration molette réussie ! +180 pts', 'ready');
+          updateHudHeader();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('mouseleave', () => {
+        state.pointerInside = false;
+        if (state.screen === 'playing' && state.activeGame === 'maze' && state.runPhase === 'active') {
+          triggerResetHit('outside', state.orbX, state.orbY);
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (state.screen === 'playing' && state.activeGame === 'maze' && state.runPhase === 'active') {
+          triggerResetHit('outside', state.orbX, state.orbY);
+        }
+      });
+
+      /* ================= BUTTON & KEYBOARD HANDLERS ================= */
+      for (let i = 0; i < launchButtons.length; i++) {
+        launchButtons[i].addEventListener('click', () => {
+          sound.playUiClick();
+          const targetGame = launchButtons[i].dataset.launchGame;
+          if (targetGame === 'maze') {
+            openMazeMenu();
+          } else if (targetGame === 'orbit') {
+            openOrbitMenu();
+          } else {
+            startMiniGame(targetGame);
+          }
+        });
+      }
+
+      btnHeroMaze.addEventListener('click', () => {
+        sound.playUiClick();
+        openMazeMenu();
+      });
+
+      btnBackLanding.addEventListener('click', returnToLanding);
+      btnOrbitBackLanding.addEventListener('click', returnToLanding);
+
+      for (let i = 0; i < miniDiffButtons.length; i++) {
+        miniDiffButtons[i].addEventListener('click', (e) => {
+          sound.playUiClick();
+          state.miniDifficulty = miniDiffButtons[i].dataset.miniDiff;
+          if (state.activeGame === 'orbit') {
+            setOrbitDifficulty(state.miniDifficulty);
+            startOrbitLevel(state.orbitLevelIndex);
+          } else {
+            startMiniGame(state.activeGame);
+          }
+          e.currentTarget.blur();
+        });
+      }
+
+      for (let i = 0; i < modeButtons.length; i++) {
+        modeButtons[i].addEventListener('click', () => {
+          sound.playUiClick();
+          setMode(modeButtons[i].dataset.mode);
+        });
+      }
+
+      for (let i = 0; i < orbitModeButtons.length; i++) {
+        orbitModeButtons[i].addEventListener('click', () => {
+          sound.playUiClick();
+          setOrbitDifficulty(orbitModeButtons[i].dataset.orbitMode);
+        });
+      }
+
+      function toggleMute() {
+        sound.setMuted(!sound.muted);
+        saveState.muted = sound.muted;
+        persistSave(saveState);
+        syncMuteButtons();
+        if (!sound.muted) sound.playUiClick();
+      }
+
+      btnMuteLanding.addEventListener('click', toggleMute);
+      btnMuteTitle.addEventListener('click', toggleMute);
+      btnMuteOrbit.addEventListener('click', toggleMute);
+      btnMuteHud.addEventListener('click', (e) => {
+        toggleMute();
+        e.currentTarget.blur();
+      });
+
+      btnStart.addEventListener('click', () => {
+        sound.playUiClick();
+        startLevel(state.levelIndex);
+      });
+
+      btnOrbitStart.addEventListener('click', () => {
+        sound.playUiClick();
+        startOrbitLevel(state.orbitLevelIndex);
+      });
+
+      btnReplay.addEventListener('click', (e) => {
+        sound.playUiClick();
+        resetLevelRun(false);
+        e.currentTarget.blur();
+      });
+
+      function openPause() {
+        if (state.screen !== 'playing') return;
+        state.screen = 'paused';
+        if (state.activeGame === 'maze') {
+          state.runPhase = 'wait_start';
+        }
+        syncScreenDom();
+      }
+
+      function resumeFromPause() {
+        if (state.screen !== 'paused') return;
+        state.screen = 'playing';
+        if (state.activeGame === 'maze') {
+          resetLevelRun(true);
+        } else {
+          syncScreenDom();
+        }
+      }
+
+      for (let i = 0; i < chapterTabButtons.length; i++) {
+        chapterTabButtons[i].addEventListener('click', () => {
+          sound.playUiClick();
+          state.activeChapter = Number(chapterTabButtons[i].dataset.chapter) || 0;
+          renderLevelGrid();
+        });
+      }
+
+      for (let i = 0; i < orbitChapterTabButtons.length; i++) {
+        orbitChapterTabButtons[i].addEventListener('click', () => {
+          sound.playUiClick();
+          state.orbitChapter = Number(orbitChapterTabButtons[i].dataset.orbitChapter) || 0;
+          renderOrbitLevelGrid();
+        });
+      }
+
+      function openMazeMenu() {
+        state.activeGame = 'maze';
+        state.screen = 'title';
+        state.runPhase = 'wait_start';
+        state.activeChapter = Math.floor(state.levelIndex / 10);
+        renderLevelGrid();
+        syncScreenDom();
+        window.scrollTo(0, 0);
+      }
+
+      function openOrbitMenu() {
+        state.activeGame = 'orbit';
+        state.screen = 'orbit_title';
+        state.orbitChapter = Math.floor(state.orbitLevelIndex / 10);
+        setOrbitDifficulty(state.miniDifficulty);
+        syncScreenDom();
+        window.scrollTo(0, 0);
+      }
+
+      function returnToLanding() {
+        sound.playUiClick();
+        state.screen = 'landing';
+        state.runPhase = 'wait_start';
+        refreshLandingStats();
+        syncScreenDom();
+        window.scrollTo(0, 0);
+      }
+
+      function returnToMenu() {
+        sound.playUiClick();
+        if (state.activeGame === 'maze') {
+          openMazeMenu();
+        } else if (state.activeGame === 'orbit') {
+          openOrbitMenu();
+        } else {
+          state.screen = 'landing';
+          refreshLandingStats();
+          syncScreenDom();
+          window.scrollTo(0, 0);
+        }
+      }
+
+      btnPause.addEventListener('click', (e) => {
+        sound.playUiClick();
+        openPause();
+        e.currentTarget.blur();
+      });
+      btnMenu.addEventListener('click', returnToMenu);
+      btnResume.addEventListener('click', () => {
+        sound.playUiClick();
+        resumeFromPause();
+      });
+      btnPauseReplay.addEventListener('click', () => {
+        sound.playUiClick();
+        state.screen = 'playing';
+        resetLevelRun(false);
+      });
+      btnPauseMenu.addEventListener('click', returnToMenu);
+
+      btnNext.addEventListener('click', () => {
+        sound.playUiClick();
+        if (state.activeGame === 'orbit') {
+          startOrbitLevel(Math.min(ORBIT_LEVELS.length - 1, state.orbitLevelIndex + 1));
+        } else {
+          startLevel(Math.min(LEVELS.length - 1, state.levelIndex + 1));
+        }
+      });
+      btnVictoryReplay.addEventListener('click', () => {
+        sound.playUiClick();
+        if (state.activeGame === 'maze') {
+          startLevel(state.levelIndex);
+        } else if (state.activeGame === 'orbit') {
+          startOrbitLevel(state.orbitLevelIndex);
+        } else {
+          startMiniGame(state.activeGame);
+        }
+      });
+      btnVictoryMenu.addEventListener('click', returnToMenu);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'm' || e.key === 'M') {
+          toggleMute();
+          return;
+        }
+        if (state.screen === 'title' && (e.key === 'Enter' || e.key === ' ')) {
+          if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+          e.preventDefault();
+          startLevel(state.levelIndex);
+          return;
+        }
+        if (state.screen === 'playing' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) {
+          e.preventDefault();
+          openPause();
+          return;
+        }
+        if (state.screen === 'paused' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) {
+          e.preventDefault();
+          resumeFromPause();
+          return;
+        }
+        if (state.screen === 'playing' && (e.key === 'r' || e.key === 'R')) {
+          e.preventDefault();
+          resetLevelRun(false);
+        }
+      });
+
+      /* ================= CANVAS RENDERER (60FPS) ================= */
+      function drawSynthwaveBackdrop(time) {
+        // Deep space void
+        ctx.fillStyle = '#090418';
+        ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+        // Subtle horizon sun at lower third
+        const horizonY = 445;
+        const sunGrad = ctx.createLinearGradient(0, horizonY - 120, 0, horizonY);
+        sunGrad.addColorStop(0, 'rgba(255, 240, 31, 0.22)');
+        sunGrad.addColorStop(0.55, 'rgba(255, 0, 127, 0.18)');
+        sunGrad.addColorStop(1, 'rgba(188, 19, 254, 0.04)');
+
+        ctx.save();
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(CANVAS_WIDTH * 0.5, horizonY - 16, 108, Math.PI, 0);
+        ctx.fill();
+
+        // Perspective horizon grid below horizonY
+        ctx.beginPath();
+        ctx.rect(0, horizonY, CANVAS_WIDTH, CANVAS_HEIGHT - horizonY);
+        ctx.clip();
+
+        ctx.strokeStyle = 'rgba(188, 19, 254, 0.28)';
+        ctx.lineWidth = 1.2;
+
+        // Horizontal receding grid lines
+        const scroll = (time * 0.45) % 1;
+        for (let i = 0; i < 10; i++) {
+          const p = (i + scroll) / 10;
+          const y = horizonY + p * p * (CANVAS_HEIGHT - horizonY);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(CANVAS_WIDTH, y);
+          ctx.stroke();
+        }
+
+        // Radial perspective verticals
+        const vanishX = CANVAS_WIDTH * 0.5;
+        for (let col = -9; col <= 9; col++) {
+          ctx.beginPath();
+          ctx.moveTo(vanishX + col * 38, horizonY);
+          ctx.lineTo(vanishX + col * 145, CANVAS_HEIGHT);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawStartAndEndZones(level, time) {
+        const pulse = 0.5 + 0.5 * Math.sin(time * 4.5);
+
+        // DÉPART Zone
+        ctx.save();
+        const s = level.start;
+        ctx.fillStyle = 'rgba(0, 255, 157, 0.16)';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r + pulse * 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#00ff9d';
+        ctx.lineWidth = 2.8;
+        ctx.shadowColor = '#00ff9d';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r - 2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#090418';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, Math.max(14, s.r - 6), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#00ff9d';
+        ctx.font = '800 9.5px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('DÉPART', s.x, s.y);
+        ctx.restore();
+
+        // ARRIVÉE Rotating Portal
+        ctx.save();
+        const e = level.end;
+        ctx.translate(e.x, e.y);
+
+        // Outer rotating arc
+        ctx.save();
+        ctx.rotate(time * 2.1);
+        ctx.strokeStyle = '#ff007f';
+        ctx.lineWidth = 3.5;
+        ctx.shadowColor = '#ff007f';
+        ctx.shadowBlur = 14;
+        ctx.setLineDash([14, 9]);
+        ctx.beginPath();
+        ctx.arc(0, 0, e.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Inner counter-rotating arc
+        ctx.save();
+        ctx.rotate(-time * 3.0);
+        ctx.strokeStyle = '#fff01f';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, e.r * 0.68, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(9, 4, 24, 0.78)';
+        ctx.beginPath();
+        ctx.arc(0, 0, e.r * 0.58, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 9.5px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ARRIVÉE', 0, 0);
+        ctx.restore();
+      }
+
+      function drawLaserGates(level, time) {
+        if (!level.gates.length) return;
+        for (let i = 0; i < level.gates.length; i++) {
+          const gate = level.gates[i];
+          const seg = computeGateSegment(gate, time, state.modeId);
+
+          // Emitter anchor node
+          ctx.save();
+          ctx.fillStyle = '#fff01f';
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(gate.anchorX, gate.anchorY, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Target receiver socket
+          ctx.fillStyle = 'rgba(255, 240, 31, 0.35)';
+          ctx.beginPath();
+          ctx.arc(gate.targetX, gate.targetY, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (seg.active) {
+            ctx.strokeStyle = '#ff007f';
+            ctx.lineWidth = gate.thickness * 2 + 4;
+            ctx.lineCap = 'round';
+            ctx.shadowColor = '#ff007f';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.moveTo(seg.x1, seg.y1);
+            ctx.lineTo(seg.x2, seg.y2);
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#fff01f';
+            ctx.lineWidth = gate.thickness;
+            ctx.beginPath();
+            ctx.moveTo(seg.x1, seg.y1);
+            ctx.lineTo(seg.x2, seg.y2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawOrbAndTrail() {
+        const mode = MODES[state.modeId];
+        const r = mode.orbRadius;
+
+        // Motion trail when active
+        if (state.runPhase === 'active') {
+          for (let i = 0; i < MAX_TRAIL; i++) {
+            const idx = (trailHead + i) % MAX_TRAIL;
+            const pt = trail[idx];
+            if (!pt.active) continue;
+            const alpha = ((i + 1) / MAX_TRAIL) * 0.42;
+            const tr = r * ((i + 1) / MAX_TRAIL) * 0.8;
+            ctx.fillStyle = 'rgba(0, 243, 255, ' + alpha.toFixed(2) + ')';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, tr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Player Orb
+        if (state.runPhase === 'active') {
+          ctx.save();
+          ctx.shadowColor = '#00f3ff';
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = '#00f3ff';
+          ctx.beginPath();
+          ctx.arc(state.orbX, state.orbY, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(state.orbX, state.orbY, Math.max(2.5, r * 0.42), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawParticles(dt) {
+        for (let i = 0; i < MAX_PARTICLES; i++) {
+          const p = particles[i];
+          if (!p.active) continue;
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            p.active = false;
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.94;
+          p.vy *= 0.94;
+          const alpha = 1 - p.life / p.maxLife;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+          ctx.restore();
+        }
+      }
+
+      /* ================= MINI-GAME UPDATE & RENDERERS ================= */
+      function drawDualShape(shape, x, y, r, fill, stroke) {
+        ctx.save();
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (shape === 'circle') {
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+        } else if (shape === 'triangle') {
+          ctx.moveTo(x, y - r);
+          ctx.lineTo(x + r * 0.95, y + r * 0.8);
+          ctx.lineTo(x - r * 0.95, y + r * 0.8);
+          ctx.closePath();
+        } else {
+          ctx.moveTo(x, y - r);
+          ctx.lineTo(x + r, y);
+          ctx.lineTo(x, y + r);
+          ctx.lineTo(x - r, y);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function updateAndDrawTargets(dt) {
+        const ts = state.targetsState;
+        const diff = state.miniDifficulty;
+        if (diff !== 'easy') {
+          ts.remainingTime = Math.max(0, ts.remainingTime - dt);
+          if (ts.remainingTime <= 0) {
+            const totalShots = ts.hits + ts.misses;
+            const acc = totalShots > 0 ? Math.round((ts.hits / totalShots) * 100) : 100;
+            completeMiniGame(
+              'targets',
+              'Temps écoulé !',
+              'Belle session sur Cibles Laser !',
+              'Score', ts.score + ' pts',
+              'Précision', acc + ' %',
+              'Record', '__BEST__',
+              ts.score
+            );
+            return;
+          }
+        }
+
+        const maxWin = diff === 'hard' ? 0.46 : DOUBLE_CLICK_WINDOW_SEC;
+        let expired = 0;
+        for (let i = ts.targets.length - 1; i >= 0; i--) {
+          const t = ts.targets[i];
+          t.age += dt;
+          if (diff === 'hard') {
+            stepMovingEntity(t, dt, 65, CANVAS_WIDTH - 65, 78, CANVAS_HEIGHT - 65, Math.random);
+          }
+          if (t.typeId === 'double' && t.clicks === 1) {
+            t.doubleElapsed = (t.doubleElapsed || 0) + dt;
+            if (t.doubleElapsed > maxWin) {
+              t.clicks = 0;
+              t.doubleElapsed = 0;
+              ts.combo = 0;
+              sound.playTone(230, 140, 0.14, 'sawtooth', 0.08, 0);
+              setHudMessage('Trop lent ! Enchaîne vite les 2 clics.', 'alert');
+            }
+          }
+          if (t.age >= t.maxLife) {
+            ts.targets.splice(i, 1);
+            expired++;
+          }
+        }
+        if (expired > 0) {
+          ts.combo = 0;
+          for (let j = 0; j < expired; j++) spawnTargetForArcade();
+        }
+        while (ts.targets.length < (diff === 'easy' ? 2 : 3)) {
+          spawnTargetForArcade();
+        }
+
+        // Draw targets
+        for (let i = 0; i < ts.targets.length; i++) {
+          const t = ts.targets[i];
+          const spec = TARGET_TYPES[t.typeId];
+          const lifeRatio = clamp(1 - t.age / t.maxLife, 0, 1);
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(14, 7, 34, 0.86)';
+          ctx.strokeStyle = spec.color;
+          ctx.lineWidth = 3;
+          ctx.shadowColor = spec.color;
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Shrinking outer countdown arc
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, t.r + 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
+          ctx.stroke();
+
+          // Inner rapid double-click window indicator
+          if (t.typeId === 'double' && t.clicks === 1) {
+            const rapidRatio = clamp(1 - (t.doubleElapsed || 0) / maxWin, 0, 1);
+            ctx.strokeStyle = '#ff007f';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, t.r - 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * rapidRatio);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = t.typeId === 'double' && t.clicks === 1 ? '#ffffff' : spec.color;
+          ctx.font = '800 12px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const textLabel = t.typeId === 'double' && t.clicks === 1 ? 'VITE !' : spec.label;
+          ctx.fillText(textLabel, t.x, t.y);
+          ctx.restore();
+        }
+        updateTimerHud();
+      }
+
+      function updateAndDrawDrag(dt) {
+        const ds = state.dragState;
+        const diff = state.miniDifficulty;
+        if (diff !== 'easy') {
+          ds.remainingTime = Math.max(0, ds.remainingTime - dt);
+          if (ds.remainingTime <= 0) {
+            completeMiniGame(
+              'drag',
+              'Temps écoulé !',
+              'Tu as trié ' + ds.sortedCount + ' modules cyber.',
+              'Score', ds.score + ' pts',
+              'Modules', String(ds.sortedCount),
+              'Record', '__BEST__',
+              ds.score
+            );
+            return;
+          }
+        }
+
+        // Mode Facile: rien ne bouge | Mode Normal: figures bougent aléatoirement | Mode Difficile: tout bouge aléatoirement
+        if (diff === 'normal' || diff === 'hard') {
+          const maxItemY = diff === 'hard' ? 350 : 375;
+          for (let i = 0; i < ds.items.length; i++) {
+            const it = ds.items[i];
+            if (it.id !== ds.draggedId) {
+              stepMovingEntity(it, dt, 65, CANVAS_WIDTH - 65, 75, maxItemY, Math.random);
+            }
+          }
+        }
+
+        if (diff === 'hard') {
+          for (let i = 0; i < ds.bays.length; i++) {
+            const b = ds.bays[i];
+            stepMovingEntity(b, dt, 22, CANVAS_WIDTH - b.w - 22, 385, CANVAS_HEIGHT - b.h - 16, Math.random);
+          }
+          // Pairwise separation so moving bays remain cleanly readable and clickable
+          for (let i = 0; i < ds.bays.length; i++) {
+            for (let j = i + 1; j < ds.bays.length; j++) {
+              const a = ds.bays[i];
+              const b = ds.bays[j];
+              const acx = a.x + a.w * 0.5;
+              const acy = a.y + a.h * 0.5;
+              const bcx = b.x + b.w * 0.5;
+              const bcy = b.y + b.h * 0.5;
+              const overlapX = (a.w + b.w) * 0.5 + 14 - Math.abs(acx - bcx);
+              const overlapY = (a.h + b.h) * 0.5 + 10 - Math.abs(acy - bcy);
+              if (overlapX > 0 && overlapY > 0) {
+                if (overlapX < overlapY) {
+                  const dir = acx <= bcx ? -1 : 1;
+                  a.x = clamp(a.x + dir * overlapX * 0.5, 22, CANVAS_WIDTH - a.w - 22);
+                  b.x = clamp(b.x - dir * overlapX * 0.5, 22, CANVAS_WIDTH - b.w - 22);
+                  a.vx = dir * Math.abs(a.vx);
+                  b.vx = -dir * Math.abs(b.vx);
+                } else {
+                  const dir = acy <= bcy ? -1 : 1;
+                  a.y = clamp(a.y + dir * overlapY * 0.5, 385, CANVAS_HEIGHT - a.h - 16);
+                  b.y = clamp(b.y - dir * overlapY * 0.5, 385, CANVAS_HEIGHT - b.h - 16);
+                  a.vy = dir * Math.abs(a.vy);
+                  b.vy = -dir * Math.abs(b.vy);
+                }
+              }
+            }
+          }
+          if (ds.draggedId !== null) {
+            const dragged = ds.items.find((it) => it.id === ds.draggedId);
+            if (dragged) {
+              const hovered = findHoveredDock(dragged.x, dragged.y, ds.bays);
+              ds.hoveredDockId = hovered ? hovered.id : null;
+            }
+          }
+        }
+
+        // Draw docking bays
+        const bays = ds.bays.length ? ds.bays : DOCK_BAYS;
+        for (let i = 0; i < bays.length; i++) {
+          const b = bays[i];
+          const isHovered = ds.hoveredDockId === b.id;
+          ctx.save();
+          ctx.fillStyle = isHovered ? 'rgba(255, 255, 255, 0.14)' : 'rgba(17, 8, 43, 0.88)';
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = isHovered ? 3.5 : 2;
+          if (isHovered) {
+            ctx.shadowColor = b.color;
+            ctx.shadowBlur = 16;
+          }
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, b.w, b.h, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          drawDualShape(b.shape, b.x + b.w * 0.5, b.y + 42, 18, 'rgba(9,4,24,0.8)', b.color);
+          ctx.fillStyle = b.color;
+          ctx.font = '800 13px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(b.label, b.x + b.w * 0.5, b.y + 88);
+          ctx.restore();
+        }
+
+        // Draw draggable items
+        for (let i = 0; i < ds.items.length; i++) {
+          const it = ds.items[i];
+          const isDragged = it.id === ds.draggedId;
+          ctx.save();
+          if (isDragged) {
+            ctx.shadowColor = it.color;
+            ctx.shadowBlur = 18;
+          }
+          drawDualShape(it.shape, it.x, it.y, isDragged ? it.r + 3 : it.r, it.color, '#ffffff');
+          ctx.restore();
+        }
+        updateTimerHud();
+      }
+
+      function updateAndDrawOrbit(dt) {
+        const os = state.orbitState;
+        const lvl = ORBIT_LEVELS[state.orbitLevelIndex] || ORBIT_LEVELS[0];
+        const pos = computeOrbiterPosition(state.animTime, state.miniDifficulty, state.orbitLevelIndex);
+        os.orbiterX = pos.x;
+        os.orbiterY = pos.y;
+
+        if (state.miniDifficulty !== 'easy') {
+          os.remainingTime = Math.max(0, os.remainingTime - dt);
+          if (os.remainingTime <= 0) {
+            completeOrbitLevel(os.energy >= 60);
+            return;
+          }
+        }
+
+        // Wheel challenge trigger (when level has wheel calibration enabled)
+        if (os.wheelEnabled) {
+          os.wheelTimer -= dt;
+          if (!os.wheelChallengeActive && os.wheelTimer <= 0) {
+            os.wheelChallengeActive = true;
+            os.wheelCurrentR = 24;
+            os.wheelTargetR = 54 + Math.round(Math.random() * 18);
+            setHudMessage('Tourne la MOLETTE sur l’anneau jaune !', 'alert');
+          }
+        }
+
+        const dist = Math.hypot(state.pointerX - os.orbiterX, state.pointerY - os.orbiterY);
+        os.insideDrone = state.pointerInside && dist <= os.captureRadius;
+
+        if (os.insideDrone) {
+          os.score += 115 * dt;
+          os.energy = Math.min(100, os.energy + 20 * dt);
+          if (os.energy >= 100) {
+            completeOrbitLevel(true);
+            return;
+          }
+        }
+
+        // Draw preview trajectory path for current level
+        ctx.save();
+        ctx.strokeStyle = 'rgba(188, 19, 254, 0.34)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 10]);
+        ctx.beginPath();
+        const span = Math.PI * 2 / Math.max(0.4, lvl.speed);
+        for (let s = 0; s <= 140; s++) {
+          const p = computeOrbiterPosition((s / 140) * span, 'normal', state.orbitLevelIndex);
+          if (s === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw energy progress bar inside arena top
+        ctx.save();
+        ctx.fillStyle = 'rgba(17, 8, 43, 0.9)';
+        ctx.strokeStyle = 'rgba(0, 255, 157, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(240, 18, 420, 28, 12);
+        ctx.fill();
+        ctx.stroke();
+        if (os.energy > 0) {
+          ctx.fillStyle = os.energy >= 60 ? 'rgba(0, 255, 157, 0.78)' : 'rgba(0, 243, 255, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(244, 22, Math.max(12, 412 * clamp(os.energy / 100, 0, 1)), 20, 8);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#f6f3ff';
+        ctx.font = '700 12px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lvl.name + ' · ÉNERGIE : ' + Math.round(os.energy) + ' %', 450, 32);
+        ctx.restore();
+
+        // Draw orbiter drone + capture halo
+        ctx.save();
+        ctx.fillStyle = os.insideDrone ? 'rgba(0, 255, 157, 0.24)' : 'rgba(0, 243, 255, 0.12)';
+        ctx.strokeStyle = os.insideDrone ? '#00ff9d' : lvl.color;
+        ctx.lineWidth = 3;
+        ctx.shadowColor = os.insideDrone ? '#00ff9d' : lvl.color;
+        ctx.shadowBlur = os.insideDrone ? 18 : 10;
+        ctx.beginPath();
+        ctx.arc(os.orbiterX, os.orbiterY, os.captureRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Wheel challenge rings
+        if (os.wheelChallengeActive) {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = '#fff01f';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([7, 5]);
+          ctx.beginPath();
+          ctx.arc(os.orbiterX, os.orbiterY, os.wheelTargetR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(os.orbiterX, os.orbiterY, os.wheelCurrentR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(os.orbiterX, os.orbiterY, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        updateHudHeader();
+      }
+
+      function renderFrame(ts) {
+        if (!state.lastFrameTs) state.lastFrameTs = ts;
+        const rawDt = (ts - state.lastFrameTs) / 1000;
+        state.lastFrameTs = ts;
+        const dt = Math.min(rawDt, 0.05);
+
+        if (state.screen === 'playing') {
+          state.animTime += dt;
+
+          if (state.shakeTrauma > 0) {
+            state.shakeTrauma = Math.max(0, state.shakeTrauma - dt * 3.2);
+          }
+          if (state.flashAlpha > 0) {
+            state.flashAlpha = Math.max(0, state.flashAlpha - dt * 2.2);
+          }
+
+          ctx.save();
+          if (state.shakeTrauma > 0) {
+            const mag = state.shakeTrauma * state.shakeTrauma * 10;
+            const ox = (Math.random() * 2 - 1) * mag;
+            const oy = (Math.random() * 2 - 1) * mag;
+            ctx.translate(ox, oy);
+          }
+
+          drawSynthwaveBackdrop(state.animTime);
+
+          if (state.activeGame === 'maze') {
+            if (state.runPhase === 'active') {
+              state.elapsedRunTime += dt;
+              const level = LEVELS[state.levelIndex];
+              if (level.gates.length > 0) {
+                const gateCheck = checkSweptCollision(
+                  state.orbX,
+                  state.orbY,
+                  state.orbX,
+                  state.orbY,
+                  level,
+                  state.modeId,
+                  state.animTime
+                );
+                if (gateCheck.hit) {
+                  triggerResetHit(gateCheck.reason, gateCheck.hitX, gateCheck.hitY);
+                }
+              }
+              if (state.runPhase === 'active' && MODES[state.modeId].isCountdown) {
+                const remaining = state.hardTimeLimit - state.elapsedRunTime;
+                const ceilSec = Math.ceil(remaining);
+                if (ceilSec <= 3 && ceilSec >= 1 && ceilSec !== state.lastCountdownSec) {
+                  state.lastCountdownSec = ceilSec;
+                  sound.playCountdownBeep(ceilSec === 1);
+                }
+                if (remaining <= 0) {
+                  triggerResetHit('timeout', state.orbX, state.orbY);
+                }
+              }
+              updateTimerHud();
+            }
+
+            const level = LEVELS[state.levelIndex];
+            ensureBakedLayers(level, state.modeId);
+            ctx.drawImage(state.floorLayer, 0, 0);
+            ctx.drawImage(state.wallLayer, 0, 0);
+            drawStartAndEndZones(level, state.animTime);
+            drawLaserGates(level, state.animTime);
+            drawOrbAndTrail();
+          } else if (state.activeGame === 'targets') {
+            updateAndDrawTargets(dt);
+          } else if (state.activeGame === 'drag') {
+            updateAndDrawDrag(dt);
+          } else if (state.activeGame === 'orbit') {
+            updateAndDrawOrbit(dt);
+          }
+
+          drawParticles(dt);
+
+          if (state.flashAlpha > 0) {
+            ctx.fillStyle = state.flashColor;
+            ctx.globalAlpha = state.flashAlpha;
+            ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      /* ================= BOOTSTRAP ================= */
+      setMode('normal');
+      syncMuteButtons();
+      refreshLandingStats();
+      syncScreenDom();
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedGame = params.get('game');
+      const requestedDiff = params.get('diff');
+      if (requestedDiff === 'easy' || requestedDiff === 'normal' || requestedDiff === 'hard') {
+        state.miniDifficulty = requestedDiff;
+      }
+      if (requestedGame === 'targets' || requestedGame === 'drag') {
+        startMiniGame(requestedGame);
+      } else if (requestedGame === 'orbit') {
+        if (params.has('level')) {
+          startOrbitLevel(Math.max(0, (Number(params.get('level')) || 1) - 1));
+        } else if (params.get('menu') === '1') {
+          openOrbitMenu();
+        } else {
+          startOrbitLevel(0);
+        }
+      } else if (requestedGame === 'maze') {
+        openMazeMenu();
+      } else if (params.get('autostart') === '1') {
+        startLevel(0);
+      }
+
+      window.__NEON_SOURIS_STATE__ = state;
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>
