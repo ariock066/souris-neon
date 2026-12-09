@@ -103,6 +103,17 @@ interface Engine {
   computeOrbiterPosition: (timeSec: number, difficultyId: string, levelIndex?: number) => { x: number; y: number };
   clampWheelRadius: (currentR: number, deltaY: number, minR: number, maxR: number) => number;
   isWheelAligned: (currentR: number, targetR: number, tolerance: number) => boolean;
+  RUNNER_GROUND_Y: number;
+  RUNNER_PLAYER_X: number;
+  RUNNER_MODES: Record<string, { id: string; label: string; speed: number; spacing: number; cueRange: number; showFloorMarks: boolean; endless: boolean; lives: number; obstacleCount: number }>;
+  RUNNER_OBSTACLES: Record<string, { id: string; requiredAction: string; cueLabel: string; width: number; height: number; gapBottom?: number; gapTop?: number; clearanceBottom: number; floorMarkLead: number; floorMarkWidth: number }>;
+  createRunnerPlayer: () => { y: number; vy: number; onGround: boolean; jumpsUsed: number; slideTimer: number; actionType: string };
+  evaluateRunnerInput: (player: { y: number; vy: number; onGround: boolean; jumpsUsed: number; slideTimer: number; actionType: string }, button: number, nowSec?: number) => string;
+  stepRunnerPlayer: (player: { y: number; vy: number; onGround: boolean; jumpsUsed: number; slideTimer: number; actionType: string }, dt: number) => { y: number; vy: number; onGround: boolean; jumpsUsed: number; slideTimer: number };
+  checkRunnerObstacleCollision: (player: { y: number; vy: number; onGround: boolean; jumpsUsed: number; slideTimer: number; actionType: string }, obs: { typeId: string; x: number }, groundY?: number) => boolean;
+  nextEndlessObstacleType: (index: number) => string;
+  computeRunnerStepSpacing: (modeId: string, currentSpeed?: number) => number;
+  buildRunnerTrack: (modeId: string) => { obstacles: Array<{ id: number; typeId: string; worldX: number; x: number }>; finishWorldX: number; totalDistance: number };
 }
 
 function loadEngine(): Engine {
@@ -139,6 +150,17 @@ function loadEngine(): Engine {
     __EXPORTS__.computeOrbiterPosition = computeOrbiterPosition;
     __EXPORTS__.clampWheelRadius = clampWheelRadius;
     __EXPORTS__.isWheelAligned = isWheelAligned;
+    __EXPORTS__.RUNNER_GROUND_Y = RUNNER_GROUND_Y;
+    __EXPORTS__.RUNNER_PLAYER_X = RUNNER_PLAYER_X;
+    __EXPORTS__.RUNNER_MODES = RUNNER_MODES;
+    __EXPORTS__.RUNNER_OBSTACLES = RUNNER_OBSTACLES;
+    __EXPORTS__.createRunnerPlayer = createRunnerPlayer;
+    __EXPORTS__.evaluateRunnerInput = evaluateRunnerInput;
+    __EXPORTS__.stepRunnerPlayer = stepRunnerPlayer;
+    __EXPORTS__.checkRunnerObstacleCollision = checkRunnerObstacleCollision;
+    __EXPORTS__.nextEndlessObstacleType = nextEndlessObstacleType;
+    __EXPORTS__.computeRunnerStepSpacing = computeRunnerStepSpacing;
+    __EXPORTS__.buildRunnerTrack = buildRunnerTrack;
   `;
   vm.runInNewContext(wrapped, { __EXPORTS__: exportsObj, Math });
   return exportsObj as unknown as Engine;
@@ -290,3 +312,161 @@ test('Orbite Stable defines 20 progressive levels with bounded trajectories and 
   assert.equal(engine.isWheelAligned(55, 60, 8), true);
   assert.equal(engine.isWheelAligned(45, 60, 8), false);
 });
+
+test('Sprint Néon enforces wall-with-hole single jump vs double jump vs right-click slide and 3 difficulties', () => {
+  const holeObs = { typeId: 'hole', x: engine.RUNNER_PLAYER_X - 10 };
+  const wallObs = { typeId: 'wall', x: engine.RUNNER_PLAYER_X - 10 };
+  const barrierObs = { typeId: 'barrier', x: engine.RUNNER_PLAYER_X - 10 };
+
+  // Standing player collides with all 3 obstacles (including lower section of hole wall)
+  const standing = engine.createRunnerPlayer();
+  assert.equal(engine.checkRunnerObstacleCollision(standing, holeObs), true);
+  assert.equal(engine.checkRunnerObstacleCollision(standing, wallObs), true);
+  assert.equal(engine.checkRunnerObstacleCollision(standing, barrierObs), true);
+
+  // Sliding player still collides with lower wall of hole and tall wall
+  const sliderAtHole = engine.createRunnerPlayer();
+  assert.equal(engine.evaluateRunnerInput(sliderAtHole, 2, 0), 'right');
+  assert.equal(engine.checkRunnerObstacleCollision(sliderAtHole, holeObs), true, 'Slide must hit lower wall of hole');
+  assert.equal(engine.checkRunnerObstacleCollision(sliderAtHole, wallObs), true, 'Slide must hit tall wall');
+  assert.equal(engine.checkRunnerObstacleCollision(sliderAtHole, barrierObs), false, 'Right-click slide must pass beneath barrier');
+
+  // Single left click passes cleanly through the hole opening at peak, but hits tall wall & barrier
+  const jumper = engine.createRunnerPlayer();
+  assert.equal(engine.evaluateRunnerInput(jumper, 0, 0), 'left');
+  let singleMinY = 0;
+  for (let i = 0; i < 60; i++) {
+    engine.stepRunnerPlayer(jumper, 0.016);
+    if (jumper.y < singleMinY) singleMinY = jumper.y;
+  }
+  const peakSingle = { ...engine.createRunnerPlayer(), y: singleMinY, onGround: false };
+  assert.equal(engine.checkRunnerObstacleCollision(peakSingle, holeObs), false, 'Single jump must pass through the wall hole');
+  assert.equal(engine.checkRunnerObstacleCollision(peakSingle, wallObs), true, 'Single jump must not clear tall wall');
+  assert.equal(engine.checkRunnerObstacleCollision(peakSingle, barrierObs), true, 'Single jump must hit hanging barrier');
+
+  // Double click clears tall wall, but hits the UPPER solid section of the wall-with-hole
+  const doubleJumper = engine.createRunnerPlayer();
+  assert.equal(engine.evaluateRunnerInput(doubleJumper, 0, 0), 'left');
+  engine.stepRunnerPlayer(doubleJumper, 0.04);
+  assert.equal(engine.evaluateRunnerInput(doubleJumper, 0, 0.04), 'double');
+  let doubleMinY = 0;
+  for (let i = 0; i < 80; i++) {
+    engine.stepRunnerPlayer(doubleJumper, 0.016);
+    if (doubleJumper.y < doubleMinY) doubleMinY = doubleJumper.y;
+  }
+  const peakDouble = { ...engine.createRunnerPlayer(), y: doubleMinY, onGround: false };
+  assert.equal(engine.checkRunnerObstacleCollision(peakDouble, holeObs), true, 'Double click must hit upper wall of hole obstacle');
+  assert.equal(engine.checkRunnerObstacleCollision(peakDouble, wallObs), false, 'Double click must clear tall wall');
+
+  // Three difficulty modes: Facile (floor marks), Normal (no marks), Difficile (endless, 5 lives)
+  assert.equal(engine.RUNNER_MODES.easy.showFloorMarks, true);
+  assert.equal(engine.RUNNER_MODES.easy.endless, false);
+  assert.equal(engine.RUNNER_MODES.normal.showFloorMarks, false);
+  assert.equal(engine.RUNNER_MODES.normal.endless, false);
+  assert.equal(engine.RUNNER_MODES.hard.showFloorMarks, false);
+  assert.equal(engine.RUNNER_MODES.hard.endless, true);
+  assert.equal(engine.RUNNER_MODES.hard.lives, 5);
+  assert.ok(engine.RUNNER_MODES.easy.spacing > engine.RUNNER_MODES.normal.spacing);
+  assert.ok(engine.RUNNER_MODES.normal.speed > engine.RUNNER_MODES.easy.speed);
+  assert.ok(engine.RUNNER_MODES.hard.speed > engine.RUNNER_MODES.normal.speed);
+
+  const easyTrack = engine.buildRunnerTrack('easy');
+  const normalTrack = engine.buildRunnerTrack('normal');
+  const hardTrack = engine.buildRunnerTrack('hard');
+  assert.equal(easyTrack.obstacles.length, 12);
+  assert.equal(normalTrack.obstacles.length, 18);
+  assert.equal(hardTrack.finishWorldX, Infinity);
+  assert.equal(hardTrack.totalDistance, Infinity);
+  assert.ok(['hole', 'wall', 'barrier'].includes(engine.nextEndlessObstacleType(0)));
+  assert.ok(['hole', 'wall', 'barrier'].includes(engine.nextEndlessObstacleType(14)));
+
+  // Spacing scales with speed so endless mode never forces an impossible transition
+  assert.equal(engine.computeRunnerStepSpacing('easy'), 520);
+  assert.equal(engine.computeRunnerStepSpacing('normal'), 490);
+  assert.ok(engine.computeRunnerStepSpacing('hard', 325) >= 520);
+  assert.ok(engine.computeRunnerStepSpacing('hard', 455) >= Math.round(455 * 1.55));
+  for (let i = 1; i < hardTrack.obstacles.length; i++) {
+    const gap = hardTrack.obstacles[i].worldX - hardTrack.obstacles[i - 1].worldX;
+    assert.ok(gap >= 520, `Hard obstacle gap must stay wide (${gap})`);
+  }
+
+  assert.equal(engine.RUNNER_OBSTACLES.hole.cueLabel, 'CLIC GAUCHE');
+  assert.equal(engine.RUNNER_OBSTACLES.wall.cueLabel, 'DOUBLE CLIC');
+  assert.equal(engine.RUNNER_OBSTACLES.barrier.cueLabel, 'CLIC DROIT');
+});
+
+test('Sprint Néon Facile floor markings guarantee clearance anywhere inside each pad and leave safe recovery gaps', () => {
+  const speed = engine.RUNNER_MODES.easy.speed;
+  const dt = 1 / 60;
+
+  const simulateFromPad = (typeId: 'hole' | 'wall' | 'barrier', padRatio: number) => {
+    const spec = engine.RUNNER_OBSTACLES[typeId];
+    const lead = spec.floorMarkLead - spec.floorMarkWidth * padRatio;
+    let obsX = engine.RUNNER_PLAYER_X + lead;
+    const p = engine.createRunnerPlayer();
+
+    if (typeId === 'hole') {
+      engine.evaluateRunnerInput(p, 0, 0);
+    } else if (typeId === 'wall') {
+      engine.evaluateRunnerInput(p, 0, 0);
+      // Simulate human 0.11s second click delay
+      for (let s = 0; s < 7; s++) {
+        engine.stepRunnerPlayer(p, dt);
+        obsX -= speed * dt;
+        if (engine.checkRunnerObstacleCollision(p, { typeId, x: obsX })) return false;
+      }
+      engine.evaluateRunnerInput(p, 0, 0.116);
+    } else {
+      engine.evaluateRunnerInput(p, 2, 0);
+    }
+
+    for (let step = 0; step < 120; step++) {
+      engine.stepRunnerPlayer(p, dt);
+      obsX -= speed * dt;
+      if (engine.checkRunnerObstacleCollision(p, { typeId, x: obsX })) return false;
+      if (obsX + spec.width < engine.RUNNER_PLAYER_X - 30) return true;
+    }
+    return false;
+  };
+
+  for (const typeId of ['hole', 'wall', 'barrier'] as const) {
+    for (const ratio of [0, 0.25, 0.5, 0.75, 1]) {
+      assert.equal(
+        simulateFromPad(typeId, ratio),
+        true,
+        `Clicking at ratio=${ratio} inside ${typeId} floor pad must clear obstacle cleanly`
+      );
+    }
+  }
+
+  // Verify double-jump recovery at max endless speed (455 px/s) leaves grounded margin before next obstacle
+  const maxHardSpeed = 455;
+  const maxHardGap = engine.computeRunnerStepSpacing('hard', maxHardSpeed);
+  const p = engine.createRunnerPlayer();
+  engine.evaluateRunnerInput(p, 0, 0);
+  let elapsed = 0;
+  for (let s = 0; s < 8; s++) {
+    engine.stepRunnerPlayer(p, dt);
+    elapsed += dt;
+  }
+  engine.evaluateRunnerInput(p, 0, elapsed);
+  let peakTime = elapsed;
+  let minY = 0;
+  let landTime = elapsed;
+  while (!p.onGround && elapsed < 2.0) {
+    engine.stepRunnerPlayer(p, dt);
+    elapsed += dt;
+    if (p.y < minY) {
+      minY = p.y;
+      peakTime = elapsed;
+    }
+    if (p.onGround) {
+      landTime = elapsed;
+      break;
+    }
+  }
+  const postPeakAirDist = (landTime - peakTime) * maxHardSpeed;
+  const remainingGapOnGround = maxHardGap - postPeakAirDist;
+  assert.ok(remainingGapOnGround >= 420, `Player must have generous grounded gap after landing at max speed (got ${remainingGapOnGround}px)`);
+});
+

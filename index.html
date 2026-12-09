@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Néon Académie — Jeux pour Maîtriser la Souris</title>
-  <meta name="description" content="Portail éducatif rétro Synthwave regroupant quatre jeux pour aider les élèves du CE1 à la 6ème à maîtriser la précision, les clics, le glisser-déposer et la molette de la souris." />
+  <meta name="description" content="Portail éducatif rétro Synthwave regroupant cinq jeux pour aider les élèves du CE1 à la 6ème à maîtriser la précision, les clics, le double-clic, le clic droit, le glisser-déposer et la molette de la souris." />
   <meta property="og:title" content="Néon Académie — Jeux pour Maîtriser la Souris" />
-  <meta property="og:description" content="Portail éducatif rétro Synthwave regroupant quatre jeux pour aider les élèves du CE1 à la 6ème à maîtriser la souris." />
+  <meta property="og:description" content="Portail éducatif rétro Synthwave regroupant cinq jeux pour aider les élèves du CE1 à la 6ème à maîtriser la souris." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -297,6 +297,7 @@
     .game-card.span-7 { grid-column: span 7; }
     .game-card.span-5 { grid-column: span 5; }
     .game-card.span-6 { grid-column: span 6; }
+    .game-card.span-4 { grid-column: span 4; }
 
     .game-card.is-marquee {
       background: linear-gradient(150deg, rgba(24, 11, 56, 0.96) 0%, rgba(16, 7, 38, 0.94) 100%);
@@ -1146,7 +1147,8 @@
       }
       .game-card.span-7,
       .game-card.span-5,
-      .game-card.span-6 {
+      .game-card.span-6,
+      .game-card.span-4 {
         grid-column: span 12;
       }
       .skills-grid {
@@ -1229,7 +1231,7 @@
         <div class="hero-copy">
           <p class="hero-kicker">Atelier de motricité numérique · Élèves du CE1 à la 6ème</p>
           <h1 class="hero-title">Maîtrise la <span>souris</span>, un jeu à la fois.</h1>
-          <p class="hero-subtitle">Quatre jeux d’arcade progressifs pour apprendre à guider le curseur avec précision, doser ses clics, glisser-déposer des objets et manier la molette sans stress.</p>
+          <p class="hero-subtitle">Cinq jeux d’arcade progressifs pour apprendre à guider le curseur avec précision, doser chaque clic, glisser-déposer des objets et manier la molette sans stress.</p>
           <div class="hero-actions">
             <a href="#jeux" class="primary-cta">Choisir un jeu</a>
             <button id="btn-hero-maze" class="secondary-cta" type="button">Lancer Néon Souris</button>
@@ -1323,7 +1325,7 @@
             </div>
           </article>
 
-          <article class="game-card span-6" data-accent="yellow">
+          <article class="game-card span-4" data-accent="yellow">
             <div class="game-card-body">
               <div class="game-card-meta">Maintien du clic · Glisser-déposer</div>
               <h3 class="game-card-title">Tri Cyber</h3>
@@ -1347,7 +1349,7 @@
             </div>
           </article>
 
-          <article class="game-card span-6" data-accent="mint">
+          <article class="game-card span-4" data-accent="mint">
             <div class="game-card-body">
               <div class="game-card-meta">Suivi continu · 20 niveaux · Molette</div>
               <h3 class="game-card-title">Orbite Stable</h3>
@@ -1365,6 +1367,37 @@
             <div class="game-card-footer">
               <span id="landing-stat-orbit" class="game-card-stat tabular">1 / 20 débloqué</span>
               <button class="secondary-cta" type="button" data-launch-game="orbit">Jouer</button>
+            </div>
+          </article>
+
+          <article class="game-card span-4" data-accent="cyan">
+            <div class="game-card-body">
+              <div class="game-card-meta">Réflexes · Saut, Double saut &amp; Glissade</div>
+              <h3 class="game-card-title">Sprint Néon</h3>
+              <p class="game-card-desc">Passe dans les brèches au clic gauche, franchis les murs hauts au double-clic et glisse sous les barrières au clic droit.</p>
+            </div>
+            <div class="game-card-preview" aria-hidden="true">
+              <svg viewBox="0 0 420 150">
+                <rect width="420" height="150" fill="#090418" />
+                <line x1="20" y1="118" x2="400" y2="118" stroke="#bc13fe" stroke-width="3" />
+                <!-- Runner diamond character -->
+                <polygon points="74,78 92,96 74,114 56,96" fill="#00f3ff" stroke="#ffffff" stroke-width="2" />
+                <!-- Floor marker + Wall with middle hole (left click) -->
+                <rect x="114" y="114" width="32" height="5" rx="2" fill="#00f3ff" />
+                <rect x="158" y="96" width="20" height="22" rx="2" fill="rgba(0,243,255,0.28)" stroke="#00f3ff" stroke-width="2" />
+                <rect x="158" y="34" width="20" height="28" rx="2" fill="rgba(0,243,255,0.28)" stroke="#00f3ff" stroke-width="2" />
+                <text x="168" y="24" text-anchor="middle" fill="#00f3ff" font-size="9.5" font-weight="800" font-family="Segoe UI, sans-serif">CLIC GAUCHE</text>
+                <!-- Tall wall (double click) -->
+                <rect x="246" y="54" width="22" height="64" rx="4" fill="rgba(255,240,31,0.22)" stroke="#fff01f" stroke-width="2.2" />
+                <text x="257" y="42" text-anchor="middle" fill="#fff01f" font-size="9.5" font-weight="800" font-family="Segoe UI, sans-serif">DOUBLE CLIC</text>
+                <!-- High barrier (right click) -->
+                <rect x="330" y="26" width="44" height="66" rx="4" fill="rgba(255,0,127,0.22)" stroke="#ff007f" stroke-width="2.2" />
+                <text x="352" y="108" text-anchor="middle" fill="#ff007f" font-size="9.5" font-weight="800" font-family="Segoe UI, sans-serif">CLIC DROIT</text>
+              </svg>
+            </div>
+            <div class="game-card-footer">
+              <span id="landing-stat-runner" class="game-card-stat tabular">Record : 0 pts</span>
+              <button class="secondary-cta" type="button" data-launch-game="runner">Jouer</button>
             </div>
           </article>
         </div>
@@ -1611,6 +1644,11 @@
             <button class="mini-diff-btn" type="button" data-mini-diff="easy" aria-pressed="false">Facile</button>
             <button class="mini-diff-btn" type="button" data-mini-diff="normal" aria-pressed="true">Normal</button>
             <button class="mini-diff-btn" type="button" data-mini-diff="hard" aria-pressed="false">Difficile</button>
+          </div>
+          <div id="hud-runner-mode" class="mini-diff-group hidden" role="group" aria-label="Difficulté de Sprint Néon">
+            <button class="mini-diff-btn runner-mode-btn" type="button" data-runner-mode="easy" aria-pressed="true">Facile</button>
+            <button class="mini-diff-btn runner-mode-btn" type="button" data-runner-mode="normal" aria-pressed="false">Normal</button>
+            <button class="mini-diff-btn runner-mode-btn" type="button" data-runner-mode="hard" aria-pressed="false">Difficile</button>
           </div>
         </div>
 
@@ -2758,6 +2796,250 @@
       function isWheelAligned(currentR, targetR, tolerance) {
         return Math.abs(currentR - targetR) <= tolerance;
       }
+
+      /* ---------- SPRINT NÉON (RUNNER) PURE LOGIC ---------- */
+      const RUNNER_GROUND_Y = 470;
+      const RUNNER_PLAYER_X = 180;
+      const RUNNER_PLAYER_W = 34;
+      const RUNNER_PLAYER_H = 34;
+      const RUNNER_SLIDE_W = 42;
+      const RUNNER_SLIDE_H = 17;
+      const RUNNER_GRAVITY = 1580;
+      const RUNNER_JUMP_VY = -480;
+      const RUNNER_DOUBLE_JUMP_VY = -610;
+      const RUNNER_DROP_VY = 680;
+      const RUNNER_DASH_DURATION = 0.62;
+
+      const RUNNER_MODES = {
+        easy: {
+          id: 'easy',
+          label: 'Facile · Marquage',
+          speed: 230,
+          spacing: 520,
+          cueRange: 540,
+          showFloorMarks: true,
+          endless: false,
+          lives: 99,
+          obstacleCount: 12,
+          punishHit: false
+        },
+        normal: {
+          id: 'normal',
+          label: 'Normal · Sans marquage',
+          speed: 300,
+          spacing: 490,
+          cueRange: 340,
+          showFloorMarks: false,
+          endless: false,
+          lives: 99,
+          obstacleCount: 18,
+          punishHit: false
+        },
+        hard: {
+          id: 'hard',
+          label: 'Difficile · Sans fin (5 vies)',
+          speed: 325,
+          spacing: 520,
+          cueRange: 290,
+          showFloorMarks: false,
+          endless: true,
+          lives: 5,
+          obstacleCount: 10,
+          punishHit: true
+        }
+      };
+
+      const RUNNER_OBSTACLES = {
+        hole: {
+          id: 'hole',
+          requiredAction: 'left',
+          cueLabel: 'CLIC GAUCHE',
+          color: '#00f3ff',
+          width: 36,
+          height: 246,
+          gapBottom: 38,
+          gapTop: 118,
+          clearanceBottom: 0,
+          floorMarkLead: 68,
+          floorMarkWidth: 32,
+          points: 120
+        },
+        wall: {
+          id: 'wall',
+          requiredAction: 'double',
+          cueLabel: 'DOUBLE CLIC',
+          color: '#fff01f',
+          width: 34,
+          height: 94,
+          clearanceBottom: 0,
+          floorMarkLead: 108,
+          floorMarkWidth: 38,
+          points: 160
+        },
+        barrier: {
+          id: 'barrier',
+          requiredAction: 'right',
+          cueLabel: 'CLIC DROIT',
+          color: '#ff007f',
+          width: 58,
+          height: 175,
+          clearanceBottom: 24,
+          floorMarkLead: 64,
+          floorMarkWidth: 42,
+          points: 140
+        }
+      };
+
+      function createRunnerPlayer() {
+        return {
+          y: 0,
+          vy: 0,
+          onGround: true,
+          jumpsUsed: 0,
+          slideTimer: 0,
+          actionType: 'idle',
+          actionFlash: 0,
+          ringPulse: 0,
+          lastLeftClickSec: -10
+        };
+      }
+
+      function evaluateRunnerInput(player, button, nowSec = 0) {
+        if (button === 0) {
+          if (player.onGround) {
+            player.onGround = false;
+            player.vy = RUNNER_JUMP_VY;
+            player.jumpsUsed = 1;
+            player.slideTimer = 0;
+            player.actionType = 'left';
+            player.actionFlash = 1;
+            player.lastLeftClickSec = nowSec;
+            return 'left';
+          }
+          if (player.jumpsUsed === 1) {
+            player.vy = RUNNER_DOUBLE_JUMP_VY;
+            player.jumpsUsed = 2;
+            player.slideTimer = 0;
+            player.actionType = 'double';
+            player.actionFlash = 1;
+            player.ringPulse = 1;
+            return 'double';
+          }
+          return 'none';
+        }
+        if (button === 2) {
+          player.slideTimer = RUNNER_DASH_DURATION;
+          if (!player.onGround) {
+            player.vy = Math.max(player.vy, RUNNER_DROP_VY);
+          }
+          player.actionType = 'right';
+          player.actionFlash = 1;
+          return 'right';
+        }
+        return 'none';
+      }
+
+      function stepRunnerPlayer(player, dt) {
+        if (player.slideTimer > 0) {
+          player.slideTimer = Math.max(0, player.slideTimer - dt);
+        }
+        if (player.actionFlash > 0) {
+          player.actionFlash = Math.max(0, player.actionFlash - dt * 2.4);
+        }
+        if (player.ringPulse > 0) {
+          player.ringPulse = Math.max(0, player.ringPulse - dt * 2.2);
+        }
+        if (!player.onGround || player.y < 0 || player.vy < 0) {
+          player.vy += RUNNER_GRAVITY * dt;
+          player.y += player.vy * dt;
+          if (player.y >= 0) {
+            player.y = 0;
+            player.vy = 0;
+            player.onGround = true;
+            player.jumpsUsed = 0;
+          }
+        }
+        return player;
+      }
+
+      function checkRunnerObstacleCollision(player, obs, groundY = RUNNER_GROUND_Y) {
+        const spec = RUNNER_OBSTACLES[obs.typeId] || RUNNER_OBSTACLES.hole;
+        const isSliding = player.slideTimer > 0;
+        const pw = isSliding ? RUNNER_SLIDE_W : RUNNER_PLAYER_W;
+        const ph = isSliding ? RUNNER_SLIDE_H : RUNNER_PLAYER_H;
+
+        const pLeft = RUNNER_PLAYER_X - pw * 0.5;
+        const pRight = RUNNER_PLAYER_X + pw * 0.5;
+        const pBottom = groundY + player.y;
+        const pTop = pBottom - ph;
+
+        const oLeft = obs.x;
+        const oRight = obs.x + spec.width;
+        if (pRight <= oLeft + 4 || pLeft >= oRight - 4) {
+          return false;
+        }
+
+        if (obs.typeId === 'hole') {
+          const lowerTop = groundY - spec.gapBottom;
+          const upperBottom = groundY - spec.gapTop;
+          const upperTop = groundY - spec.height;
+          const hitsLower = pBottom > lowerTop + 3 && pTop < groundY - 3;
+          const hitsUpper = pTop < upperBottom - 3 && pBottom > upperTop + 3;
+          return hitsLower || hitsUpper;
+        }
+
+        const oBottom = groundY - spec.clearanceBottom;
+        const oTop = oBottom - spec.height;
+
+        return pBottom > oTop + 3 && pTop < oBottom - 3;
+      }
+
+      function nextEndlessObstacleType(index) {
+        const cycle = ['hole', 'wall', 'barrier', 'hole', 'barrier', 'wall', 'wall', 'hole', 'barrier'];
+        return cycle[index % cycle.length];
+      }
+
+      function computeRunnerStepSpacing(modeId, currentSpeed) {
+        const cfg = RUNNER_MODES[modeId] || RUNNER_MODES.easy;
+        const speed = typeof currentSpeed === 'number' ? currentSpeed : cfg.speed;
+        if (!cfg.endless) return cfg.spacing;
+        return Math.max(cfg.spacing, Math.round(speed * 1.58));
+      }
+
+      function buildRunnerTrack(modeId) {
+        const cfg = RUNNER_MODES[modeId] || RUNNER_MODES.easy;
+        const easySeq = ['hole', 'wall', 'barrier', 'hole', 'barrier', 'wall', 'hole', 'wall', 'barrier', 'wall', 'barrier', 'hole'];
+        const normalSeq = [
+          'hole', 'wall', 'barrier', 'hole', 'wall', 'barrier',
+          'wall', 'hole', 'barrier', 'hole', 'barrier', 'wall',
+          'hole', 'wall', 'barrier', 'wall', 'barrier', 'hole'
+        ];
+        const startOffset = 720;
+        const obstacles = [];
+        const count = cfg.endless ? 10 : (cfg.id === 'easy' ? easySeq.length : normalSeq.length);
+        let cursorX = startOffset;
+        for (let i = 0; i < count; i++) {
+          const typeId = cfg.endless
+            ? nextEndlessObstacleType(i)
+            : (cfg.id === 'easy' ? easySeq[i] : normalSeq[i]);
+          obstacles.push({
+            id: i + 1,
+            typeId,
+            worldX: cursorX,
+            x: cursorX,
+            hit: false,
+            cleared: false
+          });
+          const estSpeed = cfg.endless ? Math.min(455, cfg.speed + i * 4) : cfg.speed;
+          cursorX += computeRunnerStepSpacing(cfg.id, estSpeed);
+        }
+        const finishWorldX = cfg.endless ? Infinity : (cursorX + 200);
+        return {
+          obstacles,
+          finishWorldX,
+          totalDistance: cfg.endless ? Infinity : (finishWorldX - RUNNER_PLAYER_X)
+        };
+      }
       /* === PURE_GAME_LOGIC_END === */
 
       window.__NEON_SOURIS_ENGINE__ = {
@@ -2784,7 +3066,18 @@
         ORBIT_LEVELS,
         computeOrbiterPosition,
         clampWheelRadius,
-        isWheelAligned
+        isWheelAligned,
+        RUNNER_GROUND_Y,
+        RUNNER_PLAYER_X,
+        RUNNER_MODES,
+        RUNNER_OBSTACLES,
+        createRunnerPlayer,
+        evaluateRunnerInput,
+        stepRunnerPlayer,
+        checkRunnerObstacleCollision,
+        nextEndlessObstacleType,
+        computeRunnerStepSpacing,
+        buildRunnerTrack
       };
 
       /* ================= WEB AUDIO RETRO SYNTH ================= */
@@ -2863,6 +3156,19 @@
           this.playTone(587.33, 880, 0.14, 'sine', 0.11, 0);
         }
 
+        playJump() {
+          this.playTone(340, 620, 0.11, 'triangle', 0.09, 0);
+        }
+
+        playDoubleJump() {
+          this.playTone(520, 920, 0.12, 'sine', 0.1, 0);
+          this.playTone(740, 1180, 0.1, 'triangle', 0.07, 0.04);
+        }
+
+        playDash() {
+          this.playTone(460, 210, 0.14, 'sawtooth', 0.075, 0);
+        }
+
         playWin() {
           const notes = [523.25, 659.25, 783.99, 1046.5];
           for (let i = 0; i < notes.length; i++) {
@@ -2881,7 +3187,7 @@
           bestTimes: { easy: {}, normal: {}, hard: {} },
           orbitUnlocked: { easy: 1, normal: 1, hard: 1 },
           orbitBest: { easy: {}, normal: {}, hard: {} },
-          miniScores: { targets: 0, drag: 0, orbit: 0 },
+          miniScores: { targets: 0, drag: 0, orbit: 0, runner: 0 },
           muted: false
         };
         try {
@@ -2932,6 +3238,7 @@
       const landingStatTargets = document.getElementById('landing-stat-targets');
       const landingStatDrag = document.getElementById('landing-stat-drag');
       const landingStatOrbit = document.getElementById('landing-stat-orbit');
+      const landingStatRunner = document.getElementById('landing-stat-runner');
       const launchButtons = Array.from(document.querySelectorAll('[data-launch-game]'));
 
       const levelGrid = document.getElementById('level-grid');
@@ -2943,7 +3250,9 @@
       const orbitModeButtons = Array.from(document.querySelectorAll('.orbit-mode-card'));
       const orbitChapterTabButtons = Array.from(document.querySelectorAll('.orbit-chapter-tab'));
       const miniDiffGroup = document.getElementById('hud-mini-diff');
-      const miniDiffButtons = Array.from(document.querySelectorAll('.mini-diff-btn'));
+      const miniDiffButtons = Array.from(document.querySelectorAll('.mini-diff-btn[data-mini-diff]'));
+      const runnerModeGroup = document.getElementById('hud-runner-mode');
+      const runnerModeButtons = Array.from(document.querySelectorAll('.runner-mode-btn'));
 
       const btnHeroMaze = document.getElementById('btn-hero-maze');
       const btnBackLanding = document.getElementById('btn-back-landing');
@@ -3028,8 +3337,9 @@
       /* ================= GAME STATE ================= */
       const state = {
         screen: 'landing', // 'landing' | 'title' | 'orbit_title' | 'playing' | 'paused' | 'gameover'
-        activeGame: 'maze', // 'maze' | 'targets' | 'drag' | 'orbit'
+        activeGame: 'maze', // 'maze' | 'targets' | 'drag' | 'orbit' | 'runner'
         miniDifficulty: 'normal', // 'easy' | 'normal' | 'hard'
+        runnerMode: 'easy', // 'easy' | 'normal' | 'hard'
         modeId: 'normal',
         activeChapter: 0, // 0: 1-10, 1: 11-20, 2: 21-30
         levelIndex: 0,
@@ -3097,6 +3407,21 @@
           wheelTimer: 4.5,
           wheelCleared: 0,
           insideDrone: false
+        },
+        runnerState: {
+          player: createRunnerPlayer(),
+          scrollX: 0,
+          totalDistance: 5000,
+          finishWorldX: 5200,
+          obstacles: [],
+          nextObstacleId: 1,
+          counts: { left: 0, double: 0, right: 0 },
+          score: 0,
+          streak: 0,
+          lives: 5,
+          maxLives: 5,
+          progress: 0,
+          lastActionLabel: ''
         }
       };
 
@@ -3214,12 +3539,22 @@
           saveState.orbitUnlocked.hard || 1
         );
         landingStatOrbit.textContent = orbitMaxUnlocked + ' / ' + ORBIT_LEVELS.length + ' débloqué' + (orbitMaxUnlocked > 1 ? 's' : '');
+        if (landingStatRunner) {
+          landingStatRunner.textContent = 'Record : ' + (saveState.miniScores.runner || 0) + ' pts';
+        }
       }
 
       function syncMiniDiffButtons() {
         for (let i = 0; i < miniDiffButtons.length; i++) {
           const btn = miniDiffButtons[i];
           btn.setAttribute('aria-pressed', btn.dataset.miniDiff === state.miniDifficulty ? 'true' : 'false');
+        }
+      }
+
+      function syncRunnerModeButtons() {
+        for (let i = 0; i < runnerModeButtons.length; i++) {
+          const btn = runnerModeButtons[i];
+          btn.setAttribute('aria-pressed', btn.dataset.runnerMode === state.runnerMode ? 'true' : 'false');
         }
       }
 
@@ -3368,6 +3703,30 @@
       }
 
       function updateTimerHud() {
+        if (state.activeGame === 'runner') {
+          const rs = state.runnerState;
+          const cfg = RUNNER_MODES[state.runnerMode] || RUNNER_MODES.easy;
+          timerBarWrap.classList.remove('hidden');
+          hudTimerValue.classList.remove('is-warn', 'is-danger');
+          timerBarFill.classList.remove('is-warn', 'is-danger');
+          if (cfg.endless) {
+            const lifeRatio = clamp(rs.lives / Math.max(1, rs.maxLives), 0, 1);
+            hudTimerValue.textContent = rs.score + ' pts';
+            timerBarFill.style.transform = 'scaleX(' + lifeRatio.toFixed(4) + ')';
+            if (rs.lives <= 1) {
+              hudTimerValue.classList.add('is-danger');
+              timerBarFill.classList.add('is-danger');
+            } else if (rs.lives <= 2) {
+              hudTimerValue.classList.add('is-warn');
+              timerBarFill.classList.add('is-warn');
+            }
+          } else {
+            const pct = Math.round(clamp(rs.progress, 0, 1) * 100);
+            hudTimerValue.textContent = pct + ' %';
+            timerBarFill.style.transform = 'scaleX(' + clamp(rs.progress, 0, 1).toFixed(4) + ')';
+          }
+          return;
+        }
         if (state.activeGame !== 'maze') {
           let remaining = 0;
           let total = 1;
@@ -3450,8 +3809,11 @@
 
       function updateHudHeader() {
         const isMaze = state.activeGame === 'maze';
-        miniDiffGroup.classList.toggle('hidden', isMaze);
+        const isRunner = state.activeGame === 'runner';
+        miniDiffGroup.classList.toggle('hidden', isMaze || isRunner);
+        runnerModeGroup.classList.toggle('hidden', !isRunner);
         hudModeMeta.classList.toggle('hidden', !isMaze);
+        btnReplay.textContent = isRunner ? 'Recommencer' : 'Rejouer';
         const menuLabel = isMaze ? 'Menu Néon Souris' : state.activeGame === 'orbit' ? 'Menu Orbite' : 'Accueil';
         btnMenu.textContent = menuLabel;
         btnPauseMenu.textContent = menuLabel;
@@ -3469,14 +3831,21 @@
         } else if (state.activeGame === 'orbit') {
           const orbitLvl = ORBIT_LEVELS[state.orbitLevelIndex] || ORBIT_LEVELS[0];
           hudLevelTitle.textContent = 'Orbite ' + orbitLvl.id + '/' + ORBIT_LEVELS.length + ' · ' + Math.round(state.orbitState.score) + ' pts';
+        } else if (isRunner) {
+          const cfg = RUNNER_MODES[state.runnerMode] || RUNNER_MODES.easy;
+          hudLevelTitle.textContent = cfg.endless
+            ? 'Sprint Néon · Sans fin · Vies : ' + state.runnerState.lives + ' / ' + state.runnerState.maxLives
+            : 'Sprint Néon · ' + (cfg.showFloorMarks ? 'Marquage au sol' : 'Sans marquage');
         }
         syncMiniDiffButtons();
+        syncRunnerModeButtons();
         updateTimerHud();
       }
 
       function syncScreenDom() {
         document.body.dataset.state = state.screen;
         document.body.dataset.game = state.activeGame;
+        document.body.dataset.phase = state.runPhase;
         landingView.classList.toggle('hidden', state.screen !== 'landing');
         titleScreen.classList.toggle('hidden', state.screen !== 'title');
         orbitScreen.classList.toggle('hidden', state.screen !== 'orbit_title');
@@ -3719,6 +4088,33 @@
         syncScreenDom();
       }
 
+      function resetRunnerGame() {
+        const rs = state.runnerState;
+        const cfg = RUNNER_MODES[state.runnerMode] || RUNNER_MODES.easy;
+        const track = buildRunnerTrack(cfg.id);
+        rs.player = createRunnerPlayer();
+        rs.scrollX = 0;
+        rs.obstacles = track.obstacles;
+        rs.nextObstacleId = track.obstacles.length + 1;
+        rs.finishWorldX = track.finishWorldX;
+        rs.totalDistance = track.totalDistance;
+        rs.counts = { left: 0, double: 0, right: 0 };
+        rs.score = 0;
+        rs.streak = 0;
+        rs.lives = cfg.lives;
+        rs.maxLives = cfg.lives;
+        rs.progress = 0;
+        rs.lastActionLabel = '';
+        state.animTime = 0;
+        state.shakeTrauma = 0;
+        state.flashAlpha = 0;
+
+        state.runPhase = 'wait_start';
+        setHudMessage('Clique sur la piste pour démarrer', 'ready');
+        updateHudHeader();
+        syncScreenDom();
+      }
+
       function completeMiniGame(gameId, headline, subtitle, l1, v1, l2, v2, l3, v3, finalScore) {
         state.screen = 'gameover';
         sound.playWin();
@@ -3756,13 +4152,14 @@
       function startMiniGame(gameId) {
         state.activeGame = gameId;
         state.screen = 'playing';
-        state.runPhase = 'active';
+        state.runPhase = gameId === 'runner' ? 'wait_start' : 'active';
         if (document.activeElement && typeof document.activeElement.blur === 'function') {
           document.activeElement.blur();
         }
         if (gameId === 'targets') resetTargetsGame();
         else if (gameId === 'drag') resetDragGame();
         else if (gameId === 'orbit') resetOrbitGame();
+        else if (gameId === 'runner') resetRunnerGame();
       }
 
       /* ================= LEVEL FLOW & ACTIONS (NÉON SOURIS) ================= */
@@ -3955,7 +4352,7 @@
       });
 
       canvas.addEventListener('contextmenu', (e) => {
-        if (state.screen === 'playing' && state.activeGame === 'targets') {
+        if (state.screen === 'playing' && (state.activeGame === 'targets' || state.activeGame === 'runner')) {
           e.preventDefault();
         }
       });
@@ -3965,6 +4362,40 @@
         const pos = mapClientToCanvas(e.clientX, e.clientY);
         state.pointerX = pos.x;
         state.pointerY = pos.y;
+
+        if (state.activeGame === 'runner') {
+          if (e.button === 2) e.preventDefault();
+          if (state.runPhase === 'wait_start') {
+            if (e.button === 0 || e.button === 2) {
+              state.runPhase = 'active';
+              sound.playStart();
+              spawnSparks(RUNNER_PLAYER_X, RUNNER_GROUND_Y - 16, '#00ff9d', 14);
+              setHudMessage('Gauche : trou · ×2 : haut · Droit : glisser', 'ready');
+              syncScreenDom();
+            }
+            return;
+          }
+          const rs = state.runnerState;
+          const action = evaluateRunnerInput(rs.player, e.button, state.animTime);
+          const py = RUNNER_GROUND_Y + rs.player.y - 14;
+          if (action === 'left') {
+            rs.lastActionLabel = 'Clic gauche : Saut';
+            sound.playJump();
+            spawnSparks(RUNNER_PLAYER_X, RUNNER_GROUND_Y, '#00f3ff', 12);
+            setHudMessage('Clic gauche · Saut simple', 'ready');
+          } else if (action === 'double') {
+            rs.lastActionLabel = 'Double clic : Grand saut';
+            sound.playDoubleJump();
+            spawnSparks(RUNNER_PLAYER_X, py + 12, '#fff01f', 16);
+            setHudMessage('Double clic · Grand saut', 'ready');
+          } else if (action === 'right') {
+            rs.lastActionLabel = 'Clic droit : Glissade';
+            sound.playDash();
+            spawnSparks(RUNNER_PLAYER_X - 16, RUNNER_GROUND_Y - 8, '#ff007f', 14);
+            setHudMessage('Clic droit · Glissade bouclier', 'ready');
+          }
+          return;
+        }
 
         if (state.activeGame === 'targets') {
           if (e.button === 2) e.preventDefault();
@@ -4179,6 +4610,15 @@
           } else {
             startMiniGame(state.activeGame);
           }
+          e.currentTarget.blur();
+        });
+      }
+
+      for (let i = 0; i < runnerModeButtons.length; i++) {
+        runnerModeButtons[i].addEventListener('click', (e) => {
+          sound.playUiClick();
+          state.runnerMode = runnerModeButtons[i].dataset.runnerMode;
+          startMiniGame('runner');
           e.currentTarget.blur();
         });
       }
@@ -4952,6 +5392,575 @@
         updateHudHeader();
       }
 
+      function drawMouseCueIcon(cx, cy, requiredAction, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        // Mouse body outline
+        ctx.fillStyle = '#0d0522';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-11, -14, 22, 28, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Highlight active button half
+        if (requiredAction === 'left' || requiredAction === 'double') {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(-9.5, -12.5, 9.5, 11, [8, 0, 0, 0]);
+          ctx.fill();
+        } else if (requiredAction === 'right') {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(0, -12.5, 9.5, 11, [0, 8, 0, 0]);
+          ctx.fill();
+        }
+
+        // Divider lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(0, 0);
+        ctx.moveTo(-11, 0);
+        ctx.lineTo(11, 0);
+        ctx.stroke();
+
+        if (requiredAction === 'double') {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 9px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('×2', 0, 7);
+        }
+        ctx.restore();
+      }
+
+      function updateAndDrawRunner(dt) {
+        const rs = state.runnerState;
+        const cfg = RUNNER_MODES[state.runnerMode] || RUNNER_MODES.easy;
+        const p = rs.player;
+        const isWaiting = state.runPhase !== 'active';
+
+        const totalClearedBefore = rs.counts.left + rs.counts.double + rs.counts.right;
+        const baseSpeed = cfg.endless ? Math.min(455, cfg.speed + totalClearedBefore * 4) : cfg.speed;
+
+        if (!isWaiting) {
+          rs.scrollX += baseSpeed * dt;
+          stepRunnerPlayer(p, dt);
+        }
+
+        if (cfg.endless) {
+          rs.progress = clamp(rs.lives / Math.max(1, rs.maxLives), 0, 1);
+          // Recycle & append endless obstacles smoothly ahead with speed-scaled safe gap
+          while (rs.obstacles.length > 0 && rs.obstacles[0].worldX - rs.scrollX < -180) {
+            rs.obstacles.shift();
+          }
+          while (rs.obstacles.length < 10) {
+            const lastObs = rs.obstacles[rs.obstacles.length - 1];
+            const dynamicGap = computeRunnerStepSpacing(cfg.id, baseSpeed + rs.obstacles.length * 4);
+            const nextWorldX = lastObs ? lastObs.worldX + dynamicGap : rs.scrollX + 720;
+            const nextId = rs.nextObstacleId++;
+            rs.obstacles.push({
+              id: nextId,
+              typeId: nextEndlessObstacleType(nextId - 1),
+              worldX: nextWorldX,
+              x: nextWorldX - rs.scrollX,
+              hit: false,
+              cleared: false
+            });
+          }
+        } else {
+          rs.progress = clamp(rs.scrollX / Math.max(1, rs.totalDistance), 0, 1);
+        }
+
+        // Update obstacles & check collisions / clears
+        for (let i = 0; i < rs.obstacles.length; i++) {
+          const obs = rs.obstacles[i];
+          obs.x = obs.worldX - rs.scrollX;
+          if (isWaiting) continue;
+          const spec = RUNNER_OBSTACLES[obs.typeId];
+
+          if (!obs.hit && !obs.cleared && checkRunnerObstacleCollision(p, obs, RUNNER_GROUND_Y)) {
+            obs.hit = true;
+            rs.streak = 0;
+            sound.playWallHit();
+            state.shakeTrauma = 0.72;
+            state.flashAlpha = 0.28;
+            state.flashColor = '#ff2a55';
+            spawnSparks(RUNNER_PLAYER_X, RUNNER_GROUND_Y + p.y - 16, '#ff2a55', 18);
+
+            if (cfg.punishHit) {
+              rs.lives = Math.max(0, rs.lives - 1);
+              setHudMessage('Obstacle touché · Vies : ' + rs.lives + ' / ' + rs.maxLives, 'alert');
+              if (rs.lives <= 0) {
+                const totalCleared = rs.counts.left + rs.counts.double + rs.counts.right;
+                completeMiniGame(
+                  'runner',
+                  'Fin de série',
+                  'Mode Difficile terminé · Gauche : ' + rs.counts.left + ' · Double : ' + rs.counts.double + ' · Droit : ' + rs.counts.right,
+                  'Score', rs.score + ' pts',
+                  'Réussites', String(totalCleared),
+                  'Record', '__BEST__',
+                  rs.score
+                );
+                return;
+              }
+            } else {
+              setHudMessage('Obstacle touché · Poursuis la piste', 'alert');
+            }
+          }
+
+          if (!obs.hit && !obs.cleared && obs.x + spec.width < RUNNER_PLAYER_X - 24) {
+            obs.cleared = true;
+            rs.counts[spec.requiredAction] += 1;
+            rs.streak += 1;
+            rs.score += spec.points + Math.min(rs.streak, 8) * 15;
+            sound.playTargetHit(rs.streak);
+          }
+        }
+
+        // Check finish portal reached (finite modes only)
+        const finishX = cfg.endless ? Infinity : (rs.finishWorldX - rs.scrollX);
+        if (!isWaiting && !cfg.endless && finishX <= RUNNER_PLAYER_X + 10) {
+          const totalCleared = rs.counts.left + rs.counts.double + rs.counts.right;
+          const finalScore = rs.score + (cfg.id === 'normal' ? 200 : 100);
+          completeMiniGame(
+            'runner',
+            'Parcours terminé',
+            cfg.label + ' · Gauche : ' + rs.counts.left + ' · Double : ' + rs.counts.double + ' · Droit : ' + rs.counts.right,
+            'Score', finalScore + ' pts',
+            'Réussites', totalCleared + ' / ' + rs.obstacles.length,
+            'Record', '__BEST__',
+            finalScore
+          );
+          return;
+        }
+
+        // Draw dark high-contrast runner track lane
+        ctx.save();
+        ctx.fillStyle = 'rgba(9, 4, 24, 0.88)';
+        ctx.fillRect(0, 118, CANVAS_WIDTH, RUNNER_GROUND_Y - 118);
+
+        // Track ground surface and scrolling neon markers
+        ctx.fillStyle = 'rgba(18, 8, 46, 0.96)';
+        ctx.fillRect(0, RUNNER_GROUND_Y, CANVAS_WIDTH, CANVAS_HEIGHT - RUNNER_GROUND_Y);
+        ctx.strokeStyle = '#bc13fe';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, RUNNER_GROUND_Y);
+        ctx.lineTo(CANVAS_WIDTH, RUNNER_GROUND_Y);
+        ctx.stroke();
+
+        // Scrolling lane ticks for unmistakable forward motion
+        const tickOffset = rs.scrollX % 90;
+        ctx.strokeStyle = 'rgba(0, 243, 255, 0.25)';
+        ctx.lineWidth = 2;
+        for (let tx = -tickOffset; tx < CANVAS_WIDTH + 90; tx += 90) {
+          ctx.beginPath();
+          ctx.moveTo(tx, RUNNER_GROUND_Y + 6);
+          ctx.lineTo(tx - 18, RUNNER_GROUND_Y + 34);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Top arena progress / lives bar + click-type success counters
+        const totalClearedNow = rs.counts.left + rs.counts.double + rs.counts.right;
+        ctx.save();
+        ctx.fillStyle = 'rgba(17, 8, 43, 0.92)';
+        ctx.strokeStyle = cfg.endless ? 'rgba(255, 0, 127, 0.55)' : 'rgba(0, 243, 255, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(70, 18, 760, 28, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        if (cfg.endless) {
+          // 5 crisp life segments in endless Difficile mode
+          const segW = 144;
+          const gap = 8;
+          const startX = 76;
+          const lifeColor = rs.lives <= 1 ? '#ff2a55' : rs.lives <= 2 ? '#fff01f' : '#00ff9d';
+          const lifeFill = rs.lives <= 1 ? 'rgba(255, 42, 85, 0.38)' : rs.lives <= 2 ? 'rgba(255, 240, 31, 0.28)' : 'rgba(0, 255, 157, 0.28)';
+          for (let v = 0; v < rs.maxLives; v++) {
+            const activeLife = v < rs.lives;
+            ctx.fillStyle = activeLife ? lifeFill : 'rgba(255, 255, 255, 0.05)';
+            ctx.strokeStyle = activeLife ? lifeColor : 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.roundRect(startX + v * (segW + gap), 22, segW, 20, 6);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(9, 4, 24, 0.78)';
+          ctx.beginPath();
+          ctx.roundRect(236, 23, 428, 18, 6);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 12px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('MODE SANS FIN · VIES : ' + rs.lives + ' / ' + rs.maxLives + ' · OBSTACLES FRANCHIS : ' + totalClearedNow, 450, 32);
+        } else {
+          if (rs.progress > 0) {
+            ctx.fillStyle = 'rgba(0, 243, 255, 0.72)';
+            ctx.beginPath();
+            ctx.roundRect(74, 22, Math.max(12, 752 * rs.progress), 20, 7);
+            ctx.fill();
+          }
+          const markerX = 80 + 740 * rs.progress;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(markerX, 24);
+          ctx.lineTo(markerX + 7, 32);
+          ctx.lineTo(markerX, 40);
+          ctx.lineTo(markerX - 7, 32);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#f6f3ff';
+          ctx.font = '800 12px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('PROGRESSION DE LA PISTE : ' + Math.round(rs.progress * 100) + ' %', 450, 32);
+        }
+
+        // 2. Success counters per click type (left, double, right)
+        const counterCards = [
+          { x: 70, label: 'CLIC GAUCHE', val: rs.counts.left, color: '#00f3ff' },
+          { x: 330, label: 'DOUBLE CLIC', val: rs.counts.double, color: '#fff01f' },
+          { x: 590, label: 'CLIC DROIT', val: rs.counts.right, color: '#ff007f' }
+        ];
+        for (let i = 0; i < counterCards.length; i++) {
+          const c = counterCards[i];
+          ctx.fillStyle = 'rgba(17, 8, 43, 0.9)';
+          ctx.strokeStyle = c.color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(c.x, 56, 240, 32, 9);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = c.color;
+          ctx.font = '800 12px "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(c.label, c.x + 14, 72);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 14px "Segoe UI", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(c.val), c.x + 226, 72);
+        }
+        ctx.restore();
+
+        // Draw finish gate if in viewport (finite modes only)
+        if (!cfg.endless && finishX < CANVAS_WIDTH + 80) {
+          ctx.save();
+          ctx.strokeStyle = '#00ff9d';
+          ctx.lineWidth = 4;
+          ctx.shadowColor = '#00ff9d';
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.moveTo(finishX, RUNNER_GROUND_Y);
+          ctx.lineTo(finishX, RUNNER_GROUND_Y - 145);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#090418';
+          ctx.beginPath();
+          ctx.roundRect(finishX - 42, RUNNER_GROUND_Y - 175, 84, 28, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#00ff9d';
+          ctx.font = '800 12px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('ARRIVÉE', finishX, RUNNER_GROUND_Y - 161);
+          ctx.restore();
+        }
+
+        // Draw ground trigger markings (Facile mode only) & obstacles & approach visual cues
+        for (let i = 0; i < rs.obstacles.length; i++) {
+          const obs = rs.obstacles[i];
+          if (obs.x > CANVAS_WIDTH + 160 || obs.x < -140) continue;
+          const spec = RUNNER_OBSTACLES[obs.typeId];
+
+          // Calibrated floor trigger zone marker in Facile mode
+          if (cfg.showFloorMarks && !obs.hit && !obs.cleared) {
+            const markX = obs.x - spec.floorMarkLead;
+            const markW = spec.floorMarkWidth;
+            const markCenterX = markX + markW * 0.5;
+            const isActiveZone = RUNNER_PLAYER_X >= markX && RUNNER_PLAYER_X <= markX + markW;
+            ctx.save();
+
+            // Subtle target tick above ground at exact optimal click center
+            ctx.strokeStyle = spec.color;
+            ctx.globalAlpha = isActiveZone ? 0.95 : 0.45;
+            ctx.lineWidth = isActiveZone ? 2.5 : 1.5;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(markCenterX, RUNNER_GROUND_Y - 26);
+            ctx.lineTo(markCenterX, RUNNER_GROUND_Y - 4);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Illuminated floor trigger pad
+            ctx.fillStyle = spec.color;
+            ctx.globalAlpha = isActiveZone ? 0.65 : 0.28;
+            ctx.beginPath();
+            ctx.roundRect(markX, RUNNER_GROUND_Y - 4, markW, 12, 4);
+            ctx.fill();
+
+            ctx.globalAlpha = isActiveZone ? 1.0 : 0.88;
+            ctx.strokeStyle = isActiveZone ? '#ffffff' : spec.color;
+            ctx.lineWidth = isActiveZone ? 2.5 : 2;
+            ctx.beginPath();
+            ctx.roundRect(markX, RUNNER_GROUND_Y - 4, markW, 12, 4);
+            ctx.stroke();
+
+            // Precise center reticle tick + short click cue below pad
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(markCenterX - 1.5, RUNNER_GROUND_Y - 6, 3, 16);
+            ctx.font = '800 11px "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isActiveZone ? '#ffffff' : spec.color;
+            ctx.fillText('CLIC', markCenterX, RUNNER_GROUND_Y + 22);
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = obs.hit ? 0.35 : 1.0;
+
+          let cueAnchorTop = RUNNER_GROUND_Y - 140;
+          if (obs.typeId === 'hole') {
+            // Cyan wall with an open middle tunnel/hole for single left-click jump
+            const lowerTop = RUNNER_GROUND_Y - spec.gapBottom;
+            const upperBottom = RUNNER_GROUND_Y - spec.gapTop;
+            const upperTop = RUNNER_GROUND_Y - spec.height;
+            cueAnchorTop = upperTop;
+
+            ctx.fillStyle = 'rgba(0, 243, 255, 0.24)';
+            ctx.strokeStyle = spec.color;
+            ctx.lineWidth = 2.8;
+            ctx.shadowColor = spec.color;
+            ctx.shadowBlur = 12;
+
+            // Lower wall base
+            ctx.beginPath();
+            ctx.roundRect(obs.x, lowerTop, spec.width, spec.gapBottom, [5, 5, 0, 0]);
+            ctx.fill();
+            ctx.stroke();
+
+            // Upper wall hanging down to gapTop (blocks double-click cheese!)
+            ctx.beginPath();
+            ctx.roundRect(obs.x, upperTop, spec.width, spec.height - spec.gapTop, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing white/cyan frame marks on the open passage edges
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(obs.x + 2, lowerTop);
+            ctx.lineTo(obs.x + spec.width - 2, lowerTop);
+            ctx.moveTo(obs.x + 2, upperBottom);
+            ctx.lineTo(obs.x + spec.width - 2, upperBottom);
+            ctx.stroke();
+          } else if (obs.typeId === 'wall') {
+            const oBottom = RUNNER_GROUND_Y - spec.clearanceBottom;
+            const oTop = oBottom - spec.height;
+            cueAnchorTop = oTop;
+            // Tall laser-yellow block wall requiring double jump
+            ctx.fillStyle = 'rgba(255, 240, 31, 0.2)';
+            ctx.strokeStyle = spec.color;
+            ctx.lineWidth = 2.8;
+            ctx.shadowColor = spec.color;
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.roundRect(obs.x, oTop, spec.width, spec.height, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(obs.x + 6, oTop + 26);
+            ctx.lineTo(obs.x + spec.width - 6, oTop + 26);
+            ctx.moveTo(obs.x + 6, oTop + 56);
+            ctx.lineTo(obs.x + spec.width - 6, oTop + 56);
+            ctx.stroke();
+          } else {
+            const oBottom = RUNNER_GROUND_Y - spec.clearanceBottom;
+            const oTop = oBottom - spec.height;
+            cueAnchorTop = oTop;
+            // Overhead hanging magenta barrier requiring right-click slide/shield
+            ctx.fillStyle = 'rgba(255, 0, 127, 0.22)';
+            ctx.strokeStyle = spec.color;
+            ctx.lineWidth = 2.8;
+            ctx.shadowColor = spec.color;
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.roundRect(obs.x, oTop, spec.width, spec.height, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            // Emitter top bracket + glowing bottom rail showing safe crouch clearance beneath
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#ff007f';
+            ctx.fillRect(obs.x - 4, oTop - 4, spec.width + 8, 6);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(obs.x + 2, oBottom);
+            ctx.lineTo(obs.x + spec.width - 2, oBottom);
+            ctx.stroke();
+          }
+
+          // Approach visual cue (icon + short word)
+          const distAhead = obs.x - RUNNER_PLAYER_X;
+          if (!obs.hit && !obs.cleared && distAhead > -20 && distAhead <= cfg.cueRange) {
+            const cueCenterX = clamp(obs.x + spec.width * 0.5, 92, CANVAS_WIDTH - 92);
+            const cueY = Math.max(132, cueAnchorTop - 38);
+
+            // Connector dashed stem
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = spec.color;
+            ctx.globalAlpha = 0.6;
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(cueCenterX, cueY + 18);
+            ctx.lineTo(obs.x + spec.width * 0.5, cueAnchorTop - 4);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.globalAlpha = 1;
+
+            // Compact framed tag (mouse icon + short label)
+            ctx.fillStyle = 'rgba(9, 4, 24, 0.94)';
+            ctx.strokeStyle = spec.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(cueCenterX - 72, cueY - 18, 144, 36, 9);
+            ctx.fill();
+            ctx.stroke();
+
+            drawMouseCueIcon(cueCenterX - 48, cueY, spec.requiredAction, spec.color);
+            ctx.fillStyle = spec.color;
+            ctx.font = '800 12px "Segoe UI", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(spec.cueLabel, cueCenterX - 28, cueY);
+          }
+          ctx.restore();
+        }
+
+        // Draw geometric runner character with immediate action feedback
+        const isSliding = p.slideTimer > 0;
+        const actionColor = p.actionType === 'double'
+          ? '#fff01f'
+          : p.actionType === 'right'
+            ? '#ff007f'
+            : p.actionType === 'left'
+              ? '#00f3ff'
+              : '#00ff9d';
+        const charColor = p.actionFlash > 0 || !p.onGround || isSliding ? actionColor : '#00f3ff';
+        const pw = isSliding ? RUNNER_SLIDE_W : RUNNER_PLAYER_W;
+        const ph = isSliding ? RUNNER_SLIDE_H : RUNNER_PLAYER_H;
+        const pBottom = RUNNER_GROUND_Y + p.y;
+        const pCenterY = pBottom - ph * 0.5;
+
+        ctx.save();
+        // Expanding yellow ring on double jump
+        if (p.ringPulse > 0) {
+          ctx.strokeStyle = '#fff01f';
+          ctx.globalAlpha = p.ringPulse * 0.85;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(RUNNER_PLAYER_X, pCenterY + 6, 22 + (1 - p.ringPulse) * 28, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Geometric neon dash shield on right click
+        if (isSliding) {
+          ctx.strokeStyle = '#ff007f';
+          ctx.lineWidth = 3.5;
+          ctx.shadowColor = '#ff007f';
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(RUNNER_PLAYER_X + 6, pCenterY, 26, -Math.PI * 0.45, Math.PI * 0.45);
+          ctx.stroke();
+
+          // Speed lines behind dashing rover
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = 'rgba(255, 0, 127, 0.75)';
+          ctx.lineWidth = 2;
+          for (let s = -1; s <= 1; s++) {
+            ctx.beginPath();
+            ctx.moveTo(RUNNER_PLAYER_X - 26, pCenterY + s * 5);
+            ctx.lineTo(RUNNER_PLAYER_X - 54 - Math.abs(s) * 12, pCenterY + s * 5);
+            ctx.stroke();
+          }
+        }
+
+        // Geometric diamond-cube character body
+        ctx.translate(RUNNER_PLAYER_X, pCenterY);
+        const stretchY = !p.onGround ? 1.12 : isSliding ? 0.88 : 1.0;
+        const stretchX = !p.onGround ? 0.9 : isSliding ? 1.15 : 1.0;
+        ctx.scale(stretchX, stretchY);
+
+        ctx.fillStyle = charColor;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.4;
+        ctx.shadowColor = charColor;
+        ctx.shadowBlur = 16;
+
+        ctx.beginPath();
+        ctx.roundRect(-pw * 0.5, -ph * 0.5, pw, ph, isSliding ? 7 : 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner geometric core + forward visor eye
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#090418';
+        ctx.fillRect(2, -ph * 0.24, pw * 0.34, ph * 0.36);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(6, -ph * 0.16, 5, 4);
+        ctx.restore();
+
+        if (isWaiting) {
+          const pulse = 0.72 + 0.28 * Math.sin(state.animTime * 4);
+          ctx.save();
+          ctx.fillStyle = 'rgba(13, 6, 33, 0.92)';
+          ctx.strokeStyle = 'rgba(0, 255, 157, ' + pulse.toFixed(2) + ')';
+          ctx.lineWidth = 2.4;
+          ctx.shadowColor = '#00ff9d';
+          ctx.shadowBlur = 18;
+          ctx.beginPath();
+          ctx.roundRect(245, 226, 410, 82, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          drawMouseCueIcon(290, 267, 'left', '#00ff9d');
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 18px "Segoe UI", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('CLIQUEZ POUR DÉMARRER', 322, 255);
+
+          ctx.fillStyle = '#00f3ff';
+          ctx.font = '600 13px "Segoe UI", sans-serif';
+          ctx.fillText('Un clic sur la piste lance la course', 322, 281);
+          ctx.restore();
+        }
+
+        updateHudHeader();
+      }
+
       function renderFrame(ts) {
         if (!state.lastFrameTs) state.lastFrameTs = ts;
         const rawDt = (ts - state.lastFrameTs) / 1000;
@@ -5023,6 +6032,8 @@
             updateAndDrawDrag(dt);
           } else if (state.activeGame === 'orbit') {
             updateAndDrawOrbit(dt);
+          } else if (state.activeGame === 'runner') {
+            updateAndDrawRunner(dt);
           }
 
           drawParticles(dt);
@@ -5047,10 +6058,19 @@
       const params = new URLSearchParams(window.location.search);
       const requestedGame = params.get('game');
       const requestedDiff = params.get('diff');
+      const requestedRunnerMode = params.get('mode');
       if (requestedDiff === 'easy' || requestedDiff === 'normal' || requestedDiff === 'hard') {
         state.miniDifficulty = requestedDiff;
+        state.runnerMode = requestedDiff;
       }
-      if (requestedGame === 'targets' || requestedGame === 'drag') {
+      if (requestedRunnerMode === 'easy' || requestedRunnerMode === 'normal' || requestedRunnerMode === 'hard') {
+        state.runnerMode = requestedRunnerMode;
+      } else if (requestedRunnerMode === 'training') {
+        state.runnerMode = 'easy';
+      } else if (requestedRunnerMode === 'course') {
+        state.runnerMode = 'normal';
+      }
+      if (requestedGame === 'targets' || requestedGame === 'drag' || requestedGame === 'runner') {
         startMiniGame(requestedGame);
       } else if (requestedGame === 'orbit') {
         if (params.has('level')) {
